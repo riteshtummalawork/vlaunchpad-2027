@@ -37,8 +37,9 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
-    line-height: 1.06;
+    font-style: normal;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
     margin: 0;
   }
 
@@ -74,8 +75,8 @@
 }
 
 .font-serif-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
 }
 
 .font-mono-tech {

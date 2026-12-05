@@ -26,9 +26,9 @@
   --border-light: rgba(17, 19, 24, 0.12);
   --border-light-strong: rgba(17, 19, 24, 0.24);
 
-  /* Typography */
-  --font-display: 'Syne', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  /* Typography (Clean Normal Sans-Serif Stack) */
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 

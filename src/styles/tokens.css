@@ -1,0 +1,55 @@
+:root {
+  /* Core Surfaces */
+  --bg-obsidian: #08090c;
+  --bg-charcoal: #101218;
+  --bg-graphite: #181b24;
+  --bg-ivory: #f5f2eb;
+  --bg-ivory-warm: #ebe6db;
+  --bg-white: #ffffff;
+
+  /* Text Hierarchy */
+  --text-light: #f5f2eb;
+  --text-light-muted: #a8a298;
+  --text-dark: #111318;
+  --text-dark-muted: #535661;
+
+  /* Official Brand Accents (Extracted from V-LaunchPad 2027 & VIT-AP branding) */
+  --brand-accent: #c8102e;
+  --brand-accent-hover: #e01a3b;
+  --brand-accent-soft: rgba(200, 16, 46, 0.14);
+  --brand-gold: #d89a3c;
+  --brand-gold-soft: rgba(216, 154, 60, 0.14);
+
+  /* Borders & Rules */
+  --border-dark: rgba(245, 242, 235, 0.12);
+  --border-dark-strong: rgba(245, 242, 235, 0.24);
+  --border-light: rgba(17, 19, 24, 0.12);
+  --border-light-strong: rgba(17, 19, 24, 0.24);
+
+  /* Typography */
+  --font-display: 'Syne', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale (constrained so wide display fonts never overlap adjacent columns) */
+  --text-hero: clamp(2.1rem, 4.3vw, 4.5rem);
+  --text-h1: clamp(2rem, 4vw, 3.85rem);
+  --text-h2: clamp(1.65rem, 3vw, 2.85rem);
+  --text-h3: clamp(1.2rem, 1.8vw, 1.6rem);
+  --text-body-lg: clamp(1.02rem, 1.2vw, 1.2rem);
+  --text-body: clamp(0.95rem, 1vw, 1.04rem);
+
+  /* Spacing & Layout */
+  --container-max: 1440px;
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --nav-height: 76px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-base: 340ms;
+}

@@ -14,9 +14,7 @@ export default function MentorsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Stage 04 · Validation Clinics"
-        title="Startup"
-        italicWord="Mentors"
+        title="Startup Mentors"
         subtitle={MENTORS_CONFIG.announcementNote}
         breadcrumbLabel="Mentors"
       />
@@ -28,11 +26,11 @@ export default function MentorsPage() {
               key={track.id}
               className="rounded-xl border border-[var(--border-dark)] bg-[var(--bg-obsidian)] p-6 space-y-2.5"
             >
-              <div className="flex items-center gap-2 font-mono-tech text-xs text-[var(--brand-gold)]">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[var(--brand-gold)]">
                 <Compass className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />
-                <span>CLINIC 0{idx + 1}</span>
+                <span>Clinic 0{idx + 1}</span>
               </div>
-              <h2 className="font-display font-bold text-xl text-white">{track.title}</h2>
+              <h2 className="font-display font-bold text-xl text-[var(--text-light)]">{track.title}</h2>
               <p className="text-sm text-[var(--text-light-muted)]">{track.focus}</p>
             </div>
           ))}
@@ -49,24 +47,22 @@ export default function MentorsPage() {
             {MENTORS_CONFIG.mentors.map((mentor) => (
               <article
                 key={mentor.id}
-                className="rounded-2xl border border-[var(--border-light)] bg-white p-6 space-y-4"
+                className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 space-y-4"
               >
-                <div className="aspect-[16/10] rounded-xl bg-[var(--bg-ivory-warm)] border border-[var(--border-light)] flex flex-col items-center justify-center">
-                  {mentor.photoSrc ? (
-                    <img src={mentor.photoSrc} alt={mentor.name} className="w-full h-full object-cover rounded-xl" />
-                  ) : (
-                    <>
-                      <UserCheck className="w-7 h-7 text-[var(--text-dark-muted)] mb-2" aria-hidden="true" />
-                      <span className="font-mono-tech text-xs uppercase tracking-widest text-[var(--text-dark-muted)]">
-                        To Be Announced
-                      </span>
-                    </>
-                  )}
-                </div>
+                {mentor.photoSrc ? (
+                  <div className="aspect-[16/10] rounded-xl overflow-hidden">
+                    <img src={mentor.photoSrc} alt={mentor.name} className="w-full h-full object-cover" />
+                  </div>
+                ) : (
+                  <div className="pb-4 border-b border-[var(--border-light)] flex items-center justify-between text-[var(--text-dark-muted)]">
+                    <UserCheck className="w-5 h-5" aria-hidden="true" />
+                    <span className="text-xs font-medium">To Be Announced</span>
+                  </div>
+                )}
                 <div>
-                  <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--brand-accent)]">
+                  <div className="text-xs font-semibold text-[var(--brand-accent)]">
                     {mentor.domain}
-                  </span>
+                  </div>
                   <h3 className="font-display font-bold text-xl text-[var(--text-dark)] mt-1">
                     {mentor.name}
                   </h3>

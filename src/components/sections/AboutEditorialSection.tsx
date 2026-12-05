@@ -28,17 +28,11 @@ export function AboutEditorialSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5 space-y-5">
             <RevealText>
-              <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[var(--brand-accent)]">
-                About The Summit
-              </p>
               <h2
-                className="font-display font-extrabold text-[var(--text-dark)] mt-3"
+                className="font-display font-extrabold text-[var(--text-dark)]"
                 style={{ fontSize: 'var(--text-h2)' }}
               >
-                Where campus ideas meet{' '}
-                <span className="font-serif-accent font-normal text-[var(--brand-accent)]">
-                  venture discipline.
-                </span>
+                Where campus ideas meet venture discipline
               </h2>
             </RevealText>
             <RevealText delay={0.08}>
@@ -48,7 +42,7 @@ export function AboutEditorialSection() {
               <div className="pt-4 flex flex-wrap gap-3">
                 <Link
                   to="/about"
-                  className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[var(--text-dark)] text-white text-sm font-semibold hover:bg-[var(--brand-accent)] transition-colors"
+                  className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[var(--text-dark)] text-[var(--text-on-accent)] text-sm font-semibold hover:bg-[var(--brand-accent)] transition-colors"
                 >
                   <span>Read Full Overview</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -64,18 +58,13 @@ export function AboutEditorialSection() {
           </div>
 
           <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-xl overflow-hidden border border-[var(--border-light)] bg-[#0C0E13] p-6 sm:p-8 text-white">
+            <div className="rounded-xl overflow-hidden border border-[var(--border-light)] bg-[var(--bg-card-dark)] p-6 sm:p-8 text-[var(--text-light)]">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-dark)]">
-                <div>
-                  <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[var(--brand-gold)]">
-                    Official Visual Narrative
-                  </span>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl mt-1">
-                    Three-Stage Venture Trajectory
-                  </h3>
-                </div>
-                <span className="font-mono-tech text-xs text-[var(--text-light-muted)]">
-                  VSB × IIEC · VIT-AP
+                <h3 className="font-display font-bold text-xl sm:text-2xl">
+                  Three-Stage Venture Trajectory
+                </h3>
+                <span className="text-xs text-[var(--text-light-muted)]">
+                  VSB, IIEC, V-TBIF at VIT-AP
                 </span>
               </div>
 
@@ -85,7 +74,9 @@ export function AboutEditorialSection() {
                     <span className="font-mono-tech text-xs text-[var(--brand-accent)]">
                       {pillar.code}
                     </span>
-                    <h4 className="font-display font-bold text-lg text-white">{pillar.name}</h4>
+                    <h4 className="font-display font-bold text-lg text-[var(--text-light)]">
+                      {pillar.name}
+                    </h4>
                     <p className="text-xs sm:text-sm text-[var(--text-light-muted)] leading-relaxed">
                       {pillar.detail}
                     </p>
@@ -94,11 +85,8 @@ export function AboutEditorialSection() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="p-6 rounded-xl border border-[var(--border-light)] bg-white space-y-2.5">
-                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--brand-accent)]">
-                  Host &amp; Academic Unit
-                </span>
+            <div className="grid gap-6 sm:grid-cols-2 pt-2 border-t border-[var(--border-light)]">
+              <div className="space-y-2 pt-4">
                 <h3 className="font-display font-bold text-lg text-[var(--text-dark)]">
                   {EVENT_CONFIG.organisers.primaryUnit}
                 </h3>
@@ -106,10 +94,7 @@ export function AboutEditorialSection() {
                   Driving business strategy, financial rigour, and national entrepreneurship leadership at VIT-AP University.
                 </p>
               </div>
-              <div className="p-6 rounded-xl border border-[var(--border-light)] bg-white space-y-2.5">
-                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--brand-gold)]">
-                  Incubation Engine
-                </span>
+              <div className="space-y-2 pt-4">
                 <h3 className="font-display font-bold text-lg text-[var(--text-dark)]">
                   {EVENT_CONFIG.organisers.coHostUnit} &amp; V-TBIF
                 </h3>

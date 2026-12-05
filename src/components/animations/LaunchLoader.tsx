@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
 
 /**
- * Branded logo reveal that settles rapidly (~480ms) and never blocks pointer/keyboard access.
+ * Branded entrance overlay that settles rapidly (~480ms) and never blocks pointer/keyboard access.
  */
 export function LaunchLoader() {
   const reducedMotion = useReducedMotionPreference();
@@ -40,13 +40,13 @@ export function LaunchLoader() {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col items-center gap-3 px-6 text-center"
+            className="flex flex-col items-center gap-2 px-6 text-center"
           >
-            <div className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white uppercase">
-              V-LAUNCHPAD <span className="text-[var(--brand-accent)]">2027</span>
+            <div className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[var(--text-light)]">
+              V-LaunchPad 2027
             </div>
-            <span className="font-mono-tech text-[11px] tracking-[0.28em] uppercase text-[var(--brand-gold)]">
-              IDEATE · VALIDATE · LAUNCH
+            <span className="text-sm text-[var(--brand-gold)]">
+              Ideate, Validate, Launch
             </span>
           </motion.div>
         </motion.div>

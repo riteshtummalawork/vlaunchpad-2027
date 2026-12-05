@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react';
 import { RevealText } from '@/components/animations/RevealText';
 
 interface PageHeaderProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   italicWord?: string;
   subtitle: string;
@@ -14,7 +14,6 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({
-  eyebrow,
   title,
   italicWord,
   subtitle,
@@ -33,35 +32,31 @@ export function PageHeader({
       }`}
     >
       <div className="container-editorial">
-        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs font-mono-tech uppercase tracking-wider">
+        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs">
           <Link
             to="/"
             className={`transition-colors ${
-              isObsidian ? 'text-[var(--text-light-muted)] hover:text-white' : 'text-[var(--text-dark-muted)] hover:text-black'
+              isObsidian
+                ? 'text-[var(--text-light-muted)] hover:text-[var(--text-light)]'
+                : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)]'
             }`}
           >
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 opacity-50" aria-hidden="true" />
-          <span className="text-[var(--brand-accent)]">{breadcrumbLabel || title}</span>
+          <span className="text-[var(--brand-accent)] font-medium">
+            {breadcrumbLabel || title}
+          </span>
         </nav>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className={aside ? 'lg:col-span-8' : 'lg:col-span-10'}>
             <RevealText>
-              <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[var(--brand-accent)] mb-4">
-                {eyebrow}
-              </p>
               <h1
                 className="font-display font-extrabold tracking-tight"
                 style={{ fontSize: 'var(--text-h1)' }}
               >
-                {title}{' '}
-                {italicWord && (
-                  <span className="font-serif-accent font-normal text-[var(--brand-gold)]">
-                    {italicWord}
-                  </span>
-                )}
+                {title} {italicWord || ''}
               </h1>
               <p
                 className={`mt-5 max-w-2xl leading-relaxed ${

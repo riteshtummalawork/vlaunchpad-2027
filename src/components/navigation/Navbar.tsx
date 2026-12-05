@@ -66,18 +66,14 @@ export function Navbar() {
   return (
     <header
       ref={navRef}
-      className={`fixed top-0 inset-x-0 z-50 h-[64px] flex items-center transition-all duration-300 border-b ${
+      className={`fixed top-0 inset-x-0 z-50 h-[64px] flex items-center transition-colors duration-300 border-b ${
         scrolled
-          ? 'bg-[#08090C]/98 backdrop-blur-md border-[var(--border-dark-strong)] shadow-2xl'
-          : 'bg-[#08090C]/95 backdrop-blur-sm border-[var(--border-dark)]'
+          ? 'bg-[var(--bg-obsidian)] border-[var(--border-dark-strong)]'
+          : 'bg-[var(--bg-obsidian)]/95 backdrop-blur-sm border-[var(--border-dark)]'
       }`}
     >
       <div className="container-editorial flex items-center justify-between gap-4">
-        {/* Desktop Navigation Only */}
-        <nav
-          aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-1"
-        >
+        <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-1">
           {PRIMARY_NAV.map((item) => {
             if (!item.children) {
               return (
@@ -87,8 +83,8 @@ export function Navbar() {
                   className={({ isActive }) =>
                     `touch-target inline-flex items-center px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
                       isActive
-                        ? 'text-white bg-[var(--brand-accent)]'
-                        : 'text-[var(--text-light-muted)] hover:text-white hover:bg-white/5'
+                        ? 'text-[var(--text-on-accent)] bg-[var(--brand-accent)]'
+                        : 'text-[var(--text-light-muted)] hover:text-[var(--text-light)] hover:bg-white/5'
                     }`
                   }
                 >
@@ -115,8 +111,8 @@ export function Navbar() {
                   onClick={() => setOpenDropdown((cur) => (cur === item.id ? null : item.id))}
                   className={`touch-target inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
                     active || isOpen
-                      ? 'text-white bg-[var(--brand-accent)]'
-                      : 'text-[var(--text-light-muted)] hover:text-white hover:bg-white/5'
+                      ? 'text-[var(--text-on-accent)] bg-[var(--brand-accent)]'
+                      : 'text-[var(--text-light-muted)] hover:text-[var(--text-light)] hover:bg-white/5'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -132,7 +128,7 @@ export function Navbar() {
                     role="menu"
                     className="absolute left-0 top-full pt-2 w-72 z-50"
                   >
-                    <div className="bg-[#101218] border border-[var(--border-dark-strong)] p-2 shadow-2xl">
+                    <div className="bg-[var(--bg-charcoal)] border border-[var(--border-dark-strong)] p-2">
                       {item.children.map((child) => (
                         <NavLink
                           key={child.to}
@@ -142,7 +138,7 @@ export function Navbar() {
                           className={({ isActive }) =>
                             `block px-3.5 py-2.5 transition-colors ${
                               isActive
-                                ? 'bg-[var(--brand-accent-soft)] text-white'
+                                ? 'bg-[var(--brand-accent-soft)] text-[var(--text-light)]'
                                 : 'text-[var(--text-light)] hover:bg-white/5'
                             }`
                           }
@@ -163,12 +159,11 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Desktop Opening Soon CTA + Mobile Menu Trigger */}
         <div className="hidden xl:block shrink-0">
           <RegistrationButton size="sm" compact />
         </div>
-        <span className="xl:hidden font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--text-light-muted)]">
-          Navigation
+        <span className="xl:hidden text-sm font-medium text-[var(--text-light-muted)]">
+          Menu
         </span>
         <button
           type="button"
@@ -176,31 +171,30 @@ export function Navbar() {
           aria-label="Open navigation menu"
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
-          className="xl:hidden touch-target inline-flex items-center justify-center border border-[var(--border-dark-strong)] bg-white/5 text-white hover:bg-white/10 transition-colors"
+          className="xl:hidden touch-target inline-flex items-center justify-center border border-[var(--border-dark-strong)] bg-white/5 text-[var(--text-light)] hover:bg-white/10 transition-colors"
         >
           <Menu className="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
 
-      {/* Full-Screen Accessible Mobile Navigation */}
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 z-[100] bg-[#08090C] flex flex-col overflow-y-auto xl:hidden"
+          className="fixed inset-0 z-[100] bg-[var(--bg-obsidian)] flex flex-col overflow-y-auto xl:hidden"
         >
           <div className="container-editorial h-[64px] flex items-center justify-between border-b border-[var(--border-dark)]">
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--brand-gold)]">
-              Menu · V-LaunchPad 2027
+            <span className="text-sm font-semibold text-[var(--brand-gold)]">
+              V-LaunchPad 2027
             </span>
             <button
               ref={mobileCloseBtnRef}
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation menu"
-              className="touch-target inline-flex items-center justify-center border border-[var(--border-dark-strong)] text-white hover:bg-white/10"
+              className="touch-target inline-flex items-center justify-center border border-[var(--border-dark-strong)] text-[var(--text-light)] hover:bg-white/10"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -217,7 +211,7 @@ export function Navbar() {
                     className={({ isActive }) =>
                       `touch-target flex items-center justify-between px-4 py-3.5 text-lg font-display font-bold transition-colors ${
                         isActive
-                          ? 'bg-[var(--brand-accent-soft)] text-white border border-[var(--brand-accent)]/40'
+                          ? 'bg-[var(--brand-accent-soft)] text-[var(--text-light)] border border-[var(--brand-accent)]/40'
                           : 'text-[var(--text-light)] hover:bg-white/5'
                       }`
                     }
@@ -234,7 +228,7 @@ export function Navbar() {
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => setMobileExpanded((cur) => (cur === item.id ? null : item.id))}
-                    className="touch-target w-full flex items-center justify-between px-4 py-3.5 text-lg font-display font-bold text-white"
+                    className="touch-target w-full flex items-center justify-between px-4 py-3.5 text-lg font-display font-bold text-[var(--text-light)]"
                   >
                     <span>{item.label}</span>
                     <ChevronDown
@@ -252,8 +246,8 @@ export function Navbar() {
                           className={({ isActive }) =>
                             `touch-target block px-3 py-2.5 text-sm font-medium ${
                               isActive
-                                ? 'bg-[var(--brand-accent)] text-white'
-                                : 'text-[var(--text-light-muted)] hover:text-white hover:bg-white/5'
+                                ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]'
+                                : 'text-[var(--text-light-muted)] hover:text-[var(--text-light)] hover:bg-white/5'
                             }`
                           }
                         >

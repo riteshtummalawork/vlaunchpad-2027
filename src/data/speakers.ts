@@ -75,7 +75,7 @@ export const MENTORS_CONFIG: {
 } = {
   isAnnounced: false,
   announcementNote:
-    'The 2027 mentor cohort—comprising startup founders, VSB faculty advisors, and IIEC incubation specialists—will be announced prior to Stage 04.',
+    'The 2027 mentor cohort (comprising startup founders, VSB faculty advisors, and IIEC incubation specialists) will be announced prior to Stage 04.',
   mentorshipTracks: [
     {
       id: 'mt-pmf',

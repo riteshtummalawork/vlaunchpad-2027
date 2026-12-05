@@ -14,26 +14,22 @@ export default function PreviousEditionsPage() {
   const safeVideoUrl = getSafeExternalUrl(current.videoUrl);
 
   usePageMeta({
-    title: 'Previous Editions (1–5)',
+    title: 'Previous Editions (1 to 5)',
     description:
-      'Explore the five-year legacy of V-LaunchPad from 2022 to 2026 and discover what awaits in the 6th Edition (2027).',
+      'Explore the five-year legacy of V-LaunchPad from 2022 to 2026 and discover the 6th Edition in 2027.',
     path: '/previous-editions',
   });
 
   return (
     <>
       <PageHeader
-        eyebrow="Historical Timeline · 2022–2026"
-        title="Previous"
-        italicWord="Editions"
-        subtitle="Trace the evolution of V-LaunchPad across Editions 1 through 5 at VIT-AP University, culminating in the upcoming 6th Edition in 2027."
+        title="Previous Editions"
+        subtitle="Trace the evolution of V-LaunchPad across Editions 1 through 5 at VIT-AP University, leading into the 6th Edition in 2027."
         breadcrumbLabel="Previous Editions"
       />
 
-      {/* Interactive Editions 1-5 Archive */}
       <section className="surface-ivory py-20 md:py-24 border-b border-[var(--border-light)]">
         <div className="container-editorial space-y-10">
-          {/* Edition Selector Rail */}
           <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Select Previous Edition">
             {PREVIOUS_EDITIONS.map((ed) => {
               const active = ed.editionNumber === selectedEdition;
@@ -44,10 +40,10 @@ export default function PreviousEditionsPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedEdition(ed.editionNumber)}
-                  className={`touch-target px-5 py-3 rounded-xl border font-display font-bold text-sm sm:text-base transition-all ${
+                  className={`touch-target px-5 py-3 rounded-xl border font-display font-bold text-sm sm:text-base transition-colors ${
                     active
-                      ? 'bg-[#0C0E13] text-white border-[#0C0E13]'
-                      : 'bg-white text-[var(--text-dark)] border-[var(--border-light)] hover:border-[var(--text-dark)]'
+                      ? 'bg-[var(--bg-card-dark)] text-[var(--text-on-accent)] border-[var(--bg-card-dark)]'
+                      : 'bg-[var(--bg-white)] text-[var(--text-dark)] border-[var(--border-light)] hover:border-[var(--text-dark)]'
                   }`}
                 >
                   <span className="font-mono-tech text-xs text-[var(--brand-accent)] mr-2">
@@ -59,18 +55,17 @@ export default function PreviousEditionsPage() {
             })}
           </div>
 
-          {/* Active Edition Detail View */}
           <div
             role="tabpanel"
-            className="rounded-2xl border border-[var(--border-light)] bg-white p-7 sm:p-10 grid gap-10 lg:grid-cols-12"
+            className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-7 sm:p-10 grid gap-10 lg:grid-cols-12"
           >
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono-tech text-xs uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
                   {current.editionLabel}
                 </span>
-                <span className="font-mono-tech text-xs text-[var(--text-dark-muted)]">
-                  {current.dateDisplay} · {current.venue}
+                <span className="text-xs text-[var(--text-dark-muted)]">
+                  {current.dateDisplay}, {current.venue}
                 </span>
               </div>
 
@@ -83,7 +78,7 @@ export default function PreviousEditionsPage() {
               </p>
 
               <div className="space-y-3 pt-2">
-                <h3 className="font-mono-tech text-xs uppercase tracking-widest text-[var(--text-dark)]">
+                <h3 className="text-xs font-semibold text-[var(--text-dark)]">
                   Verified Highlights
                 </h3>
                 <ul className="space-y-2 pl-5 text-[var(--text-dark-muted)]">
@@ -99,7 +94,7 @@ export default function PreviousEditionsPage() {
                     <div className="font-display font-bold text-xl text-[var(--text-dark)]">
                       {st.value}
                     </div>
-                    <div className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-dark-muted)] mt-1">
+                    <div className="text-xs text-[var(--text-dark-muted)] mt-1">
                       {st.label}
                     </div>
                   </div>
@@ -108,7 +103,6 @@ export default function PreviousEditionsPage() {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              {/* Official Poster / Photo Slot */}
               <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-ivory-warm)] p-6 text-center space-y-3">
                 {current.posterSrc ? (
                   <img
@@ -129,9 +123,8 @@ export default function PreviousEditionsPage() {
                 )}
               </div>
 
-              {/* Winners Record */}
               <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-ivory)] p-5 space-y-3">
-                <div className="flex items-center gap-2 font-mono-tech text-xs uppercase tracking-wider text-[var(--brand-accent)]">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--brand-accent)]">
                   <Trophy className="w-4 h-4" aria-hidden="true" />
                   <span>Winners Archive</span>
                 </div>
@@ -146,7 +139,7 @@ export default function PreviousEditionsPage() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   to="/gallery"
-                  className="touch-target inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-[var(--border-light-strong)] text-sm font-semibold text-[var(--text-dark)] hover:bg-[var(--text-dark)] hover:text-white transition-colors"
+                  className="touch-target inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-[var(--border-light-strong)] text-sm font-semibold text-[var(--text-dark)] hover:bg-[var(--text-dark)] hover:text-[var(--text-on-accent)] transition-colors"
                 >
                   <span>Browse Gallery</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -156,7 +149,7 @@ export default function PreviousEditionsPage() {
                     href={safeVideoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="touch-target inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[var(--brand-accent)] text-white text-sm font-semibold"
+                    className="touch-target inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[var(--brand-accent)] text-[var(--text-on-accent)] text-sm font-semibold"
                   >
                     <span>Watch Highlights</span>
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -168,18 +161,17 @@ export default function PreviousEditionsPage() {
         </div>
       </section>
 
-      {/* Distinct 6th Edition (2027) Upcoming Section */}
       <section
         id="edition-2027"
         className="surface-obsidian py-20 md:py-28"
       >
         <div className="container-editorial">
-          <div className="rounded-2xl border border-[var(--brand-accent)]/50 bg-[#0D1017] p-8 sm:p-12 grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="rounded-2xl border border-[var(--brand-accent)]/50 bg-[var(--bg-card-dark-deep)] p-8 sm:p-12 grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] border border-[var(--brand-accent)]/40 font-mono-tech text-xs uppercase tracking-[0.2em] text-white">
-                Next Chapter · 2027
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] border border-[var(--brand-accent)]/40 text-xs font-medium text-[var(--text-light)]">
+                Next Chapter (2027)
               </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[var(--text-light)]">
                 {SIXTH_EDITION_HIGHLIGHT.title}
               </h2>
               <p className="text-[var(--text-light-muted)] text-base sm:text-lg leading-relaxed">
@@ -199,7 +191,7 @@ export default function PreviousEditionsPage() {
                     key={st.label}
                     className="p-4 rounded-xl border border-[var(--border-dark)] bg-white/[0.03] flex items-center justify-between"
                   >
-                    <span className="font-mono-tech text-xs uppercase tracking-wider text-[var(--text-light-muted)]">
+                    <span className="text-xs text-[var(--text-light-muted)]">
                       {st.label}
                     </span>
                     <span className="font-display font-bold text-lg text-[var(--brand-gold)]">

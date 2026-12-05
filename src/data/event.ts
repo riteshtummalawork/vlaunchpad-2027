@@ -66,14 +66,14 @@ export const EVENT_CONFIG: EventConfig = {
   year: 2027,
   editionNumber: 6,
   editionLabel: '6th Edition',
-  tagline: 'IDEATE. VALIDATE. LAUNCH.',
+  tagline: 'Ideate, Validate, Launch',
   experienceTitle: 'The Launch Experience',
   subtitle:
     'The flagship national-level entrepreneurship summit and startup pitching competition of VIT-AP University.',
   description:
     'Hosted jointly by VIT-AP School of Business and the Innovation, Incubation and Entrepreneurship Cell (IIEC), V-LaunchPad brings together student innovators, early-stage founders, industry mentors, and investors on one launchpad.',
   eventDateISO: null,
-  eventDateDisplay: 'Date To Be Announced · 2027',
+  eventDateDisplay: 'Date To Be Announced (2027)',
   venue: {
     name: 'VIT-AP University Campus',
     campus: 'Inavolu, Beside AP Secretariat',

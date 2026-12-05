@@ -1,19 +1,24 @@
+/* Hallmark · v2.0.0 | genre:editorial | theme:custom-vitap | critique:removed-eyebrows-tracked-caps-literal-hexes-and-dashes */
 :root {
   /* Core Surfaces */
   --bg-obsidian: #08090c;
   --bg-charcoal: #101218;
   --bg-graphite: #181b24;
+  --bg-card-dark: #0c0e13;
+  --bg-card-dark-alt: #0d0f14;
+  --bg-card-dark-deep: #0d1017;
   --bg-ivory: #f5f2eb;
   --bg-ivory-warm: #ebe6db;
-  --bg-white: #ffffff;
+  --bg-white: #fcfbf8;
 
   /* Text Hierarchy */
   --text-light: #f5f2eb;
   --text-light-muted: #a8a298;
+  --text-on-accent: #faf8f5;
   --text-dark: #111318;
   --text-dark-muted: #535661;
 
-  /* Official Brand Accents (Extracted from V-LaunchPad 2027 & VIT-AP branding) */
+  /* Official Brand Accents */
   --brand-accent: #c8102e;
   --brand-accent-hover: #e01a3b;
   --brand-accent-soft: rgba(200, 16, 46, 0.14);
@@ -26,13 +31,13 @@
   --border-light: rgba(17, 19, 24, 0.12);
   --border-light-strong: rgba(17, 19, 24, 0.24);
 
-  /* Typography (Clean Normal Sans-Serif Stack) */
+  /* Typography */
   --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Fluid Type Scale (constrained so wide display fonts never overlap adjacent columns) */
+  /* Fluid Type Scale */
   --text-hero: clamp(2.1rem, 4.3vw, 4.5rem);
   --text-h1: clamp(2rem, 4vw, 3.85rem);
   --text-h2: clamp(1.65rem, 3vw, 2.85rem);
@@ -43,7 +48,7 @@
   /* Spacing & Layout */
   --container-max: 1440px;
   --gutter: clamp(1rem, 3.2vw, 3rem);
-  --nav-height: 76px;
+  --nav-height: 64px;
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;

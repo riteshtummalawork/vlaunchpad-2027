@@ -56,8 +56,8 @@ export const SCHEDULE_CONFIG = {
     {
       id: 'ms-finale',
       phase: 'Phase 05',
-      title: 'Grand Finale & Demo Showcase — Amaravati',
-      dateLabel: 'To Be Announced · 2027',
+      title: 'Grand Finale & Demo Showcase, Amaravati',
+      dateLabel: 'To Be Announced (2027)',
       status: 'To Be Announced',
       description: 'On-campus final pitching, prototype showcase, keynote sessions, and valedictory awards.',
     },
@@ -65,7 +65,7 @@ export const SCHEDULE_CONFIG = {
   summitDayAgenda: [
     {
       id: 'ag-1',
-      time: 'Morning · TBA',
+      time: 'Morning (TBA)',
       title: 'Team Check-in & Prototype Booth Setup',
       track: 'All Finalists',
       location: 'VIT-AP University Campus',
@@ -73,7 +73,7 @@ export const SCHEDULE_CONFIG = {
     },
     {
       id: 'ag-2',
-      time: 'Morning · TBA',
+      time: 'Morning (TBA)',
       title: 'Inaugural Address & Opening Keynote',
       track: 'Plenary',
       location: 'Main Auditorium, VIT-AP',
@@ -81,15 +81,15 @@ export const SCHEDULE_CONFIG = {
     },
     {
       id: 'ag-3',
-      time: 'Midday · TBA',
+      time: 'Midday (TBA)',
       title: 'Track-Wise Jury Pitching & Prototype Review',
       track: 'Competition Tracks',
-      location: 'Pitch Arenas · VIT-AP',
+      location: 'Pitch Arenas, VIT-AP',
       note: 'Live pitch presentations and jury Q&A across competition tracks.',
     },
     {
       id: 'ag-4',
-      time: 'Afternoon · TBA',
+      time: 'Afternoon (TBA)',
       title: 'Founder & Investor Roundtable',
       track: 'Summit Dialogue',
       location: 'Main Auditorium, VIT-AP',
@@ -97,7 +97,7 @@ export const SCHEDULE_CONFIG = {
     },
     {
       id: 'ag-5',
-      time: 'Evening · TBA',
+      time: 'Evening (TBA)',
       title: 'Grand Finale Results & Valedictory Ceremony',
       track: 'Awards',
       location: 'Main Auditorium, VIT-AP',

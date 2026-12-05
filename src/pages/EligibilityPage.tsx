@@ -15,16 +15,13 @@ export default function EligibilityPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Rulebook & Governance"
-        title="Eligibility &"
-        italicWord="Rules"
+        title="Eligibility & Rules"
         subtitle="Clear participation standards and transparent jury criteria designed for student innovators and early-stage ventures."
         breadcrumbLabel="Eligibility & Rules"
       />
 
       <section className="surface-ivory py-20 md:py-24">
         <div className="container-editorial grid gap-12 lg:grid-cols-12">
-          {/* Main Rules Column */}
           <div className="lg:col-span-7 space-y-12">
             <div className="space-y-4">
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-dark)]">
@@ -61,10 +58,10 @@ export default function EligibilityPage() {
                 {ELIGIBILITY_CONFIG.evaluationCriteria.map((crit, idx) => (
                   <div
                     key={crit.title}
-                    className="p-5 rounded-xl border border-[var(--border-light)] bg-white"
+                    className="p-5 rounded-xl border border-[var(--border-light)] bg-[var(--bg-white)]"
                   >
                     <span className="font-mono-tech text-xs text-[var(--brand-accent)]">
-                      CRITERION 0{idx + 1}
+                      Criterion 0{idx + 1}
                     </span>
                     <h3 className="font-display font-bold text-lg text-[var(--text-dark)] mt-1">
                       {crit.title}
@@ -76,33 +73,32 @@ export default function EligibilityPage() {
             </div>
           </div>
 
-          {/* Sticky Quick Summary */}
           <aside className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28 rounded-2xl bg-[#0C0E13] text-white p-7 sm:p-8 border border-[var(--border-dark)] space-y-6">
-              <div className="flex items-center gap-2.5 text-[var(--brand-gold)] font-mono-tech text-xs uppercase tracking-widest">
+            <div className="lg:sticky lg:top-28 rounded-2xl bg-[var(--bg-card-dark)] text-[var(--text-light)] p-7 sm:p-8 border border-[var(--border-dark)] space-y-6">
+              <div className="flex items-center gap-2.5 text-[var(--brand-gold)] text-sm font-semibold">
                 <FileText className="w-4 h-4" aria-hidden="true" />
                 <span>2027 Key Parameters</span>
               </div>
 
               <dl className="space-y-4 divide-y divide-[var(--border-dark)]">
                 <div className="pt-2">
-                  <dt className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-light-muted)]">
+                  <dt className="text-xs text-[var(--text-light-muted)]">
                     Team Size
                   </dt>
-                  <dd className="text-sm font-medium text-white mt-1">
+                  <dd className="text-sm font-medium text-[var(--text-light)] mt-1">
                     {ELIGIBILITY_CONFIG.teamSizeDisplay}
                   </dd>
                 </div>
                 <div className="pt-4">
-                  <dt className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-light-muted)]">
+                  <dt className="text-xs text-[var(--text-light-muted)]">
                     Participation Fee
                   </dt>
-                  <dd className="text-sm font-medium text-white mt-1">
+                  <dd className="text-sm font-medium text-[var(--text-light)] mt-1">
                     {ELIGIBILITY_CONFIG.feeDisplay}
                   </dd>
                 </div>
                 <div className="pt-4">
-                  <dt className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--text-light-muted)]">
+                  <dt className="text-xs text-[var(--text-light-muted)]">
                     Submission Deadline
                   </dt>
                   <dd className="text-sm font-medium text-[var(--brand-gold)] mt-1">

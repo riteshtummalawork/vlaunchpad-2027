@@ -10,7 +10,7 @@ export default function SpeakersPage() {
   usePageMeta({
     title: 'Speakers & Jury',
     description:
-      'Keynote speakers, venture investors, and national jury evaluators for V-LaunchPad 2027 — 6th Edition.',
+      'Keynote speakers, venture investors, and national jury evaluators for V-LaunchPad 2027, 6th Edition.',
     path: '/speakers',
   });
 
@@ -21,9 +21,7 @@ export default function SpeakersPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Leadership & Evaluation"
-        title="Speakers &"
-        italicWord="Jury"
+        title="Speakers & Jury"
         subtitle={SPEAKERS_AND_JURY.announcementNote}
         breadcrumbLabel="Speakers & Jury"
       />
@@ -37,17 +35,17 @@ export default function SpeakersPage() {
                   key={tab}
                   type="button"
                   onClick={() => setFilter(tab)}
-                  className={`touch-target px-4 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-colors ${
+                  className={`touch-target px-4 py-2 rounded-full text-xs font-medium transition-colors ${
                     filter === tab
-                      ? 'bg-[var(--text-dark)] text-white'
-                      : 'bg-white border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
+                      ? 'bg-[var(--text-dark)] text-[var(--text-on-accent)]'
+                      : 'bg-[var(--bg-white)] border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
                   }`}
                 >
                   {tab}
                 </button>
               ))}
             </div>
-            <span className="font-mono-tech text-xs text-[var(--brand-accent)]">
+            <span className="text-xs font-medium text-[var(--brand-accent)]">
               {SPEAKERS_AND_JURY.isAnnounced ? 'Confirmed Lineup' : 'Lineup Announcement Upcoming'}
             </span>
           </div>
@@ -56,25 +54,23 @@ export default function SpeakersPage() {
             {filtered.map((person) => (
               <article
                 key={person.id}
-                className="rounded-2xl border border-[var(--border-light)] bg-white p-6 flex flex-col justify-between"
+                className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 flex flex-col justify-between"
               >
                 <div>
-                  <div className="aspect-[16/10] rounded-xl bg-[var(--bg-ivory-warm)] border border-[var(--border-light)] flex flex-col items-center justify-center overflow-hidden">
-                    {person.photoSrc ? (
+                  {person.photoSrc ? (
+                    <div className="aspect-[16/10] rounded-xl overflow-hidden mb-5">
                       <img src={person.photoSrc} alt={person.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <>
-                        <UserCheck className="w-8 h-8 text-[var(--text-dark-muted)] mb-2" aria-hidden="true" />
-                        <span className="font-mono-tech text-xs uppercase tracking-widest text-[var(--text-dark-muted)]">
-                          To Be Announced
-                        </span>
-                      </>
-                    )}
-                  </div>
-                  <div className="mt-5">
-                    <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--brand-accent)]">
+                    </div>
+                  ) : (
+                    <div className="pb-4 mb-4 border-b border-[var(--border-light)] flex items-center justify-between text-[var(--text-dark-muted)]">
+                      <UserCheck className="w-5 h-5" aria-hidden="true" />
+                      <span className="text-xs font-medium">To Be Announced</span>
+                    </div>
+                  )}
+                  <div>
+                    <div className="text-xs font-semibold text-[var(--brand-accent)]">
                       {person.roleType}
-                    </span>
+                    </div>
                     <h2 className="font-display font-bold text-xl text-[var(--text-dark)] mt-1">
                       {person.name}
                     </h2>
@@ -86,7 +82,7 @@ export default function SpeakersPage() {
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[var(--border-light)] font-mono-tech text-[11px] text-[var(--text-dark-muted)]">
+                <div className="mt-5 pt-4 border-t border-[var(--border-light)] text-xs text-[var(--text-dark-muted)]">
                   Domain: {person.domain}
                 </div>
               </article>

@@ -21,24 +21,21 @@ export default function TeamPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Leadership & Stewardship"
-        title="Organising"
-        italicWord="Team"
+        title="Organising Team"
         subtitle={TEAM_CONFIG.announcementNote}
         breadcrumbLabel="Organising Team"
       />
 
       <section className="surface-ivory py-16 md:py-24">
         <div className="container-editorial space-y-12">
-          {/* Category Filter Tabs */}
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter team categories">
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
-              className={`touch-target px-4 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-colors ${
+              className={`touch-target px-4 py-2 rounded-full text-xs font-medium transition-colors ${
                 selectedCategory === 'all'
-                  ? 'bg-[#0C0E13] text-white'
-                  : 'bg-white border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
+                  ? 'bg-[var(--bg-card-dark)] text-[var(--text-on-accent)]'
+                  : 'bg-[var(--bg-white)] border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
               }`}
             >
               Confirmed Units
@@ -48,10 +45,10 @@ export default function TeamPage() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`touch-target px-4 py-2 rounded-full text-xs font-mono-tech uppercase tracking-wider transition-colors ${
+                className={`touch-target px-4 py-2 rounded-full text-xs font-medium transition-colors ${
                   selectedCategory === cat.id
-                    ? 'bg-[var(--brand-accent)] text-white'
-                    : 'bg-white border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
+                    ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]'
+                    : 'bg-[var(--bg-white)] border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
                 }`}
               >
                 {cat.label}
@@ -69,13 +66,13 @@ export default function TeamPage() {
                     </h2>
                     <p className="text-sm text-[var(--text-dark-muted)] mt-1">{cat.description}</p>
                   </div>
-                  <span className="font-mono-tech text-xs text-[var(--brand-accent)]">
+                  <span className="text-xs font-medium text-[var(--brand-accent)]">
                     {cat.confirmed ? 'Active Structure' : 'Roster To Be Announced'}
                   </span>
                 </div>
 
                 {cat.members.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-[var(--border-light-strong)] bg-white p-7 flex items-center gap-4 text-[var(--text-dark-muted)]">
+                  <div className="rounded-xl border border-dashed border-[var(--border-light-strong)] bg-[var(--bg-white)] p-7 flex items-center gap-4 text-[var(--text-dark-muted)]">
                     <Users className="w-6 h-6 text-[var(--brand-accent)] shrink-0" aria-hidden="true" />
                     <p className="text-sm">
                       Confirmed {cat.label.toLowerCase()} members and portraits for the 2027 edition will be published here once officially appointed.
@@ -86,7 +83,7 @@ export default function TeamPage() {
                     {cat.members.map((member) => (
                       <article
                         key={member.id}
-                        className="rounded-2xl border border-[var(--border-light)] bg-white p-6 flex items-center gap-4"
+                        className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 flex items-center gap-4"
                       >
                         <div className="w-16 h-16 rounded-xl bg-[var(--bg-ivory-warm)] border border-[var(--border-light)] flex items-center justify-center shrink-0 overflow-hidden">
                           {member.photoSrc ? (

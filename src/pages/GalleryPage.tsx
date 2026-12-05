@@ -61,19 +61,16 @@ export default function GalleryPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Editorial Archive"
-        title="Event"
-        italicWord="Gallery"
+        title="Event Gallery"
         subtitle={GALLERY_CONFIG.notice}
         breadcrumbLabel="Gallery"
       />
 
       <section className="surface-ivory py-16 md:py-24">
         <div className="container-editorial space-y-10">
-          {/* Dual Filter Bar */}
-          <div className="rounded-2xl border border-[var(--border-light)] bg-white p-5 sm:p-6 space-y-5">
+          <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-5 sm:p-6 space-y-5">
             <div className="space-y-2">
-              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--text-dark-muted)]">
+              <span className="text-xs font-medium text-[var(--text-dark-muted)]">
                 Filter by Edition
               </span>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Filter gallery by edition">
@@ -85,9 +82,9 @@ export default function GalleryPage() {
                       setEditionFilter(ed);
                       setLightboxIndex(null);
                     }}
-                    className={`touch-target px-3.5 py-2 rounded-lg text-xs font-mono-tech transition-colors ${
+                    className={`touch-target px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
                       editionFilter === ed
-                        ? 'bg-[#0C0E13] text-white'
+                        ? 'bg-[var(--bg-card-dark)] text-[var(--text-on-accent)]'
                         : 'bg-[var(--bg-ivory)] text-[var(--text-dark)] hover:bg-[var(--bg-ivory-warm)]'
                     }`}
                   >
@@ -98,7 +95,7 @@ export default function GalleryPage() {
             </div>
 
             <div className="space-y-2 pt-3 border-t border-[var(--border-light)]">
-              <span className="font-mono-tech text-[11px] uppercase tracking-widest text-[var(--text-dark-muted)]">
+              <span className="text-xs font-medium text-[var(--text-dark-muted)]">
                 Filter by Category
               </span>
               <div className="flex flex-wrap gap-2" role="group" aria-label="Filter gallery by category">
@@ -110,9 +107,9 @@ export default function GalleryPage() {
                       setCategoryFilter(cat);
                       setLightboxIndex(null);
                     }}
-                    className={`touch-target px-3.5 py-2 rounded-lg text-xs font-mono-tech transition-colors ${
+                    className={`touch-target px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
                       categoryFilter === cat
-                        ? 'bg-[var(--brand-accent)] text-white'
+                        ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]'
                         : 'bg-[var(--bg-ivory)] text-[var(--text-dark)] hover:bg-[var(--bg-ivory-warm)]'
                     }`}
                   >
@@ -123,14 +120,13 @@ export default function GalleryPage() {
             </div>
           </div>
 
-          {/* Responsive Masonry Grid */}
           {filteredItems.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[var(--border-light-strong)] bg-white p-12 text-center space-y-3">
+            <div className="rounded-2xl border border-dashed border-[var(--border-light-strong)] bg-[var(--bg-white)] p-12 text-center space-y-3">
               <p className="font-display font-bold text-xl text-[var(--text-dark)]">
                 No media uploaded for this filter yet
               </p>
               <p className="text-sm text-[var(--text-dark-muted)]">
-                Official photography for {editionFilter} · {categoryFilter} will appear once added to public/assets/gallery/.
+                Official photography for {editionFilter} ({categoryFilter}) will appear once added to public/assets/gallery/.
               </p>
               <button
                 type="button"
@@ -138,7 +134,7 @@ export default function GalleryPage() {
                   setEditionFilter('All');
                   setCategoryFilter('All');
                 }}
-                className="touch-target px-4 py-2 rounded-md bg-[#0C0E13] text-white text-xs font-mono-tech uppercase tracking-wider"
+                className="touch-target px-4 py-2 rounded-md bg-[var(--bg-card-dark)] text-[var(--text-on-accent)] text-xs font-medium"
               >
                 Reset Filters
               </button>
@@ -148,7 +144,7 @@ export default function GalleryPage() {
               {filteredItems.map((item, idx) => (
                 <article
                   key={item.id}
-                  className="break-inside-avoid rounded-xl overflow-hidden border border-[var(--border-light)] bg-[#0C0E13] text-white"
+                  className="break-inside-avoid rounded-xl overflow-hidden border border-[var(--border-light)] bg-[var(--bg-card-dark)] text-[var(--text-light)] hover:border-[var(--brand-accent)] transition-colors"
                 >
                   <button
                     type="button"
@@ -156,36 +152,28 @@ export default function GalleryPage() {
                     aria-label={`Open ${item.title} in fullscreen viewer`}
                     className="group relative w-full text-left block focus-visible:outline-none"
                   >
-                    <div
-                      className={`relative overflow-hidden ${
-                        item.src.includes('vitap') || item.src.includes('vtbif')
-                          ? 'bg-white p-4'
-                          : 'bg-[#08090C]'
-                      }`}
-                    >
+                    <div className="relative overflow-hidden bg-[var(--bg-obsidian)]">
                       {item.mediaType === 'video' ? (
-                        <div className="aspect-video flex items-center justify-center bg-black">
-                          <Play className="w-8 h-8 text-white" aria-hidden="true" />
+                        <div className="aspect-video flex items-center justify-center bg-[var(--bg-obsidian)]">
+                          <Play className="w-8 h-8 text-[var(--text-light)]" aria-hidden="true" />
                         </div>
                       ) : (
                         <img
                           src={item.src}
                           alt={item.title}
-                          loading="lazy"
-                          className={`w-full h-auto group-hover:scale-[1.02] transition-transform duration-500 ${
-                            item.src.includes('logos/') ? 'object-contain max-h-40 mx-auto p-2' : 'object-cover'
-                          }`}
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          className="w-full h-auto object-cover"
                         />
                       )}
-                      <span className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/70 text-white flex items-center justify-center opacity-85 group-hover:opacity-100">
+                      <span className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/70 text-[var(--text-on-accent)] flex items-center justify-center opacity-85 group-hover:opacity-100">
                         <Expand className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
                     <div className="p-3.5">
-                      <div className="font-mono-tech text-[9px] uppercase tracking-widest text-[var(--brand-gold)] truncate">
-                        {item.edition} · {item.category}
+                      <div className="text-[11px] text-[var(--brand-gold)] truncate">
+                        {item.edition}, {item.category}
                       </div>
-                      <h2 className="font-display font-bold text-sm text-white mt-1 truncate">
+                      <h2 className="font-display font-bold text-sm text-[var(--text-light)] mt-1 truncate">
                         {item.title}
                       </h2>
                       <p className="text-[11px] text-[var(--text-light-muted)] mt-1 leading-snug line-clamp-2">
@@ -200,7 +188,6 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* Fullscreen Accessible Lightbox with Touch Swipe & Keyboard Nav */}
       {activeItem && (
         <div
           role="dialog"
@@ -221,14 +208,14 @@ export default function GalleryPage() {
         >
           <div className="flex items-center justify-between gap-4">
             <div className="font-mono-tech text-xs text-[var(--brand-gold)]">
-              {(lightboxIndex ?? 0) + 1} / {filteredItems.length} · {activeItem.edition}
+              {(lightboxIndex ?? 0) + 1} / {filteredItems.length} ({activeItem.edition})
             </div>
             <button
               ref={closeBtnRef}
               type="button"
               onClick={() => setLightboxIndex(null)}
               aria-label="Close lightbox"
-              className="touch-target inline-flex items-center justify-center rounded-full border border-white/25 text-white hover:bg-white/15"
+              className="touch-target inline-flex items-center justify-center rounded-full border border-white/25 text-[var(--text-light)] hover:bg-white/15"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -239,7 +226,7 @@ export default function GalleryPage() {
               type="button"
               onClick={goPrev}
               aria-label="Previous image"
-              className="hidden sm:inline-flex touch-target items-center justify-center rounded-full border border-white/25 text-white hover:bg-white/15 shrink-0"
+              className="hidden sm:inline-flex touch-target items-center justify-center rounded-full border border-white/25 text-[var(--text-light)] hover:bg-white/15 shrink-0"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -248,6 +235,7 @@ export default function GalleryPage() {
               {activeItem.mediaType === 'video' ? (
                 <video
                   src={activeItem.src}
+                  poster={activeItem.posterSrc || '/assets/graphics/og-cover.svg'}
                   controls
                   className="max-h-[70dvh] w-auto rounded-xl"
                 />
@@ -264,14 +252,14 @@ export default function GalleryPage() {
               type="button"
               onClick={goNext}
               aria-label="Next image"
-              className="hidden sm:inline-flex touch-target items-center justify-center rounded-full border border-white/25 text-white hover:bg-white/15 shrink-0"
+              className="hidden sm:inline-flex touch-target items-center justify-center rounded-full border border-white/25 text-[var(--text-light)] hover:bg-white/15 shrink-0"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
 
           <div className="text-center max-w-2xl mx-auto space-y-1">
-            <h3 className="font-display font-bold text-lg text-white">{activeItem.title}</h3>
+            <h3 className="font-display font-bold text-lg text-[var(--text-light)]">{activeItem.title}</h3>
             <p className="text-xs sm:text-sm text-[var(--text-light-muted)]">{activeItem.caption}</p>
           </div>
         </div>

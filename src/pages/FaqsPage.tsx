@@ -27,16 +27,13 @@ export default function FaqsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Participant Knowledge Base"
-        title="Frequently Asked"
-        italicWord="Questions"
-        subtitle="Everything teams need to know about participating in V-LaunchPad 2027 at VIT-AP University."
+        title="Frequently Asked Questions"
+        subtitle="Key information for teams applying to V-LaunchPad 2027 at VIT-AP University."
         breadcrumbLabel="FAQs"
       />
 
       <section className="surface-ivory py-16 md:py-24">
         <div className="container-editorial max-w-4xl space-y-8">
-          {/* Search + Category Controls */}
           <div className="space-y-4">
             <div className="relative">
               <Search
@@ -52,7 +49,7 @@ export default function FaqsPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search questions (e.g. tracks, fee, prototype, venue)..."
-                className="w-full min-h-[48px] pl-11 pr-4 rounded-xl border border-[var(--border-light-strong)] bg-white text-[var(--text-dark)] placeholder:text-[var(--text-dark-muted)]"
+                className="w-full min-h-[48px] pl-11 pr-4 rounded-xl border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[var(--text-dark)] placeholder:text-[var(--text-dark-muted)]"
               />
             </div>
 
@@ -62,10 +59,10 @@ export default function FaqsPage() {
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`touch-target px-4 py-2 rounded-full text-xs font-mono-tech transition-colors ${
+                  className={`touch-target px-4 py-2 rounded-full text-xs font-medium transition-colors ${
                     category === cat
-                      ? 'bg-[#0C0E13] text-white'
-                      : 'bg-white border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
+                      ? 'bg-[var(--bg-card-dark)] text-[var(--text-on-accent)]'
+                      : 'bg-[var(--bg-white)] border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
                   }`}
                 >
                   {cat}
@@ -74,14 +71,13 @@ export default function FaqsPage() {
             </div>
           </div>
 
-          {/* Accessible Accordion */}
           <div className="space-y-3">
             {filtered.map((item) => {
               const isOpen = openId === item.id;
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[var(--border-light)] bg-white overflow-hidden"
+                  className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] overflow-hidden"
                 >
                   <h3>
                     <button

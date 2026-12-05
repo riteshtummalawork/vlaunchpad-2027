@@ -20,8 +20,8 @@ export const PREVIOUS_EDITIONS: EditionRecord[] = [
     editionNumber: 1,
     editionLabel: '1st Edition',
     year: 2022,
-    title: 'V-LaunchPad — Inaugural Edition',
-    dateDisplay: '2022 · Inaugural Chapter',
+    title: 'V-LaunchPad: Inaugural Edition',
+    dateDisplay: '2022, Inaugural Chapter',
     venue: 'VIT-AP University, Amaravati',
     description:
       'Established the annual national-level business plan and startup pitching platform at VIT-AP University to encourage campus entrepreneurship.',
@@ -43,8 +43,8 @@ export const PREVIOUS_EDITIONS: EditionRecord[] = [
     editionNumber: 2,
     editionLabel: '2nd Edition',
     year: 2023,
-    title: 'V-LaunchPad — Expanding Campus Innovation',
-    dateDisplay: '2023 · 2nd Edition',
+    title: 'V-LaunchPad: Expanding Campus Innovation',
+    dateDisplay: '2023, 2nd Edition',
     venue: 'VIT-AP University, Amaravati',
     description:
       'Expanded inter-collegiate participation and strengthened collaboration between VIT-AP School of Business and the Innovation, Incubation and Entrepreneurship Cell.',
@@ -66,8 +66,8 @@ export const PREVIOUS_EDITIONS: EditionRecord[] = [
     editionNumber: 3,
     editionLabel: '3rd Edition',
     year: 2024,
-    title: 'V-LaunchPad — National Venture Arena',
-    dateDisplay: '2024 · 3rd Edition',
+    title: 'V-LaunchPad: National Venture Arena',
+    dateDisplay: '2024, 3rd Edition',
     venue: 'VIT-AP University, Amaravati',
     description:
       'Brought together student founders and early-stage teams from institutions across India to validate market-ready business models.',
@@ -89,8 +89,8 @@ export const PREVIOUS_EDITIONS: EditionRecord[] = [
     editionNumber: 4,
     editionLabel: '4th Edition',
     year: 2025,
-    title: 'V-LaunchPad — Scaling Deep-Tech & Impact',
-    dateDisplay: '2025 · 4th Edition',
+    title: 'V-LaunchPad: Scaling Deep-Tech & Impact',
+    dateDisplay: '2025, 4th Edition',
     venue: 'VIT-AP University, Amaravati',
     description:
       'Elevated startup readiness through curated masterclasses, investor roundtables, and domain-specific venture tracks.',
@@ -112,7 +112,7 @@ export const PREVIOUS_EDITIONS: EditionRecord[] = [
     editionNumber: 5,
     editionLabel: '5th Edition',
     year: 2026,
-    title: 'V-LaunchPad 2026 — National Milestone',
+    title: 'V-LaunchPad 2026: National Milestone',
     dateDisplay: 'April 18, 2026',
     venue: 'VIT-AP University Campus, Amaravati',
     description:
@@ -139,8 +139,8 @@ export const SIXTH_EDITION_HIGHLIGHT: EditionRecord = {
   editionNumber: 6,
   editionLabel: '6th Edition',
   year: 2027,
-  title: 'V-LaunchPad 2027 — The Launch Experience',
-  dateDisplay: 'Date To Be Announced · 2027',
+  title: 'V-LaunchPad 2027: 6th Edition',
+  dateDisplay: 'Date To Be Announced (2027)',
   venue: 'VIT-AP University Campus, Amaravati',
   description:
     'Building on five editions of national momentum, V-LaunchPad 2027 introduces an elevated summit format designed around Ideate → Validate → Launch.',

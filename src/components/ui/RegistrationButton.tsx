@@ -32,7 +32,7 @@ export function RegistrationButton({
 
   const variantClasses =
     variant === 'primary'
-      ? 'bg-[var(--brand-accent)] text-white hover:bg-[var(--brand-accent-hover)] border border-transparent'
+      ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)] hover:bg-[var(--brand-accent-hover)] border border-transparent'
       : variant === 'outline-dark'
         ? 'bg-transparent text-[var(--text-dark)] border border-[var(--border-light-strong)] hover:border-[var(--text-dark)]'
         : 'bg-white/10 text-[var(--text-light)] border border-white/20 hover:bg-white/15';

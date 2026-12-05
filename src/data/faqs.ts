@@ -58,7 +58,7 @@ export const FAQS_CONFIG: {
       category: 'Logistics & Prizes',
       question: 'What do winners and finalists receive?',
       answer:
-        'Finalists receive mentorship clinics, investor and jury feedback, national recognition, and consideration for cash awards and incubation pathways—subject to official 2027 prize announcements.',
+        'Finalists receive mentorship clinics, investor and jury feedback, national recognition, and consideration for cash awards and incubation pathways, subject to official 2027 prize announcements.',
     },
     {
       id: 'faq-contact',

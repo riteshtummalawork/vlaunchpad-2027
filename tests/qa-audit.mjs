@@ -205,7 +205,7 @@ async function runAudit() {
 
     // Startup Journey interaction
     await page.getByRole('tab', { name: /Final Pitching/i }).click();
-    const stage5Active = await page.getByText('STAGE 05 · LAUNCH').isVisible();
+    const stage5Active = await page.getByText('STAGE 05 (LAUNCH)').isVisible();
     if (!stage5Active) throw new Error('Startup Journey Stage 05 interaction failed');
 
     // Gallery filters & lightbox keyboard nav

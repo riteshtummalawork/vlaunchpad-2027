@@ -26,8 +26,8 @@ export function CountdownBand() {
             <Clock className="w-5 h-5 text-[var(--brand-accent)]" aria-hidden="true" />
           </div>
           <div>
-            <p className="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--brand-gold)]">
-              Mission Clock · V-LaunchPad 2027
+            <p className="text-sm font-semibold text-[var(--brand-gold)]">
+              V-LaunchPad 2027 Countdown
             </p>
             <p className="text-sm text-[var(--text-light-muted)] mt-1">
               {countdown.status === 'coming-soon'
@@ -42,13 +42,13 @@ export function CountdownBand() {
         {countdown.status === 'coming-soon' ? (
           <div className="flex flex-wrap items-center gap-4">
             <div className="px-5 py-3 rounded-lg border border-[var(--brand-accent)]/40 bg-[var(--brand-accent-soft)]">
-              <span className="font-display font-bold text-lg sm:text-xl tracking-wide text-white uppercase">
+              <span className="font-display font-bold text-lg sm:text-xl text-[var(--text-light)]">
                 Coming Soon
               </span>
             </div>
             <Link
               to="/schedule"
-              className="touch-target inline-flex items-center px-4 py-2.5 rounded-md border border-[var(--border-dark-strong)] text-xs font-mono-tech uppercase tracking-wider text-white hover:bg-white/10 transition-colors"
+              className="touch-target inline-flex items-center px-4 py-2.5 rounded-md border border-[var(--border-dark-strong)] text-sm font-medium text-[var(--text-light)] hover:bg-white/10 transition-colors"
             >
               View Schedule Status
             </Link>
@@ -60,10 +60,10 @@ export function CountdownBand() {
                 key={unit.label}
                 className="min-w-[66px] sm:min-w-[84px] px-3 py-2.5 rounded-lg border border-[var(--border-dark-strong)] bg-[var(--bg-obsidian)] text-center"
               >
-                <div className="font-mono-tech font-semibold text-xl sm:text-3xl text-white">
+                <div className="font-mono-tech font-semibold text-xl sm:text-3xl text-[var(--text-light)]">
                   {unit.value}
                 </div>
-                <div className="font-mono-tech text-[10px] uppercase tracking-widest text-[var(--text-light-muted)] mt-0.5">
+                <div className="text-xs text-[var(--text-light-muted)] mt-0.5">
                   {unit.label}
                 </div>
               </div>

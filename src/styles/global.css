@@ -1,3 +1,4 @@
+/* Hallmark · v2.0.0 | genre:editorial | theme:custom-vitap | critique:tokenized-surfaces-balanced-heads-4px-scale */
 @import "tailwindcss";
 @import "./tokens.css";
 
@@ -38,6 +39,7 @@
   h4 {
     font-family: var(--font-display);
     font-style: normal;
+    text-wrap: balance;
     letter-spacing: -0.02em;
     line-height: 1.08;
     margin: 0;
@@ -61,6 +63,19 @@
   select,
   textarea {
     font: inherit;
+  }
+
+  button:active,
+  a:active {
+    opacity: 0.9;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 
   :focus-visible {
@@ -120,9 +135,9 @@
   top: -100px;
   left: 16px;
   z-index: 1000;
-  padding: 12px 18px;
+  padding: 12px 16px;
   background: var(--brand-accent);
-  color: #ffffff;
+  color: var(--text-on-accent);
   font-weight: 600;
   border-radius: var(--radius-sm);
   transition: top var(--duration-fast) ease;
@@ -132,7 +147,6 @@
   top: 16px;
 }
 
-/* Custom scrollbar for horizontal timeline without breaking mobile scroll */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

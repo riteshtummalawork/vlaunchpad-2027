@@ -27,7 +27,7 @@ export const SPONSORS_CONFIG: {
   sponsors: [
     {
       id: 'sp-title',
-      name: 'Title Partner — To Be Announced',
+      name: 'Title Partner (To Be Announced)',
       category: 'Title Partner',
       logoSrc: null,
       websiteUrl: null,
@@ -35,7 +35,7 @@ export const SPONSORS_CONFIG: {
     },
     {
       id: 'sp-platinum',
-      name: 'Platinum Sponsor — To Be Announced',
+      name: 'Platinum Sponsor (To Be Announced)',
       category: 'Platinum Sponsor',
       logoSrc: null,
       websiteUrl: null,
@@ -43,7 +43,7 @@ export const SPONSORS_CONFIG: {
     },
     {
       id: 'sp-eco',
-      name: 'Ecosystem Partner — V-TBIF (VIT-AP TBI Foundation)',
+      name: 'Ecosystem Partner: V-TBIF (VIT-AP TBI Foundation)',
       category: 'Ecosystem Partner',
       logoSrc: null,
       websiteUrl: 'https://vitap.ac.in',
@@ -51,7 +51,7 @@ export const SPONSORS_CONFIG: {
     },
     {
       id: 'sp-inc',
-      name: 'Incubation Partner — VIT-AP IIEC',
+      name: 'Incubation Partner: VIT-AP IIEC',
       category: 'Incubation Partner',
       logoSrc: null,
       websiteUrl: 'https://vitap.ac.in',

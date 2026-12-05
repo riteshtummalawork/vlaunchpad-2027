@@ -11,40 +11,31 @@ import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
 gsap.registerPlugin(ScrollTrigger);
 
 function GalleryStreamCard({ item }: { item: GalleryItem }) {
-  const isLightBackdrop = item.src.includes('vitap') || item.src.includes('vtbif');
-  const isLogo = item.src.includes('logos/');
-
   return (
     <Link
       to="/gallery"
-      className="group shrink-0 w-[180px] sm:w-[205px] md:w-[220px] rounded-xl overflow-hidden border border-[var(--border-light)] bg-[#0C0E13] text-white flex flex-col justify-between hover:border-[var(--brand-accent)] transition-colors"
+      className="group shrink-0 w-[180px] sm:w-[205px] md:w-[220px] rounded-xl overflow-hidden border border-[var(--border-light)] bg-[var(--bg-card-dark)] text-[var(--text-light)] flex flex-col justify-between hover:border-[var(--brand-accent)] transition-colors"
     >
-      <div
-        className={`aspect-[16/10] overflow-hidden flex items-center justify-center ${
-          isLightBackdrop ? 'bg-white p-3' : 'bg-[#08090C]'
-        }`}
-      >
+      <div className="aspect-[16/10] overflow-hidden flex items-center justify-center bg-[var(--bg-obsidian)]">
         <img
           src={item.src}
           alt={item.title}
           loading="eager"
           decoding="async"
-          className={`w-full h-full group-hover:scale-[1.04] transition-transform duration-500 ${
-            isLogo ? 'object-contain p-2' : 'object-cover'
-          }`}
+          className="w-full h-full object-cover"
         />
       </div>
       <div className="p-3 flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <span className="font-mono-tech text-[9px] uppercase tracking-widest text-[var(--brand-gold)] block truncate">
-            {item.edition} · {item.category}
+          <span className="text-[11px] text-[var(--brand-gold)] block truncate">
+            {item.edition}, {item.category}
           </span>
-          <h3 className="font-display font-bold text-xs sm:text-sm text-white mt-0.5 truncate">
+          <h3 className="font-display font-bold text-xs sm:text-sm text-[var(--text-light)] mt-0.5 truncate">
             {item.title}
           </h3>
         </div>
         <ArrowRight
-          className="w-3.5 h-3.5 text-[var(--text-light-muted)] group-hover:text-white shrink-0"
+          className="w-3.5 h-3.5 text-[var(--text-light-muted)] group-hover:text-[var(--text-light)] shrink-0"
           aria-hidden="true"
         />
       </div>
@@ -116,20 +107,15 @@ export function GalleryPreviewSection() {
       <div className="container-editorial mb-10">
         <RevealText>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <div>
-              <p className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[var(--brand-accent)]">
-                Visual Archive · Kinetic Stream
-              </p>
-              <h2
-                className="font-display font-extrabold text-[var(--text-dark)] mt-2"
-                style={{ fontSize: 'var(--text-h2)' }}
-              >
-                Inside The LaunchPad
-              </h2>
-            </div>
+            <h2
+              className="font-display font-extrabold text-[var(--text-dark)]"
+              style={{ fontSize: 'var(--text-h2)' }}
+            >
+              Inside The LaunchPad
+            </h2>
             <Link
               to="/gallery"
-              className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[var(--text-dark)] text-white text-sm font-semibold hover:bg-[var(--brand-accent)] transition-colors shrink-0"
+              className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[var(--text-dark)] text-[var(--text-on-accent)] text-sm font-semibold hover:bg-[var(--brand-accent)] transition-colors shrink-0"
             >
               <Images className="w-4 h-4" aria-hidden="true" />
               <span>Open Full Gallery</span>
@@ -139,7 +125,6 @@ export function GalleryPreviewSection() {
         </RevealText>
       </div>
 
-      {/* Dual-Direction Kinetic Scrolling Stream (pauses on hover/focus) */}
       <div className="gallery-stream-group space-y-5">
         <div className="w-full overflow-hidden">
           <div ref={row1ParallaxRef} className="w-max">

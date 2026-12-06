@@ -263,6 +263,11 @@ async function runAudit() {
     await page.waitForTimeout(750);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-desktop-1440.png') });
 
+    // Capture upsized live CountdownBand section
+    await page.locator('[aria-label="Event Countdown"]').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'countdown-1440.png') });
+
     // Capture bottom kinetic gallery preview section
     await page.evaluate(() => {
       const heading = Array.from(document.querySelectorAll('h2')).find((el) =>

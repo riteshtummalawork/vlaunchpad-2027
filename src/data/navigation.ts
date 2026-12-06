@@ -2,6 +2,7 @@ export interface NavChild {
   label: string;
   to: string;
   description?: string;
+  group?: string;
 }
 
 export interface NavItem {
@@ -20,6 +21,18 @@ export const PRIMARY_NAV: NavItem[] = [
       { label: 'About V-LaunchPad', to: '/about', description: 'Vision, purpose & the 6th Edition' },
       { label: 'About the Organisers', to: '/organisers', description: 'VIT-AP University, VSB & IIEC' },
       { label: 'FAQs', to: '/faqs', description: 'Answers on format, tracks & logistics' },
+      {
+        label: 'Editions 1–5 Archive',
+        to: '/previous-editions',
+        description: '2022–2026 journey & 2027 chapter',
+        group: 'Previous Editions',
+      },
+      {
+        label: 'Gallery',
+        to: '/gallery',
+        description: 'Edition photos, moments & reels',
+        group: 'Previous Editions',
+      },
     ],
   },
   {
@@ -41,14 +54,6 @@ export const PRIMARY_NAV: NavItem[] = [
     children: [
       { label: 'Speakers & Jury', to: '/speakers', description: 'Keynote leaders & pitch evaluators' },
       { label: 'Mentors', to: '/mentors', description: 'Startup coaches & domain advisors' },
-    ],
-  },
-  {
-    id: 'legacy',
-    label: 'Previous Editions',
-    children: [
-      { label: 'Editions 1–5 Archive', to: '/previous-editions', description: '2022–2026 journey & 2027 chapter' },
-      { label: 'Gallery', to: '/gallery', description: 'Edition photos, moments & reels' },
     ],
   },
   { id: 'sponsors', label: 'Sponsors', to: '/sponsors' },

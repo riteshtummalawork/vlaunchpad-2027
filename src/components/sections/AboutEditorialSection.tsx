@@ -8,35 +8,23 @@ import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 const PILLARS = [
-  {
-    code: '01',
-    name: 'Ideate',
-    detail: 'Transform campus insights and research breakthroughs into structured, problem-first venture theses.',
-  },
-  {
-    code: '02',
-    name: 'Validate',
-    detail: 'Stress-test unit economics, user discovery, and technical viability through practitioner mentor clinics.',
-  },
-  {
-    code: '03',
-    name: 'Launch',
-    detail: 'Step onto a national pitching stage in Amaravati before industry jury leaders, angels, and incubators.',
-  },
+  { code: '01', name: 'Ideate' },
+  { code: '02', name: 'Validate' },
+  { code: '03', name: 'Launch' },
 ];
 
 function ChevronBackdrop({ index }: { index: number }) {
-  // Desktop chevron geometry inside 220x230 space with non-scaling stroke for razor-sharp uniform lines
+  // Desktop chevron geometry inside 220x110 horizontal band with non-scaling stroke
   const points =
     index === 0
-      ? '2,2 196,2 218,115 196,228 2,228'
+      ? '2,2 194,2 218,55 194,108 2,108'
       : index === 1
-        ? '2,2 196,2 218,115 196,228 2,228 24,115'
-        : '2,2 218,2 218,228 2,228 24,115';
+        ? '2,2 194,2 218,55 194,108 2,108 24,55'
+        : '2,2 218,2 218,108 2,108 24,55';
 
   return (
     <svg
-      viewBox="0 0 220 230"
+      viewBox="0 0 220 110"
       preserveAspectRatio="none"
       aria-hidden="true"
       className="hidden md:block absolute inset-0 w-full h-full pointer-events-none"
@@ -123,20 +111,17 @@ export function AboutEditorialSection() {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.35, delay: idx * 0.08, ease: EASE_OUT }}
-                        className={`group relative flex-1 rounded-xl md:rounded-none border md:border-0 border-[var(--brand-accent)]/45 bg-[var(--bg-white)] md:bg-transparent p-5 ${desktopPadClass} md:py-6 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5`}
+                        className={`group relative flex-1 rounded-xl md:rounded-none border md:border-0 border-[var(--brand-accent)]/45 bg-[var(--bg-white)] md:bg-transparent px-5 py-4 ${desktopPadClass} md:py-6 flex flex-col justify-center transition-transform duration-200 hover:-translate-y-0.5`}
                       >
                         <ChevronBackdrop index={idx} />
 
-                        <div className="relative z-10 space-y-2">
+                        <div className="relative z-10 flex md:flex-col items-center md:items-start justify-center gap-2.5 md:gap-1">
                           <span className="font-mono-tech text-xs font-semibold text-[var(--brand-accent)]">
                             {pillar.code}
                           </span>
-                          <h4 className="font-display font-bold text-lg text-[var(--text-dark)]">
+                          <h4 className="font-display font-bold text-lg sm:text-xl text-[var(--text-dark)]">
                             {pillar.name}
                           </h4>
-                          <p className="text-xs sm:text-sm text-[var(--text-dark-muted)] leading-relaxed">
-                            {pillar.detail}
-                          </p>
                         </div>
                       </motion.div>
 

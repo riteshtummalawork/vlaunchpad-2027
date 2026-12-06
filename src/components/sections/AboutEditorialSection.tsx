@@ -1,7 +1,6 @@
-import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowRight, ChevronRight } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { EVENT_CONFIG } from '@/data/event';
 import { RevealText } from '@/components/animations/RevealText';
 import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
@@ -25,6 +24,36 @@ const PILLARS = [
     detail: 'Step onto a national pitching stage in Amaravati before industry jury leaders, angels, and incubators.',
   },
 ];
+
+function ChevronBackdrop({ index }: { index: number }) {
+  // Desktop chevron geometry inside 220x230 space with non-scaling stroke for razor-sharp uniform lines
+  const points =
+    index === 0
+      ? '2,2 196,2 218,115 196,228 2,228'
+      : index === 1
+        ? '2,2 196,2 218,115 196,228 2,228 24,115'
+        : '2,2 218,2 218,228 2,228 24,115';
+
+  return (
+    <svg
+      viewBox="0 0 220 230"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className="hidden md:block absolute inset-0 w-full h-full pointer-events-none"
+    >
+      <polygon
+        points={points}
+        fill="var(--bg-white)"
+        stroke="var(--brand-accent)"
+        strokeOpacity="0.65"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+        className="transition-[stroke-opacity,fill] duration-200 group-hover:[stroke-opacity:1]"
+      />
+    </svg>
+  );
+}
 
 export function AboutEditorialSection() {
   const reducedMotion = useReducedMotionPreference();
@@ -78,67 +107,49 @@ export function AboutEditorialSection() {
                 </span>
               </div>
 
-              <div className="pt-6 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-2.5 md:gap-2">
-                {PILLARS.map((pillar, idx) => (
-                  <Fragment key={pillar.code}>
-                    <motion.div
-                      initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.35, delay: idx * 0.08, ease: EASE_OUT }}
-                      className="group rounded-xl border border-[var(--border-light-strong)] bg-[var(--bg-white)] p-4 sm:p-5 flex flex-col justify-between gap-3 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--brand-accent)]/60"
-                    >
-                      <div className="space-y-3">
-                        {/* Internal stage track header */}
-                        <div className="flex items-center gap-2">
-                          <span className="inline-flex items-center justify-center w-7 h-7 rounded-full border border-[var(--brand-accent)]/35 bg-[var(--brand-accent-soft)] font-mono-tech text-xs font-bold text-[var(--brand-accent)] transition-colors duration-200 group-hover:bg-[var(--brand-accent)] group-hover:text-[var(--text-on-accent)] shrink-0">
+              <div className="pt-6 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-1.5 items-stretch">
+                {PILLARS.map((pillar, idx) => {
+                  const desktopPadClass =
+                    idx === 0
+                      ? 'md:pl-5 md:pr-8'
+                      : idx === 1
+                        ? 'md:pl-9 md:pr-8'
+                        : 'md:pl-9 md:pr-5';
+
+                  return (
+                    <div key={pillar.code} className="flex flex-col">
+                      <motion.div
+                        initial={reducedMotion ? false : { opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.35, delay: idx * 0.08, ease: EASE_OUT }}
+                        className={`group relative flex-1 rounded-xl md:rounded-none border md:border-0 border-[var(--brand-accent)]/45 bg-[var(--bg-white)] md:bg-transparent p-5 ${desktopPadClass} md:py-6 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5`}
+                      >
+                        <ChevronBackdrop index={idx} />
+
+                        <div className="relative z-10 space-y-2">
+                          <span className="font-mono-tech text-xs font-semibold text-[var(--brand-accent)]">
                             {pillar.code}
                           </span>
-                          <span
-                            aria-hidden="true"
-                            className="h-[2px] flex-1 border-b border-dashed border-[var(--brand-accent)]/40"
-                          />
-                          <ChevronRight
-                            className="w-3.5 h-3.5 text-[var(--brand-accent)]/70 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          />
+                          <h4 className="font-display font-bold text-lg text-[var(--text-dark)]">
+                            {pillar.name}
+                          </h4>
+                          <p className="text-xs sm:text-sm text-[var(--text-dark-muted)] leading-relaxed">
+                            {pillar.detail}
+                          </p>
                         </div>
+                      </motion.div>
 
-                        <h4 className="font-display font-bold text-lg text-[var(--text-dark)]">
-                          {pillar.name}
-                        </h4>
-                        <p className="text-xs sm:text-sm text-[var(--text-dark-muted)] leading-relaxed">
-                          {pillar.detail}
-                        </p>
-                      </div>
-                    </motion.div>
-
-                    {idx < PILLARS.length - 1 && (
-                      <div
-                        aria-hidden="true"
-                        className="flex items-center justify-center py-0.5 md:py-0 md:px-0.5"
-                      >
-                        {/* Desktop horizontal track arrow */}
-                        <div className="hidden md:flex items-center gap-0.5">
-                          <span className="w-2.5 h-[2px] bg-[var(--brand-accent)]/45 rounded-full" />
-                          <span className="w-7 h-7 rounded-full border border-[var(--brand-accent)]/40 bg-[var(--bg-white)] flex items-center justify-center text-[var(--brand-accent)]">
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </span>
-                          <span className="w-2.5 h-[2px] bg-[var(--brand-accent)]/45 rounded-full" />
-                        </div>
-
-                        {/* Mobile vertical track arrow */}
-                        <div className="flex md:hidden flex-col items-center gap-0.5">
-                          <span className="w-[2px] h-2 bg-[var(--brand-accent)]/45 rounded-full" />
-                          <span className="w-7 h-7 rounded-full border border-[var(--brand-accent)]/40 bg-[var(--bg-white)] flex items-center justify-center text-[var(--brand-accent)]">
+                      {idx < PILLARS.length - 1 && (
+                        <div aria-hidden="true" className="flex md:hidden justify-center pt-2">
+                          <span className="w-7 h-7 rounded-full border border-[var(--brand-accent)]/45 bg-[var(--bg-white)] flex items-center justify-center text-[var(--brand-accent)]">
                             <ArrowDown className="w-3.5 h-3.5" />
                           </span>
-                          <span className="w-[2px] h-2 bg-[var(--brand-accent)]/45 rounded-full" />
                         </div>
-                      </div>
-                    )}
-                  </Fragment>
-                ))}
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

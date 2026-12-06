@@ -10,7 +10,7 @@ export default function NotFoundPage() {
   });
 
   return (
-    <section className="surface-paper min-h-[82dvh] pt-32 pb-20 flex items-center">
+    <section className="surface-paper min-h-[82dvh] pt-36 pb-20 flex items-center">
       <div className="container-editorial max-w-3xl text-center space-y-6">
         <h1 className="font-display font-extrabold text-5xl sm:text-7xl text-[var(--text-dark)]">
           Page Not Found

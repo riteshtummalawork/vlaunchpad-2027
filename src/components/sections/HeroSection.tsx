@@ -21,7 +21,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[86dvh] pt-28 pb-16 md:pt-36 md:pb-24 flex items-center justify-center surface-paper overflow-hidden border-b border-[var(--border-light)]"
+      className="relative min-h-[86dvh] pt-36 pb-16 md:pt-44 md:pb-24 flex items-center justify-center surface-paper overflow-hidden border-b border-[var(--border-light)]"
     >
       {/* Official VIT-AP University Campus Background Photo with subtle architectural zoom & scroll parallax */}
       <motion.div
@@ -61,8 +61,19 @@ export function HeroSection() {
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EASE_OUT }}
-            className="flex flex-wrap items-center justify-center gap-3"
+            className="flex flex-wrap items-center justify-center gap-3.5"
           >
+            <img
+              src="/assets/logos/iiec-hero-logo.png"
+              alt="IIEC, Innovation, Incubation and Entrepreneurship Cell"
+              width={107}
+              height={40}
+              className="h-9 sm:h-10 w-auto object-contain"
+            />
+            <span
+              aria-hidden="true"
+              className="hidden sm:block h-6 w-px bg-[var(--border-light-strong)]"
+            />
             <span className="inline-flex items-center px-3.5 py-1.5 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-xs font-semibold text-[var(--text-dark)]">
               {EVENT_CONFIG.editionLabel}, {EVENT_CONFIG.organisers.host}
             </span>

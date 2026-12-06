@@ -22,7 +22,7 @@ export function PageHeader({
 
   return (
     <section
-      className={`relative pt-28 pb-14 md:pt-32 md:pb-20 border-b border-[var(--border-light)] ${
+      className={`relative pt-36 pb-14 md:pt-40 md:pb-20 border-b border-[var(--border-light)] ${
         isStone ? 'surface-stone' : 'surface-paper'
       }`}
     >

@@ -177,6 +177,15 @@
   }
 }
 
+.animate-header-ticker {
+  animation: gallery-marquee-left 28s linear infinite;
+}
+
+.header-ticker-group:hover .animate-header-ticker,
+.header-ticker-group:focus-within .animate-header-ticker {
+  animation-play-state: paused;
+}
+
 .animate-gallery-left {
   animation: gallery-marquee-left 34s linear infinite;
 }

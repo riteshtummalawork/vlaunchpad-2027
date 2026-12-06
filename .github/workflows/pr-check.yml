@@ -1,0 +1,64 @@
+name: Team Branch Conflict & Build Check
+
+on:
+  push:
+    branches-ignore:
+      - 'main'
+  pull_request:
+    branches:
+      - 'main'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conflict-and-build-check:
+    name: Verify Merge Conflicts & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check for merge conflicts against main
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          git fetch origin main
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          if ! git merge --no-commit --no-ff origin/main; then
+            echo "### Merge Conflict Detected Against \`main\`" >> "$GITHUB_STEP_SUMMARY"
+            echo "Branch \`${GITHUB_REF_NAME}\` pushed by \`${GITHUB_ACTOR}\` has conflicts with \`main\`." >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "**Conflicting files:**" >> "$GITHUB_STEP_SUMMARY"
+            git diff --name-only --diff-filter=U | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "Please sync with \`origin/main\`, resolve conflicts, and notify @riteshtummalawork." >> "$GITHUB_STEP_SUMMARY"
+            git merge --abort || true
+            exit 1
+          fi
+
+          echo "### Merge Conflict Check Passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "No merge conflicts detected between \`${GITHUB_REF_NAME}\` and \`origin/main\`." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type check
+        run: npm run lint
+
+      - name: Production Vite build
+        run: npm run build

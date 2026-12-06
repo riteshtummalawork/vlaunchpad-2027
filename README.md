@@ -87,3 +87,11 @@ Run `npm run build` to generate the production `dist/` directory.
 ### Connecting the Official Domain (`vlaunchpad.in`)
 1. Point the apex `@` A record (or ALIAS/ANAME) and `www` CNAME record at your chosen host's DNS targets (Netlify, Vercel, Cloudflare Pages, or GoDaddy hosting IP).
 2. Enable automatic TLS/SSL (HTTPS) and set `https://vlaunchpad.in` as the primary canonical domain.
+
+---
+
+## Team Workflow & Branch Protection
+
+- **Protected `main` Branch**: Contributors work on feature branches (e.g. `feat/sponsors-update`) and open Pull Requests into `main`.
+- **Automatic Conflict & Build Checks**: `.github/workflows/pr-check.yml` checks every pushed branch for merge conflicts against `main` and runs `npm run lint` + `npm run build` on Pull Requests.
+- **Owner Review**: `.github/CODEOWNERS` assigns `@riteshtummalawork` automatically as required reviewer before any change merges into `main` and triggers live deployment.

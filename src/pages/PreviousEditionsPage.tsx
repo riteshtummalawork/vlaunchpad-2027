@@ -28,7 +28,7 @@ export default function PreviousEditionsPage() {
         breadcrumbLabel="Previous Editions"
       />
 
-      <section className="surface-ivory py-20 md:py-24 border-b border-[var(--border-light)]">
+      <section className="surface-paper py-20 md:py-24 border-b border-[var(--border-light)]">
         <div className="container-editorial space-y-10">
           <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Select Previous Edition">
             {PREVIOUS_EDITIONS.map((ed) => {
@@ -42,11 +42,15 @@ export default function PreviousEditionsPage() {
                   onClick={() => setSelectedEdition(ed.editionNumber)}
                   className={`touch-target px-5 py-3 rounded-xl border font-display font-bold text-sm sm:text-base transition-colors ${
                     active
-                      ? 'bg-[var(--bg-card-dark)] text-[var(--text-on-accent)] border-[var(--bg-card-dark)]'
+                      ? 'bg-[var(--text-dark)] text-[var(--text-on-accent)] border-[var(--text-dark)]'
                       : 'bg-[var(--bg-white)] text-[var(--text-dark)] border-[var(--border-light)] hover:border-[var(--text-dark)]'
                   }`}
                 >
-                  <span className="font-mono-tech text-xs text-[var(--brand-accent)] mr-2">
+                  <span
+                    className={`font-mono-tech text-xs mr-2 ${
+                      active ? 'text-[var(--text-footer-muted)]' : 'text-[var(--brand-accent)]'
+                    }`}
+                  >
                     0{ed.editionNumber}
                   </span>
                   <span>{ed.year}</span>
@@ -90,7 +94,7 @@ export default function PreviousEditionsPage() {
 
               <div className="pt-4 border-t border-[var(--border-light)] grid gap-4 sm:grid-cols-3">
                 {current.verifiedStats.map((st) => (
-                  <div key={st.label} className="p-4 rounded-xl bg-[var(--bg-ivory)]">
+                  <div key={st.label} className="p-4 rounded-xl bg-[var(--bg-paper)] border border-[var(--border-light)]">
                     <div className="font-display font-bold text-xl text-[var(--text-dark)]">
                       {st.value}
                     </div>
@@ -103,7 +107,7 @@ export default function PreviousEditionsPage() {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-ivory-warm)] p-6 text-center space-y-3">
+              <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-stone)] p-6 text-center space-y-3">
                 {current.posterSrc ? (
                   <img
                     src={current.posterSrc}
@@ -123,7 +127,7 @@ export default function PreviousEditionsPage() {
                 )}
               </div>
 
-              <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-ivory)] p-5 space-y-3">
+              <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-paper)] p-5 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[var(--brand-accent)]">
                   <Trophy className="w-4 h-4" aria-hidden="true" />
                   <span>Winners Archive</span>
@@ -163,21 +167,21 @@ export default function PreviousEditionsPage() {
 
       <section
         id="edition-2027"
-        className="surface-obsidian py-20 md:py-28"
+        className="surface-stone py-20 md:py-28"
       >
         <div className="container-editorial">
-          <div className="rounded-2xl border border-[var(--brand-accent)]/50 bg-[var(--bg-card-dark-deep)] p-8 sm:p-12 grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="rounded-2xl border border-[var(--border-light-strong)] bg-[var(--bg-white)] p-8 sm:p-12 grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] border border-[var(--brand-accent)]/40 text-xs font-medium text-[var(--text-light)]">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] border border-[var(--brand-accent)]/30 text-xs font-semibold text-[var(--brand-accent)]">
                 Next Chapter (2027)
               </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[var(--text-light)]">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[var(--text-dark)]">
                 {SIXTH_EDITION_HIGHLIGHT.title}
               </h2>
-              <p className="text-[var(--text-light-muted)] text-base sm:text-lg leading-relaxed">
+              <p className="text-[var(--text-dark-muted)] text-base sm:text-lg leading-relaxed">
                 {SIXTH_EDITION_HIGHLIGHT.description}
               </p>
-              <ul className="space-y-2 pl-5 text-sm sm:text-base text-[var(--text-light)]">
+              <ul className="space-y-2 pl-5 text-sm sm:text-base text-[var(--text-dark)]">
                 {SIXTH_EDITION_HIGHLIGHT.highlights.map((hl) => (
                   <li key={hl}>{hl}</li>
                 ))}
@@ -189,12 +193,12 @@ export default function PreviousEditionsPage() {
                 {SIXTH_EDITION_HIGHLIGHT.verifiedStats.map((st) => (
                   <div
                     key={st.label}
-                    className="p-4 rounded-xl border border-[var(--border-dark)] bg-white/[0.03] flex items-center justify-between"
+                    className="p-4 rounded-xl border border-[var(--border-light)] bg-[var(--bg-paper)] flex items-center justify-between"
                   >
-                    <span className="text-xs text-[var(--text-light-muted)]">
+                    <span className="text-xs text-[var(--text-dark-muted)]">
                       {st.label}
                     </span>
-                    <span className="font-display font-bold text-lg text-[var(--brand-gold)]">
+                    <span className="font-display font-bold text-lg text-[var(--brand-accent)]">
                       {st.value}
                     </span>
                   </div>

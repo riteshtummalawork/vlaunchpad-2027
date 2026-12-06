@@ -19,25 +19,25 @@ export default function MentorsPage() {
         breadcrumbLabel="Mentors"
       />
 
-      <section className="surface-charcoal py-16 border-b border-[var(--border-dark)]">
+      <section className="surface-paper py-16 border-b border-[var(--border-light)]">
         <div className="container-editorial grid gap-6 md:grid-cols-3">
           {MENTORS_CONFIG.mentorshipTracks.map((track, idx) => (
             <div
               key={track.id}
-              className="rounded-xl border border-[var(--border-dark)] bg-[var(--bg-obsidian)] p-6 space-y-2.5"
+              className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 space-y-2.5"
             >
               <div className="flex items-center gap-2 text-xs font-semibold text-[var(--brand-gold)]">
                 <Compass className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />
                 <span>Clinic 0{idx + 1}</span>
               </div>
-              <h2 className="font-display font-bold text-xl text-[var(--text-light)]">{track.title}</h2>
-              <p className="text-sm text-[var(--text-light-muted)]">{track.focus}</p>
+              <h2 className="font-display font-bold text-xl text-[var(--text-dark)]">{track.title}</h2>
+              <p className="text-sm text-[var(--text-dark-muted)]">{track.focus}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="surface-ivory py-20 md:py-24">
+      <section className="surface-stone py-20 md:py-24">
         <div className="container-editorial space-y-8">
           <h2 className="font-display font-extrabold text-3xl text-[var(--text-dark)]">
             2027 Mentor Cohort

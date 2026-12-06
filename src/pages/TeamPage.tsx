@@ -26,7 +26,7 @@ export default function TeamPage() {
         breadcrumbLabel="Organising Team"
       />
 
-      <section className="surface-ivory py-16 md:py-24">
+      <section className="surface-paper py-16 md:py-24">
         <div className="container-editorial space-y-12">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter team categories">
             <button
@@ -34,7 +34,7 @@ export default function TeamPage() {
               onClick={() => setSelectedCategory('all')}
               className={`touch-target px-4 py-2 rounded-full text-xs font-medium transition-colors ${
                 selectedCategory === 'all'
-                  ? 'bg-[var(--bg-card-dark)] text-[var(--text-on-accent)]'
+                  ? 'bg-[var(--text-dark)] text-[var(--text-on-accent)]'
                   : 'bg-[var(--bg-white)] border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
               }`}
             >
@@ -85,7 +85,7 @@ export default function TeamPage() {
                         key={member.id}
                         className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 flex items-center gap-4"
                       >
-                        <div className="w-16 h-16 rounded-xl bg-[var(--bg-ivory-warm)] border border-[var(--border-light)] flex items-center justify-center shrink-0 overflow-hidden">
+                        <div className="w-16 h-16 rounded-xl bg-[var(--bg-stone)] border border-[var(--border-light)] flex items-center justify-center shrink-0 overflow-hidden">
                           {member.photoSrc ? (
                             <img
                               src={member.photoSrc}

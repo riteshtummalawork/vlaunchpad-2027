@@ -5,7 +5,7 @@ import { RegistrationButton } from '@/components/ui/RegistrationButton';
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-[92dvh] pt-28 pb-16 md:pt-36 md:pb-24 flex items-center surface-obsidian overflow-hidden border-b border-[var(--border-dark)]">
+    <section className="relative min-h-[86dvh] pt-28 pb-16 md:pt-36 md:pb-24 flex items-center surface-paper overflow-hidden border-b border-[var(--border-light)]">
       {/* Official VIT-AP University Campus Background Photo at 20% Transparency */}
       <picture aria-hidden="true" className="pointer-events-none absolute inset-0">
         <source srcSet="/assets/graphics/vitap-campus.webp" type="image/webp" />
@@ -19,27 +19,27 @@ export function HeroSection() {
         />
       </picture>
 
-      {/* Subtle Edge Blend into Obsidian */}
+      {/* Subtle Daylight Paper Wash for Legibility */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(8,9,12,0.45) 0%, rgba(8,9,12,0.15) 45%, rgba(8,9,12,0.85) 100%)',
+            'linear-gradient(180deg, rgba(250,250,248,0.72) 0%, rgba(250,250,248,0.52) 50%, rgba(250,250,248,0.92) 100%)',
         }}
       />
 
       <div className="container-editorial relative z-10 w-full">
         <div className="space-y-7">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center px-3 py-1.5 rounded-md border border-[var(--brand-accent)]/45 bg-[var(--brand-accent-soft)] text-xs font-medium text-[var(--text-light)]">
+            <span className="inline-flex items-center px-3 py-1.5 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-xs font-semibold text-[var(--text-dark)]">
               {EVENT_CONFIG.editionLabel}, {EVENT_CONFIG.organisers.host}
             </span>
           </div>
 
           <div className="space-y-3">
             <h1
-              className="group relative inline-block font-display font-extrabold tracking-tight text-[var(--text-light)] uppercase leading-[1.02] whitespace-nowrap transition-transform duration-300 ease-out hover:-translate-y-1 cursor-default select-none"
+              className="group relative inline-block font-display font-extrabold tracking-tight text-[var(--text-dark)] uppercase leading-[1.02] whitespace-nowrap transition-transform duration-300 ease-out hover:-translate-y-1 cursor-default select-none"
               style={{ fontSize: 'clamp(1.5rem, 5.2vw, 5.25rem)' }}
             >
               <span className="inline-block">V-LAUNCHPAD</span>{' '}
@@ -57,32 +57,32 @@ export function HeroSection() {
           </div>
 
           <p
-            className="max-w-2xl text-[var(--text-light-muted)] leading-relaxed"
+            className="max-w-2xl text-[var(--text-dark-muted)] leading-relaxed"
             style={{ fontSize: 'var(--text-body-lg)' }}
           >
             {EVENT_CONFIG.subtitle} Co-hosted by{' '}
-            <span className="text-[var(--text-light)] font-medium">{EVENT_CONFIG.organisers.primaryUnit}</span>,{' '}
-            <span className="text-[var(--text-light)] font-medium">{EVENT_CONFIG.organisers.coHostUnit}</span>, and{' '}
-            <span className="text-[var(--text-light)] font-medium">V-TBIF</span>.
+            <span className="text-[var(--text-dark)] font-semibold">{EVENT_CONFIG.organisers.primaryUnit}</span>,{' '}
+            <span className="text-[var(--text-dark)] font-semibold">{EVENT_CONFIG.organisers.coHostUnit}</span>, and{' '}
+            <span className="text-[var(--text-dark)] font-semibold">V-TBIF</span>.
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5 pt-1">
             <RegistrationButton size="lg" />
             <Link
               to="/about"
-              className="touch-target inline-flex items-center gap-2 px-6 py-4 rounded-md border border-[var(--border-dark-strong)] text-[var(--text-light)] hover:bg-white/10 transition-colors font-semibold text-base"
+              className="touch-target inline-flex items-center gap-2 px-6 py-4 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[var(--text-dark)] hover:bg-[var(--bg-stone)] transition-colors font-semibold text-base"
             >
               <span>Explore V-LaunchPad</span>
-              <ArrowDownRight className="w-4 h-4 text-[var(--brand-gold)]" aria-hidden="true" />
+              <ArrowDownRight className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="pt-6 border-t border-[var(--border-dark)] grid gap-5 sm:grid-cols-2 max-w-2xl">
+          <div className="pt-6 border-t border-[var(--border-light-strong)] grid gap-5 sm:grid-cols-2 max-w-2xl">
             <div className="flex items-start gap-3">
               <Calendar className="w-4 h-4 text-[var(--brand-accent)] shrink-0 mt-1" aria-hidden="true" />
               <div>
-                <div className="text-xs text-[var(--text-light-muted)]">Summit Date</div>
-                <div className="text-sm font-medium text-[var(--text-light)]">
+                <div className="text-xs text-[var(--text-dark-muted)]">Summit Date</div>
+                <div className="text-sm font-semibold text-[var(--text-dark)]">
                   {EVENT_CONFIG.eventDateDisplay}
                 </div>
               </div>
@@ -90,8 +90,8 @@ export function HeroSection() {
             <div className="flex items-start gap-3">
               <MapPin className="w-4 h-4 text-[var(--brand-gold)] shrink-0 mt-1" aria-hidden="true" />
               <div>
-                <div className="text-xs text-[var(--text-light-muted)]">Venue</div>
-                <div className="text-sm font-medium text-[var(--text-light)]">
+                <div className="text-xs text-[var(--text-dark-muted)]">Venue</div>
+                <div className="text-sm font-semibold text-[var(--text-dark)]">
                   {EVENT_CONFIG.venue.name}, {EVENT_CONFIG.venue.city}
                 </div>
               </div>

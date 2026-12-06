@@ -23,7 +23,7 @@ const PILLARS = [
 
 export function AboutEditorialSection() {
   return (
-    <section className="surface-ivory py-20 md:py-28 border-b border-[var(--border-light)]">
+    <section className="surface-white py-20 md:py-24 border-b border-[var(--border-light)]">
       <div className="container-editorial">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5 space-y-5">
@@ -49,7 +49,7 @@ export function AboutEditorialSection() {
                 </Link>
                 <Link
                   to="/organisers"
-                  className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-light-strong)] text-[var(--text-dark)] text-sm font-semibold hover:border-[var(--text-dark)] transition-colors"
+                  className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-light-strong)] text-[var(--text-dark)] text-sm font-semibold hover:bg-[var(--bg-stone)] transition-colors"
                 >
                   <span>Meet the Organisers</span>
                 </Link>
@@ -58,26 +58,26 @@ export function AboutEditorialSection() {
           </div>
 
           <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-xl overflow-hidden border border-[var(--border-light)] bg-[var(--bg-card-dark)] p-6 sm:p-8 text-[var(--text-light)]">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-dark)]">
-                <h3 className="font-display font-bold text-xl sm:text-2xl">
+            <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-paper)] p-6 sm:p-8">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-light)]">
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-[var(--text-dark)]">
                   Three-Stage Venture Trajectory
                 </h3>
-                <span className="text-xs text-[var(--text-light-muted)]">
+                <span className="text-xs font-medium text-[var(--text-dark-muted)]">
                   VSB, IIEC, V-TBIF at VIT-AP
                 </span>
               </div>
 
               <div className="grid gap-6 sm:grid-cols-3 pt-6">
                 {PILLARS.map((pillar) => (
-                  <div key={pillar.code} className="space-y-2.5 border-l border-[var(--border-dark-strong)] pl-4">
-                    <span className="font-mono-tech text-xs text-[var(--brand-accent)]">
+                  <div key={pillar.code} className="space-y-2 border-l-2 border-[var(--brand-accent)]/30 pl-4">
+                    <span className="font-mono-tech text-xs font-semibold text-[var(--brand-accent)]">
                       {pillar.code}
                     </span>
-                    <h4 className="font-display font-bold text-lg text-[var(--text-light)]">
+                    <h4 className="font-display font-bold text-lg text-[var(--text-dark)]">
                       {pillar.name}
                     </h4>
-                    <p className="text-xs sm:text-sm text-[var(--text-light-muted)] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[var(--text-dark-muted)] leading-relaxed">
                       {pillar.detail}
                     </p>
                   </div>

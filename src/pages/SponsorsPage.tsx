@@ -20,7 +20,7 @@ export default function SponsorsPage() {
         breadcrumbLabel="Sponsors & Partners"
       />
 
-      <section className="surface-ivory py-20 md:py-24 border-b border-[var(--border-light)]">
+      <section className="surface-paper py-20 md:py-24 border-b border-[var(--border-light)]">
         <div className="container-editorial space-y-14">
           {SPONSORS_CONFIG.categories.map((category) => {
             const matching = SPONSORS_CONFIG.sponsors.filter((s) => s.category === category);
@@ -86,17 +86,17 @@ export default function SponsorsPage() {
         </div>
       </section>
 
-      <section className="surface-obsidian py-16 md:py-20">
+      <section className="surface-stone py-16 md:py-20">
         <div className="container-editorial flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div className="space-y-2 max-w-xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-gold)]">
               <Handshake className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />
               <span>Become a 2027 Partner</span>
             </div>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-light)]">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-dark)]">
               Collaborate with V-LaunchPad 2027
             </h2>
-            <p className="text-sm sm:text-base text-[var(--text-light-muted)]">
+            <p className="text-sm sm:text-base text-[var(--text-dark-muted)]">
               Connect with venture funds, corporate innovation teams, and institutional sponsors supporting student entrepreneurship.
             </p>
           </div>

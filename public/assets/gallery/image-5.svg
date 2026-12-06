@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
-  <rect width="1200" height="750" fill="#101218" />
-  <rect x="28" y="28" width="1144" height="694" rx="18" stroke="#F5F2EB" stroke-opacity="0.14" stroke-dasharray="10 10" stroke-width="2" />
-  <text x="600" y="340" text-anchor="middle" fill="#D89A3C" font-family="monospace" font-size="22" letter-spacing="6">V-LAUNCHPAD GALLERY</text>
-  <text x="600" y="420" text-anchor="middle" fill="#F5F2EB" font-family="sans-serif" font-weight="800" font-size="76">IMAGE 05</text>
-  <text x="600" y="485" text-anchor="middle" fill="#A8A298" font-family="monospace" font-size="18">Upload event photo to public/assets/gallery/image-5.jpg</text>
+  <rect width="1200" height="750" fill="#F2F1ED" />
+  <rect x="28" y="28" width="1144" height="694" rx="14" stroke="#C8C6BF" stroke-dasharray="10 10" stroke-width="2" />
+  <text x="600" y="340" text-anchor="middle" fill="#A6192E" font-family="sans-serif" font-weight="600" font-size="22" letter-spacing="4">V-LAUNCHPAD GALLERY</text>
+  <text x="600" y="420" text-anchor="middle" fill="#14161A" font-family="sans-serif" font-weight="800" font-size="72">IMAGE 05</text>
+  <text x="600" y="485" text-anchor="middle" fill="#525866" font-family="monospace" font-size="18">Upload event photo to public/assets/gallery/image-5.jpg</text>
 </svg>

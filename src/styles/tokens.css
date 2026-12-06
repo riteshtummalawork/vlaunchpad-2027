@@ -1,35 +1,44 @@
-/* Hallmark · v2.0.0 | genre:editorial | theme:custom-vitap | critique:removed-eyebrows-tracked-caps-literal-hexes-and-dashes */
+/* Hallmark · v2.0.0 | genre:editorial | theme:institutional-daylight | critique:clean-daylight-paper-slate-ink-vitap-crimson */
 :root {
-  /* Core Surfaces */
-  --bg-obsidian: #08090c;
-  --bg-charcoal: #101218;
-  --bg-graphite: #181b24;
-  --bg-card-dark: #0c0e13;
-  --bg-card-dark-alt: #0d0f14;
-  --bg-card-dark-deep: #0d1017;
-  --bg-ivory: #f5f2eb;
-  --bg-ivory-warm: #ebe6db;
-  --bg-white: #fcfbf8;
+  /* Core Daylight Surfaces */
+  --bg-paper: #fafaf8;
+  --bg-stone: #f2f1ed;
+  --bg-stone-deep: #e7e5df;
+  --bg-white: #fdfcfa;
+  --bg-slate-footer: #16191f;
+
+  /* Mapped Surface Aliases */
+  --bg-obsidian: #fafaf8;
+  --bg-charcoal: #f2f1ed;
+  --bg-graphite: #e7e5df;
+  --bg-card-dark: #fdfcfa;
+  --bg-card-dark-alt: #fdfcfa;
+  --bg-card-dark-deep: #f2f1ed;
+  --bg-ivory: #fafaf8;
+  --bg-ivory-warm: #f2f1ed;
 
   /* Text Hierarchy */
-  --text-light: #f5f2eb;
-  --text-light-muted: #a8a298;
-  --text-on-accent: #faf8f5;
-  --text-dark: #111318;
-  --text-dark-muted: #535661;
+  --text-dark: #14161a;
+  --text-dark-muted: #525866;
+  --text-light: #14161a;
+  --text-light-muted: #525866;
+  --text-footer: #f5f5f3;
+  --text-footer-muted: #a1a7b3;
+  --text-on-accent: #fcfbfa;
 
-  /* Official Brand Accents */
-  --brand-accent: #c8102e;
-  --brand-accent-hover: #e01a3b;
-  --brand-accent-soft: rgba(200, 16, 46, 0.14);
-  --brand-gold: #d89a3c;
-  --brand-gold-soft: rgba(216, 154, 60, 0.14);
+  /* Institutional Accents (VIT-AP Crimson + Academic Navy) */
+  --brand-accent: #a6192e;
+  --brand-accent-hover: #8b1426;
+  --brand-accent-soft: rgba(166, 25, 46, 0.08);
+  --brand-gold: #1e3a5f;
+  --brand-gold-soft: rgba(30, 58, 95, 0.08);
 
-  /* Borders & Rules */
-  --border-dark: rgba(245, 242, 235, 0.12);
-  --border-dark-strong: rgba(245, 242, 235, 0.24);
-  --border-light: rgba(17, 19, 24, 0.12);
-  --border-light-strong: rgba(17, 19, 24, 0.24);
+  /* Crisp Hairline Rules */
+  --border-light: #e2e1dc;
+  --border-light-strong: #c8c6bf;
+  --border-dark: #e2e1dc;
+  --border-dark-strong: #c8c6bf;
+  --border-footer: rgba(245, 245, 243, 0.14);
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -38,23 +47,23 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Fluid Type Scale */
-  --text-hero: clamp(2.1rem, 4.3vw, 4.5rem);
-  --text-h1: clamp(2rem, 4vw, 3.85rem);
-  --text-h2: clamp(1.65rem, 3vw, 2.85rem);
-  --text-h3: clamp(1.2rem, 1.8vw, 1.6rem);
-  --text-body-lg: clamp(1.02rem, 1.2vw, 1.2rem);
-  --text-body: clamp(0.95rem, 1vw, 1.04rem);
+  --text-hero: clamp(2rem, 4.4vw, 4.5rem);
+  --text-h1: clamp(1.95rem, 3.8vw, 3.5rem);
+  --text-h2: clamp(1.55rem, 2.8vw, 2.5rem);
+  --text-h3: clamp(1.18rem, 1.6vw, 1.5rem);
+  --text-body-lg: clamp(1rem, 1.15vw, 1.15rem);
+  --text-body: clamp(0.95rem, 1vw, 1.02rem);
 
   /* Spacing & Layout */
-  --container-max: 1440px;
-  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --container-max: 1360px;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
   --nav-height: 64px;
   --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 
   /* Motion */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 180ms;
-  --duration-base: 340ms;
+  --duration-base: 300ms;
 }

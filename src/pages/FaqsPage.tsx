@@ -32,7 +32,7 @@ export default function FaqsPage() {
         breadcrumbLabel="FAQs"
       />
 
-      <section className="surface-ivory py-16 md:py-24">
+      <section className="surface-paper py-16 md:py-24">
         <div className="container-editorial max-w-4xl space-y-8">
           <div className="space-y-4">
             <div className="relative">
@@ -61,7 +61,7 @@ export default function FaqsPage() {
                   onClick={() => setCategory(cat)}
                   className={`touch-target px-4 py-2 rounded-full text-xs font-medium transition-colors ${
                     category === cat
-                      ? 'bg-[var(--bg-card-dark)] text-[var(--text-on-accent)]'
+                      ? 'bg-[var(--text-dark)] text-[var(--text-on-accent)]'
                       : 'bg-[var(--bg-white)] border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
                   }`}
                 >

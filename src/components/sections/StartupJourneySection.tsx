@@ -9,8 +9,8 @@ export function StartupJourneySection() {
   const current = STARTUP_JOURNEY[activeIndex];
 
   return (
-    <section className="surface-ivory-warm py-20 md:py-28 border-b border-[var(--border-light)]">
-      <div className="container-editorial space-y-12">
+    <section className="surface-stone py-20 md:py-24 border-b border-[var(--border-light)]">
+      <div className="container-editorial space-y-10">
         <RevealText>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <h2
@@ -51,7 +51,7 @@ export function StartupJourneySection() {
                       className={`font-mono-tech text-xs px-2 py-1 rounded ${
                         selected
                           ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]'
-                          : 'bg-[var(--bg-ivory)] text-[var(--text-dark-muted)]'
+                          : 'bg-[var(--bg-stone)] text-[var(--text-dark-muted)]'
                       }`}
                     >
                       0{stage.step}
@@ -60,7 +60,7 @@ export function StartupJourneySection() {
                   </div>
                   <span
                     className={`text-xs font-medium ${
-                      selected ? 'text-[var(--brand-gold)]' : 'text-[var(--text-dark-muted)]'
+                      selected ? 'text-[var(--text-footer-muted)]' : 'text-[var(--text-dark-muted)]'
                     }`}
                   >
                     {stage.phase}
@@ -72,39 +72,39 @@ export function StartupJourneySection() {
 
           <div
             role="tabpanel"
-            className="lg:col-span-7 rounded-2xl bg-[var(--bg-card-dark-alt)] text-[var(--text-light)] p-7 sm:p-10 flex flex-col justify-between border border-[var(--border-dark)]"
+            className="lg:col-span-7 rounded-2xl bg-[var(--bg-white)] text-[var(--text-dark)] p-7 sm:p-10 flex flex-col justify-between border border-[var(--border-light)]"
           >
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-dark)] pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-light)] pb-4">
                 <span className="text-xs font-semibold text-[var(--brand-accent)]">
                   {current.code} ({current.phase})
                 </span>
-                <span className="text-xs px-3 py-1 rounded-full border border-[var(--border-dark-strong)] text-[var(--brand-gold)]">
+                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--bg-stone)] text-[var(--text-dark)]">
                   {current.dateStatus}
                 </span>
               </div>
 
-              <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-[var(--text-light)]">
+              <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-[var(--text-dark)]">
                 {current.title}
               </h3>
 
-              <p className="text-[var(--text-light-muted)] text-base sm:text-lg leading-relaxed">
+              <p className="text-[var(--text-dark-muted)] text-base sm:text-lg leading-relaxed">
                 {current.summary}
               </p>
             </div>
 
-            <div className="mt-10 pt-6 border-t border-[var(--border-dark)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="mt-10 pt-6 border-t border-[var(--border-light)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
-                <div className="text-xs text-[var(--text-light-muted)]">
+                <div className="text-xs text-[var(--text-dark-muted)]">
                   Stage Output
                 </div>
-                <div className="text-sm font-semibold text-[var(--text-light)] mt-1">
+                <div className="text-sm font-semibold text-[var(--text-dark)] mt-1">
                   {current.deliverable}
                 </div>
               </div>
               <Link
                 to="/eligibility"
-                className="touch-target inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-gold)] hover:text-[var(--text-light)] transition-colors"
+                className="touch-target inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-accent)] hover:underline"
               >
                 <span>Check Eligibility &amp; Rules</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

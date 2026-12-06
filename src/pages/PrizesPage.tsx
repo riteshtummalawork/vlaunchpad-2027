@@ -51,17 +51,17 @@ export default function PrizesPage() {
         breadcrumbLabel="Prizes & Opportunities"
       />
 
-      <section className="surface-ivory py-20 md:py-24 border-b border-[var(--border-light)]">
+      <section className="surface-paper py-20 md:py-24 border-b border-[var(--border-light)]">
         <div className="container-editorial space-y-12">
-          <div className="rounded-2xl bg-[var(--bg-card-dark)] text-[var(--text-light)] p-8 sm:p-10 border border-[var(--border-dark)] flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="rounded-2xl bg-[var(--bg-white)] text-[var(--text-dark)] p-8 sm:p-10 border border-[var(--border-light-strong)] flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-              <span className="text-xs font-semibold text-[var(--brand-gold)]">
+              <span className="text-xs font-semibold text-[var(--brand-accent)]">
                 2027 Total Prize Pool
               </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[var(--text-light)] mt-2">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[var(--text-dark)] mt-2">
                 {EVENT_CONFIG.visibility.showPrizeAmounts ? 'Confirmed' : 'To Be Announced'}
               </h2>
-              <p className="text-sm text-[var(--text-light-muted)] mt-2 max-w-xl">
+              <p className="text-sm text-[var(--text-dark-muted)] mt-2 max-w-xl">
                 Official 2027 cash prize breakdowns and special track awards will be updated here once ratified by the university steering committee.
               </p>
             </div>
@@ -80,7 +80,7 @@ export default function PrizesPage() {
                     <div className="w-11 h-11 rounded-xl bg-[var(--brand-accent-soft)] flex items-center justify-center">
                       <Icon className="w-5 h-5 text-[var(--brand-accent)]" aria-hidden="true" />
                     </div>
-                    <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--bg-ivory-warm)] text-[var(--text-dark)]">
+                    <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--bg-stone)] text-[var(--text-dark)]">
                       {item.status}
                     </span>
                   </div>

@@ -14,14 +14,12 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Legal & Compliance"
-        title="Privacy"
-        italicWord="Policy"
+        title="Privacy Policy"
         subtitle="Transparency on how this official static website operates and handles external registration links."
         breadcrumbLabel="Privacy Policy"
       />
 
-      <section className="surface-ivory py-20 md:py-24">
+      <section className="surface-paper py-20 md:py-24">
         <div className="container-editorial max-w-3xl space-y-8 text-[var(--text-dark-muted)] leading-relaxed">
           <div className="space-y-3">
             <h2 className="font-display font-bold text-2xl text-[var(--text-dark)]">

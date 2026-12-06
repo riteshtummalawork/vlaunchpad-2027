@@ -26,7 +26,7 @@ export default function SpeakersPage() {
         breadcrumbLabel="Speakers & Jury"
       />
 
-      <section className="surface-ivory py-20 md:py-24">
+      <section className="surface-paper py-20 md:py-24">
         <div className="container-editorial space-y-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter speakers and jury">

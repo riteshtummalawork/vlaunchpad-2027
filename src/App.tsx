@@ -23,8 +23,8 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 function RouteLoadingFallback() {
   return (
-    <div className="min-h-[70dvh] flex items-center justify-center surface-obsidian">
-      <div className="font-mono-tech text-xs uppercase tracking-[0.22em] text-[var(--brand-gold)]">
+    <div className="min-h-[70dvh] flex items-center justify-center surface-paper">
+      <div className="font-mono-tech text-xs text-[var(--text-dark-muted)]">
         Loading V-LaunchPad 2027…
       </div>
     </div>

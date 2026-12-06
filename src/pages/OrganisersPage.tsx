@@ -63,7 +63,7 @@ export default function OrganisersPage() {
         breadcrumbLabel="Organisers"
       />
 
-      <section className="surface-ivory py-20 md:py-28 border-b border-[var(--border-light)]">
+      <section className="surface-paper py-20 md:py-28 border-b border-[var(--border-light)]">
         <div className="container-editorial space-y-8">
           {ORGANISER_UNITS.map((unit, idx) => {
             const Icon = unit.icon;
@@ -109,13 +109,13 @@ export default function OrganisersPage() {
         </div>
       </section>
 
-      <section className="surface-charcoal py-16">
+      <section className="surface-stone py-16">
         <div className="container-editorial flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div>
             <p className="text-xs font-semibold text-[var(--brand-gold)]">
               Campus Venue
             </p>
-            <p className="text-[var(--text-light)] font-semibold mt-1">
+            <p className="text-[var(--text-dark)] font-semibold mt-1">
               {EVENT_CONFIG.venue.addressLine}, {EVENT_CONFIG.venue.city}, {EVENT_CONFIG.venue.state}{' '}
               {EVENT_CONFIG.venue.postalCode}
             </p>

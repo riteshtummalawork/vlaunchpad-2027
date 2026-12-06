@@ -22,7 +22,7 @@ export default function AboutPage() {
         breadcrumbLabel="About V-LaunchPad"
       />
 
-      <section className="surface-ivory py-20 md:py-28 border-b border-[var(--border-light)]">
+      <section className="surface-paper py-20 md:py-28 border-b border-[var(--border-light)]">
         <div className="container-editorial grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-5">
             <RevealText>
@@ -61,20 +61,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="surface-obsidian py-16 md:py-24">
+      <section className="surface-stone py-16 md:py-24">
         <div className="container-editorial flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div className="space-y-2 max-w-xl">
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-light)]">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-dark)]">
               Explore the institutions and tracks behind the 6th Edition
             </h2>
-            <p className="text-[var(--text-light-muted)] text-sm sm:text-base">
+            <p className="text-[var(--text-dark-muted)] text-sm sm:text-base">
               Learn about VIT-AP School of Business, IIEC, V-TBIF, and the five venture domains open for 2027.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               to="/competition"
-              className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-dark-strong)] text-[var(--text-light)] text-sm font-semibold hover:bg-white/10 transition-colors"
+              className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[var(--text-dark)] text-sm font-semibold hover:bg-[var(--bg-paper)] transition-colors"
             >
               <span>Competition &amp; Tracks</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

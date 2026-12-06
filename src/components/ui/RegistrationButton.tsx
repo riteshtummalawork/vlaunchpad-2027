@@ -35,7 +35,7 @@ export function RegistrationButton({
       ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)] hover:bg-[var(--brand-accent-hover)] border border-transparent'
       : variant === 'outline-dark'
         ? 'bg-transparent text-[var(--text-dark)] border border-[var(--border-light-strong)] hover:border-[var(--text-dark)]'
-        : 'bg-white/10 text-[var(--text-light)] border border-white/20 hover:bg-white/15';
+        : 'bg-[var(--bg-white)] text-[var(--text-dark)] border border-[var(--border-light-strong)] hover:bg-[var(--bg-stone)]';
 
   const sharedClass = `touch-target inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-tight whitespace-nowrap transition-colors duration-200 ${sizeClasses} ${variantClasses} ${className}`;
 

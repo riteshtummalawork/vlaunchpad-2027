@@ -34,19 +34,19 @@ export function LaunchLoader() {
           aria-hidden="true"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }}
-          className="fixed inset-0 z-[120] pointer-events-none flex items-center justify-center bg-[var(--bg-obsidian)]"
+          className="fixed inset-0 z-[120] pointer-events-none flex items-center justify-center bg-[var(--bg-paper)]"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col items-center gap-2 px-6 text-center"
           >
-            <div className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[var(--text-light)]">
-              V-LaunchPad 2027
+            <div className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[var(--text-dark)]">
+              V-LaunchPad <span className="text-[var(--brand-accent)]">2027</span>
             </div>
-            <span className="text-sm text-[var(--brand-gold)]">
-              Ideate, Validate, Launch
+            <span className="text-sm font-medium text-[var(--text-dark-muted)]">
+              VIT-AP University, 6th Edition
             </span>
           </motion.div>
         </motion.div>

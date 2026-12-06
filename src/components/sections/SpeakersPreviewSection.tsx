@@ -8,7 +8,7 @@ export function SpeakersPreviewSection() {
   if (!EVENT_CONFIG.visibility.showSpeakers) return null;
 
   return (
-    <section className="surface-ivory py-20 md:py-28 border-b border-[var(--border-light)]">
+    <section className="surface-paper py-20 md:py-24 border-b border-[var(--border-light)]">
       <div className="container-editorial space-y-12">
         <RevealText>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
@@ -25,7 +25,7 @@ export function SpeakersPreviewSection() {
             </div>
             <Link
               to="/speakers"
-              className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-light-strong)] text-sm font-semibold text-[var(--text-dark)] hover:bg-[var(--text-dark)] hover:text-[var(--text-on-accent)] transition-colors shrink-0"
+              className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-sm font-semibold text-[var(--text-dark)] hover:bg-[var(--text-dark)] hover:text-[var(--text-on-accent)] transition-colors shrink-0"
             >
               <span>Speakers &amp; Jury Page</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

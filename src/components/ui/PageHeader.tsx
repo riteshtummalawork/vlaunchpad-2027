@@ -4,42 +4,33 @@ import { ChevronRight } from 'lucide-react';
 import { RevealText } from '@/components/animations/RevealText';
 
 interface PageHeaderProps {
-  eyebrow?: string;
   title: string;
-  italicWord?: string;
   subtitle: string;
-  theme?: 'obsidian' | 'ivory';
+  theme?: 'paper' | 'stone';
   breadcrumbLabel?: string;
   aside?: ReactNode;
 }
 
 export function PageHeader({
   title,
-  italicWord,
   subtitle,
-  theme = 'obsidian',
+  theme = 'stone',
   breadcrumbLabel,
   aside,
 }: PageHeaderProps) {
-  const isObsidian = theme === 'obsidian';
+  const isStone = theme === 'stone';
 
   return (
     <section
-      className={`relative pt-28 pb-16 md:pt-36 md:pb-24 border-b ${
-        isObsidian
-          ? 'surface-obsidian border-[var(--border-dark)]'
-          : 'surface-ivory border-[var(--border-light)]'
+      className={`relative pt-28 pb-14 md:pt-32 md:pb-20 border-b border-[var(--border-light)] ${
+        isStone ? 'surface-stone' : 'surface-paper'
       }`}
     >
       <div className="container-editorial">
-        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-xs">
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs">
           <Link
             to="/"
-            className={`transition-colors ${
-              isObsidian
-                ? 'text-[var(--text-light-muted)] hover:text-[var(--text-light)]'
-                : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)]'
-            }`}
+            className="text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] transition-colors"
           >
             Home
           </Link>
@@ -53,15 +44,13 @@ export function PageHeader({
           <div className={aside ? 'lg:col-span-8' : 'lg:col-span-10'}>
             <RevealText>
               <h1
-                className="font-display font-extrabold tracking-tight"
+                className="font-display font-extrabold tracking-tight text-[var(--text-dark)]"
                 style={{ fontSize: 'var(--text-h1)' }}
               >
-                {title} {italicWord || ''}
+                {title}
               </h1>
               <p
-                className={`mt-5 max-w-2xl leading-relaxed ${
-                  isObsidian ? 'text-[var(--text-light-muted)]' : 'text-[var(--text-dark-muted)]'
-                }`}
+                className="mt-4 max-w-2xl leading-relaxed text-[var(--text-dark-muted)]"
                 style={{ fontSize: 'var(--text-body-lg)' }}
               >
                 {subtitle}

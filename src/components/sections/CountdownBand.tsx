@@ -18,18 +18,18 @@ export function CountdownBand() {
   return (
     <section
       aria-label="Event Countdown"
-      className="surface-charcoal border-b border-[var(--border-dark)] py-8 md:py-10"
+      className="surface-stone border-b border-[var(--border-light)] py-8 md:py-10"
     >
       <div className="container-editorial flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div className="flex items-start gap-3.5">
-          <div className="w-10 h-10 rounded-lg border border-[var(--border-dark-strong)] bg-white/[0.03] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-lg border border-[var(--border-light-strong)] bg-[var(--bg-white)] flex items-center justify-center shrink-0">
             <Clock className="w-5 h-5 text-[var(--brand-accent)]" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-[var(--brand-gold)]">
+            <p className="text-sm font-semibold text-[var(--text-dark)]">
               V-LaunchPad 2027 Countdown
             </p>
-            <p className="text-sm text-[var(--text-light-muted)] mt-1">
+            <p className="text-sm text-[var(--text-dark-muted)] mt-1">
               {countdown.status === 'coming-soon'
                 ? 'Official 6th Edition date will be announced shortly by VIT-AP University.'
                 : countdown.status === 'live'
@@ -40,15 +40,15 @@ export function CountdownBand() {
         </div>
 
         {countdown.status === 'coming-soon' ? (
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="px-5 py-3 rounded-lg border border-[var(--brand-accent)]/40 bg-[var(--brand-accent-soft)]">
-              <span className="font-display font-bold text-lg sm:text-xl text-[var(--text-light)]">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="px-5 py-3 rounded-lg border border-[var(--brand-accent)]/30 bg-[var(--bg-white)]">
+              <span className="font-display font-bold text-lg text-[var(--brand-accent)]">
                 Coming Soon
               </span>
             </div>
             <Link
               to="/schedule"
-              className="touch-target inline-flex items-center px-4 py-2.5 rounded-md border border-[var(--border-dark-strong)] text-sm font-medium text-[var(--text-light)] hover:bg-white/10 transition-colors"
+              className="touch-target inline-flex items-center px-4 py-2.5 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-sm font-medium text-[var(--text-dark)] hover:bg-[var(--bg-paper)] transition-colors"
             >
               View Schedule Status
             </Link>
@@ -58,12 +58,12 @@ export function CountdownBand() {
             {units.map((unit) => (
               <div
                 key={unit.label}
-                className="min-w-[66px] sm:min-w-[84px] px-3 py-2.5 rounded-lg border border-[var(--border-dark-strong)] bg-[var(--bg-obsidian)] text-center"
+                className="min-w-[66px] sm:min-w-[84px] px-3 py-2.5 rounded-lg border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-center"
               >
-                <div className="font-mono-tech font-semibold text-xl sm:text-3xl text-[var(--text-light)]">
+                <div className="font-mono-tech font-semibold text-xl sm:text-3xl text-[var(--text-dark)]">
                   {unit.value}
                 </div>
-                <div className="text-xs text-[var(--text-light-muted)] mt-0.5">
+                <div className="text-xs text-[var(--text-dark-muted)] mt-0.5">
                   {unit.label}
                 </div>
               </div>

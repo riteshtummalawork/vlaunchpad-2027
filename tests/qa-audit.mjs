@@ -283,6 +283,10 @@ async function runAudit() {
     await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'register-1440.png') });
 
+    await page.goto(`${BASE_URL}/competition`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'competition-1440.png') });
+
     if (consoleErrors.length > 0) {
       throw new Error(`Console errors encountered:\n${consoleErrors.join('\n')}`);
     }

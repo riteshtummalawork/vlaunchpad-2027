@@ -23,7 +23,7 @@ export default function SchedulePage() {
 
       <CountdownBand />
 
-      <section className="surface-ivory py-20 md:py-24 border-b border-[var(--border-light)]">
+      <section className="surface-paper py-20 md:py-24 border-b border-[var(--border-light)]">
         <div className="container-editorial space-y-10">
           <h2 className="font-display font-extrabold text-3xl text-[var(--text-dark)]">
             2027 Competition Milestones
@@ -37,13 +37,13 @@ export default function SchedulePage() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-[var(--brand-accent)] border-4 border-[var(--bg-ivory)]"
+                  className="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-[var(--brand-accent)] border-4 border-[var(--bg-paper)]"
                 />
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs font-semibold text-[var(--brand-accent)]">
                     {ms.phase}
                   </span>
-                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--bg-ivory-warm)] text-[var(--text-dark)]">
+                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--bg-stone)] text-[var(--text-dark)]">
                     {ms.dateLabel}
                   </span>
                 </div>
@@ -59,33 +59,33 @@ export default function SchedulePage() {
         </div>
       </section>
 
-      <section className="surface-obsidian py-20 md:py-24">
+      <section className="surface-stone py-20 md:py-24">
         <div className="container-editorial space-y-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <h2 className="font-display font-extrabold text-3xl text-[var(--text-light)]">
+            <h2 className="font-display font-extrabold text-3xl text-[var(--text-dark)]">
               Grand Finale Day Structure
             </h2>
-            <div className="inline-flex items-center gap-2 text-xs text-[var(--text-light-muted)]">
+            <div className="inline-flex items-center gap-2 text-xs text-[var(--text-dark-muted)]">
               <MapPin className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />
               <span>{EVENT_CONFIG.venue.name}, {EVENT_CONFIG.venue.city}</span>
             </div>
           </div>
 
-          <div className="divide-y divide-[var(--border-dark)] border-t border-b border-[var(--border-dark)]">
+          <div className="divide-y divide-[var(--border-light)] border-t border-b border-[var(--border-light)] bg-[var(--bg-white)] rounded-xl px-6">
             {SCHEDULE_CONFIG.summitDayAgenda.map((item) => (
               <div key={item.id} className="py-6 grid gap-4 md:grid-cols-12 md:items-center">
-                <div className="md:col-span-3 flex items-center gap-2 text-xs text-[var(--brand-gold)]">
+                <div className="md:col-span-3 flex items-center gap-2 text-xs font-medium text-[var(--brand-gold)]">
                   <CalendarClock className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{item.time}</span>
                 </div>
                 <div className="md:col-span-5">
-                  <h3 className="font-display font-bold text-lg text-[var(--text-light)]">{item.title}</h3>
-                  <p className="text-xs text-[var(--text-light-muted)] mt-1">{item.note}</p>
+                  <h3 className="font-display font-bold text-lg text-[var(--text-dark)]">{item.title}</h3>
+                  <p className="text-xs text-[var(--text-dark-muted)] mt-1">{item.note}</p>
                 </div>
-                <div className="md:col-span-2 text-xs font-medium text-[var(--brand-accent)]">
+                <div className="md:col-span-2 text-xs font-semibold text-[var(--brand-accent)]">
                   {item.track}
                 </div>
-                <div className="md:col-span-2 text-xs text-[var(--text-light-muted)] md:text-right">
+                <div className="md:col-span-2 text-xs text-[var(--text-dark-muted)] md:text-right">
                   {item.location}
                 </div>
               </div>

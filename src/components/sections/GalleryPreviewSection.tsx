@@ -14,9 +14,9 @@ function GalleryStreamCard({ item }: { item: GalleryItem }) {
   return (
     <Link
       to="/gallery"
-      className="group shrink-0 w-[180px] sm:w-[205px] md:w-[220px] rounded-xl overflow-hidden border border-[var(--border-light)] bg-[var(--bg-card-dark)] text-[var(--text-light)] flex flex-col justify-between hover:border-[var(--brand-accent)] transition-colors"
+      className="group shrink-0 w-[180px] sm:w-[205px] md:w-[220px] rounded-xl overflow-hidden border border-[var(--border-light)] bg-[var(--bg-white)] text-[var(--text-dark)] flex flex-col justify-between hover:border-[var(--brand-accent)] transition-colors"
     >
-      <div className="aspect-[16/10] overflow-hidden flex items-center justify-center bg-[var(--bg-obsidian)]">
+      <div className="aspect-[16/10] overflow-hidden flex items-center justify-center bg-[var(--bg-stone)]">
         <img
           src={item.src}
           alt={item.title}
@@ -27,15 +27,15 @@ function GalleryStreamCard({ item }: { item: GalleryItem }) {
       </div>
       <div className="p-3 flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <span className="text-[11px] text-[var(--brand-gold)] block truncate">
+          <span className="text-[11px] font-medium text-[var(--brand-accent)] block truncate">
             {item.edition}, {item.category}
           </span>
-          <h3 className="font-display font-bold text-xs sm:text-sm text-[var(--text-light)] mt-0.5 truncate">
+          <h3 className="font-display font-bold text-xs sm:text-sm text-[var(--text-dark)] mt-0.5 truncate">
             {item.title}
           </h3>
         </div>
         <ArrowRight
-          className="w-3.5 h-3.5 text-[var(--text-light-muted)] group-hover:text-[var(--text-light)] shrink-0"
+          className="w-3.5 h-3.5 text-[var(--text-dark-muted)] group-hover:text-[var(--text-dark)] shrink-0"
           aria-hidden="true"
         />
       </div>
@@ -102,7 +102,7 @@ export function GalleryPreviewSection() {
   return (
     <section
       ref={sectionRef}
-      className="surface-ivory-warm py-20 md:py-28 border-b border-[var(--border-light)] overflow-hidden"
+      className="surface-stone py-20 md:py-24 border-b border-[var(--border-light)] overflow-hidden"
     >
       <div className="container-editorial mb-10">
         <RevealText>

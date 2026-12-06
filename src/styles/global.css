@@ -1,4 +1,4 @@
-/* Hallmark · v2.0.0 | genre:editorial | theme:custom-vitap | critique:tokenized-surfaces-balanced-heads-4px-scale */
+/* Hallmark · v2.0.0 | genre:editorial | theme:institutional-daylight | critique:daylight-paper-hairline-system */
 @import "tailwindcss";
 @import "./tokens.css";
 
@@ -13,8 +13,8 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     overflow-x: clip;
-    background-color: var(--bg-obsidian);
-    color: var(--text-light);
+    background-color: var(--bg-paper);
+    color: var(--text-dark);
     font-family: var(--font-sans);
   }
 
@@ -22,8 +22,8 @@
     margin: 0;
     min-height: 100dvh;
     overflow-x: clip;
-    background-color: var(--bg-obsidian);
-    color: var(--text-light);
+    background-color: var(--bg-paper);
+    color: var(--text-dark);
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: 1.6;
@@ -41,7 +41,7 @@
     font-style: normal;
     text-wrap: balance;
     letter-spacing: -0.02em;
-    line-height: 1.08;
+    line-height: 1.1;
     margin: 0;
   }
 
@@ -105,24 +105,28 @@
   padding-inline: var(--gutter);
 }
 
-.surface-obsidian {
-  background-color: var(--bg-obsidian);
-  color: var(--text-light);
-}
-
-.surface-charcoal {
-  background-color: var(--bg-charcoal);
-  color: var(--text-light);
-}
-
+.surface-paper,
+.surface-obsidian,
 .surface-ivory {
-  background-color: var(--bg-ivory);
+  background-color: var(--bg-paper);
   color: var(--text-dark);
 }
 
+.surface-stone,
+.surface-charcoal,
 .surface-ivory-warm {
-  background-color: var(--bg-ivory-warm);
+  background-color: var(--bg-stone);
   color: var(--text-dark);
+}
+
+.surface-white {
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+}
+
+.surface-slate {
+  background-color: var(--bg-slate-footer);
+  color: var(--text-footer);
 }
 
 .touch-target {

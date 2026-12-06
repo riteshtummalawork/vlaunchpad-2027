@@ -19,7 +19,7 @@ export function SiteLayout({ children }: SiteLayoutProps) {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[var(--bg-obsidian)] text-[var(--text-light)]">
+    <div className="min-h-dvh flex flex-col bg-[var(--bg-paper)] text-[var(--text-dark)]">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -33,9 +33,9 @@ export function SiteLayout({ children }: SiteLayoutProps) {
         ) : (
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
             {children}
           </motion.div>

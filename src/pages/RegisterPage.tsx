@@ -25,15 +25,15 @@ export default function RegisterPage() {
         breadcrumbLabel="Registration"
       />
 
-      <section className="surface-ivory py-20 md:py-24">
+      <section className="surface-paper py-20 md:py-24">
         <div className="container-editorial grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-8">
-            <div className="rounded-2xl bg-[var(--bg-card-dark)] text-[var(--text-light)] p-7 sm:p-10 border border-[var(--border-dark)] space-y-6">
+            <div className="rounded-2xl bg-[var(--bg-white)] text-[var(--text-dark)] p-7 sm:p-10 border border-[var(--border-light)] space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-semibold text-[var(--brand-gold)]">
                   {platformName}
                 </span>
-                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] border border-[var(--brand-accent)]/40 text-xs font-medium text-[var(--text-light)]">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] border border-[var(--brand-accent)]/30 text-xs font-semibold text-[var(--brand-accent)]">
                   <Clock className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
                   <span>{isOpen ? 'Registrations Live' : 'Opening Soon'}</span>
                 </span>
@@ -41,10 +41,10 @@ export default function RegisterPage() {
 
               {isOpen && safeRegistrationUrl ? (
                 <>
-                  <h2 className="font-display font-extrabold text-3xl text-[var(--text-light)]">
+                  <h2 className="font-display font-extrabold text-3xl text-[var(--text-dark)]">
                     Registrations are Open for 2027
                   </h2>
-                  <p className="text-[var(--text-light-muted)] leading-relaxed">
+                  <p className="text-[var(--text-dark-muted)] leading-relaxed">
                     Proceed to the official registration portal below to submit your team details and venture track selection.
                   </p>
                   <a
@@ -59,16 +59,16 @@ export default function RegisterPage() {
                 </>
               ) : (
                 <>
-                  <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--text-light)]">
+                  <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--text-dark)]">
                     {closedLabel}
                   </h2>
-                  <p className="text-[var(--text-light-muted)] leading-relaxed">
+                  <p className="text-[var(--text-dark-muted)] leading-relaxed">
                     Official registration links for the 6th Edition (2027) are not open yet. Once published by VIT-AP University, the verified portal link will activate directly here.
                   </p>
                   <div className="flex flex-wrap gap-3 pt-2">
                     <Link
                       to="/competition"
-                      className="touch-target inline-flex items-center px-5 py-3 rounded-md bg-[var(--bg-white)] text-[var(--bg-card-dark)] text-sm font-semibold hover:bg-[var(--bg-ivory)] transition-colors"
+                      className="touch-target inline-flex items-center px-5 py-3 rounded-md bg-[var(--text-dark)] text-[var(--text-on-accent)] text-sm font-semibold hover:opacity-90 transition-opacity"
                     >
                       Prepare Under 5 Tracks
                     </Link>
@@ -77,7 +77,7 @@ export default function RegisterPage() {
                         LINKS_CONFIG.contact.officialEmail,
                         'Notification Request: V-LaunchPad 2027 Registration'
                       )}
-                      className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-dark-strong)] text-[var(--text-light)] text-sm font-semibold hover:bg-white/10 transition-colors"
+                      className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-paper)] text-[var(--text-dark)] text-sm font-semibold hover:bg-[var(--bg-stone)] transition-colors"
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
                       <span>Email Organising Desk</span>

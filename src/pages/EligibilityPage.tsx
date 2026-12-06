@@ -20,7 +20,7 @@ export default function EligibilityPage() {
         breadcrumbLabel="Eligibility & Rules"
       />
 
-      <section className="surface-ivory py-20 md:py-24">
+      <section className="surface-paper py-20 md:py-24">
         <div className="container-editorial grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-12">
             <div className="space-y-4">
@@ -74,34 +74,34 @@ export default function EligibilityPage() {
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28 rounded-2xl bg-[var(--bg-card-dark)] text-[var(--text-light)] p-7 sm:p-8 border border-[var(--border-dark)] space-y-6">
+            <div className="lg:sticky lg:top-28 rounded-2xl bg-[var(--bg-white)] text-[var(--text-dark)] p-7 sm:p-8 border border-[var(--border-light)] space-y-6">
               <div className="flex items-center gap-2.5 text-[var(--brand-gold)] text-sm font-semibold">
-                <FileText className="w-4 h-4" aria-hidden="true" />
+                <FileText className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />
                 <span>2027 Key Parameters</span>
               </div>
 
-              <dl className="space-y-4 divide-y divide-[var(--border-dark)]">
+              <dl className="space-y-4 divide-y divide-[var(--border-light)]">
                 <div className="pt-2">
-                  <dt className="text-xs text-[var(--text-light-muted)]">
+                  <dt className="text-xs text-[var(--text-dark-muted)]">
                     Team Size
                   </dt>
-                  <dd className="text-sm font-medium text-[var(--text-light)] mt-1">
+                  <dd className="text-sm font-medium text-[var(--text-dark)] mt-1">
                     {ELIGIBILITY_CONFIG.teamSizeDisplay}
                   </dd>
                 </div>
                 <div className="pt-4">
-                  <dt className="text-xs text-[var(--text-light-muted)]">
+                  <dt className="text-xs text-[var(--text-dark-muted)]">
                     Participation Fee
                   </dt>
-                  <dd className="text-sm font-medium text-[var(--text-light)] mt-1">
+                  <dd className="text-sm font-medium text-[var(--text-dark)] mt-1">
                     {ELIGIBILITY_CONFIG.feeDisplay}
                   </dd>
                 </div>
                 <div className="pt-4">
-                  <dt className="text-xs text-[var(--text-light-muted)]">
+                  <dt className="text-xs text-[var(--text-dark-muted)]">
                     Submission Deadline
                   </dt>
-                  <dd className="text-sm font-medium text-[var(--brand-gold)] mt-1">
+                  <dd className="text-sm font-medium text-[var(--brand-accent)] mt-1">
                     {ELIGIBILITY_CONFIG.deadlineDisplay}
                   </dd>
                 </div>

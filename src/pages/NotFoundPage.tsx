@@ -10,13 +10,13 @@ export default function NotFoundPage() {
   });
 
   return (
-    <section className="surface-obsidian min-h-[82dvh] pt-32 pb-20 flex items-center">
+    <section className="surface-paper min-h-[82dvh] pt-32 pb-20 flex items-center">
       <div className="container-editorial max-w-3xl text-center space-y-6">
-        <h1 className="font-display font-extrabold text-5xl sm:text-7xl text-[var(--text-light)]">
+        <h1 className="font-display font-extrabold text-5xl sm:text-7xl text-[var(--text-dark)]">
           Page Not Found
         </h1>
 
-        <p className="text-[var(--text-light-muted)] text-base sm:text-lg max-w-xl mx-auto">
+        <p className="text-[var(--text-dark-muted)] text-base sm:text-lg max-w-xl mx-auto">
           The requested page does not exist on the V-LaunchPad 2027 portal.
         </p>
 
@@ -30,13 +30,13 @@ export default function NotFoundPage() {
           </Link>
           <Link
             to="/competition"
-            className="touch-target inline-flex items-center px-5 py-3.5 rounded-md border border-[var(--border-dark-strong)] text-[var(--text-light)] text-sm font-semibold hover:bg-white/10 transition-colors"
+            className="touch-target inline-flex items-center px-5 py-3.5 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[var(--text-dark)] text-sm font-semibold hover:bg-[var(--bg-stone)] transition-colors"
           >
             Competition &amp; Tracks
           </Link>
           <Link
             to="/register"
-            className="touch-target inline-flex items-center px-5 py-3.5 rounded-md border border-[var(--border-dark-strong)] text-[var(--text-light)] text-sm font-semibold hover:bg-white/10 transition-colors"
+            className="touch-target inline-flex items-center px-5 py-3.5 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[var(--text-dark)] text-sm font-semibold hover:bg-[var(--bg-stone)] transition-colors"
           >
             Registration
           </Link>

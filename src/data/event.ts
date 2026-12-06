@@ -28,10 +28,6 @@ export interface EventConfig {
   experienceTitle: string;
   subtitle: string;
   description: string;
-  /**
-   * ISO-8601 date string (e.g. "2027-04-17T09:00:00+05:30") when confirmed.
-   * Keep null until officially announced so the site renders "Coming Soon".
-   */
   eventDateISO: string | null;
   eventDateDisplay: string;
   venue: {
@@ -69,14 +65,14 @@ export const EVENT_CONFIG: EventConfig = {
   tagline: 'Ideate, Validate, Launch',
   experienceTitle: 'The Launch Experience',
   subtitle:
-    'The flagship national-level entrepreneurship summit and startup pitching competition of VIT-AP University.',
+    'A two-day flagship national innovation and startup pitching summit of VIT-AP University for students across India.',
   description:
-    'Hosted jointly by VIT-AP School of Business and the Innovation, Incubation and Entrepreneurship Cell (IIEC), V-LaunchPad brings together student innovators, early-stage founders, industry mentors, and investors on one launchpad.',
+    'Hosted at VIT-AP University (VSB, IIEC & V-TBIF) on March 18–19, 2027, V-LaunchPad brings together students with innovative business ideas or prototypes for VC-led master classes, live showcase stalls, and jury evaluation.',
   eventDateISO: '2027-03-18T10:00:00+05:30',
-  eventDateDisplay: 'March 18, 2027, 10:00 AM IST',
+  eventDateDisplay: 'March 18–19, 2027 (10:00 AM IST)',
   venue: {
     name: 'VIT-AP University Campus',
-    campus: 'Inavolu, Beside AP Secretariat',
+    campus: 'SAC Building, IIEC & AB1 Board Room, Inavolu',
     addressLine: 'VIT-AP University, Inavolu, Beside AP Secretariat',
     city: 'Amaravati',
     state: 'Andhra Pradesh',
@@ -96,7 +92,7 @@ export const EVENT_CONFIG: EventConfig = {
     showSponsors: true,
     showTeamMembers: true,
     showGallery: true,
-    showPrizeAmounts: false,
+    showPrizeAmounts: true,
   },
   stats: [
     {
@@ -106,98 +102,99 @@ export const EVENT_CONFIG: EventConfig = {
       suffix: '',
       displayFallback: '5',
       scope: 'historical',
-      note: 'Editions 1 through 5 hosted by VIT-AP University (2022–2026)',
+      note: 'Five annual editions hosted at VIT-AP University (2022–2026)',
     },
     {
       id: 'edition5-registrations',
-      label: '5th Edition Registrations',
+      label: '5th Edition Teams (2026)',
       value: 600,
       suffix: '+',
       displayFallback: '600+',
       scope: 'historical',
-      note: 'Verified registration milestone recorded in V-LaunchPad 2026 (5th Edition)',
+      note: 'Over 600 teams participated on April 18, 2026',
     },
     {
       id: 'institutions-2026',
-      label: 'National Representation',
-      value: null,
-      displayFallback: 'IITs, IIMs & NITs+',
+      label: 'External Teams (2026)',
+      value: 200,
+      suffix: '+',
+      displayFallback: '200+',
       scope: 'historical',
-      note: 'Teams from premier national institutions participated in recent editions',
+      note: 'External teams from premier institutions including IITs, NITs, and IIMs',
     },
     {
-      id: 'edition6-participants',
-      label: '2027 Cohort & Teams',
+      id: 'edition6-finalists',
+      label: '2027 Finale Lineup',
       value: null,
-      displayFallback: 'Opening Soon',
+      displayFallback: '40 Ideation + 20 Startups',
       scope: 'edition-2027',
-      note: '2027 edition cohort metrics will update after registrations open',
-    },
-    {
-      id: 'edition6-mentors',
-      label: '2027 Investors & Jury',
-      value: null,
-      displayFallback: 'To Be Announced',
-      scope: 'edition-2027',
-      note: '2027 jury and investor panel currently being finalised',
+      note: 'Top 80 shortlisted in Round 1; 40 Ideation (8/track), 20 Startup Pitching & Expo, plus 30 Industry Stalls',
     },
     {
       id: 'edition6-prize',
-      label: '2027 Prize Pool',
+      label: '2027 Proposed Cash Pool',
       value: null,
-      displayFallback: 'To Be Announced',
+      displayFallback: 'Rs. 2,55,000',
       scope: 'edition-2027',
-      note: 'Official 2027 cash awards & incubation pool pending announcement',
+      note: 'Start-up Pitching (Rs. 1,95,000) & Ideation (Rs. 60,000) plus V-Launch Internal Seed Grant Scheme',
+    },
+    {
+      id: 'edition6-masterclasses',
+      label: '2027 VC Master Classes',
+      value: null,
+      displayFallback: 'Jan 16 & Feb 13, 2027',
+      scope: 'edition-2027',
+      note: 'Two virtual master classes by reputed venture capitalists open to all registered participants',
     },
   ],
   whyParticipate: [
     {
-      id: 'mentorship',
+      id: 'masterclasses',
       index: '01',
-      title: 'Dedicated Startup Mentorship',
+      title: 'VC Master Classes (Jan & Feb 2027)',
       status: 'Confirmed Format',
       description:
-        'Shortlisted teams work with domain practitioners, business faculty, and startup founders to sharpen business models, unit economics, and product-market fit.',
+        'Two master classes by reputed venture capitalists on January 16 and February 13, 2027, open to all registered participants to refine pitch decks into startup blueprints.',
     },
     {
       id: 'investor-exposure',
       index: '02',
-      title: 'Investor & Jury Exposure',
+      title: 'VC, Angel & Industry Jury Evaluation',
       status: 'Confirmed Format',
       description:
-        'Present live prototypes and venture roadmaps before angel networks, venture scouts, and industry decision-makers.',
+        'External jury members including venture capitalists, angel investors, and industry experts evaluate pitches in IIEC and AB1 Board Room and provide mentoring and seed fund support.',
     },
     {
-      id: 'pitching-stage',
+      id: 'prototype-stalls',
       index: '03',
-      title: 'National Pitching Arena',
+      title: 'Prototype Stalls & Industry Expo',
       status: 'Confirmed Format',
       description:
-        'Compete on a high-rigour stage benchmarked against founders from leading engineering, management, and design campuses across India.',
+        'Showcase prototypes at dedicated stalls in SAC Building alongside 30 non-competition stalls reserved for industry start-ups and sponsors.',
     },
     {
-      id: 'incubation',
+      id: 'cash-prizes',
       index: '04',
-      title: 'Incubation & Prototyping Support',
-      status: 'Subject to Confirmation',
-      description:
-        'Pathways toward institutional incubation, workspace access, and technical advisory through VIT-AP IIEC & ecosystem partners.',
-    },
-    {
-      id: 'networking',
-      index: '05',
-      title: 'Cross-Disciplinary Founder Network',
+      title: 'Rs. 2,55,000 Proposed Prize Pool & Grants',
       status: 'Confirmed Format',
       description:
-        'Connect directly with peers, technologists, legal/IP advisors, and enterprise leaders inside Amaravati’s growing innovation corridor.',
+        'Zero fee for initial submissions; cash awards across Start-up Pitching (top Rs. 1,00,000) and Ideation (top Rs. 30,000), plus V-Launch Internal Seed Grant eligibility for top 10 internal teams.',
     },
     {
-      id: 'recognition',
-      index: '06',
-      title: 'Awards, Certificates & Visibility',
-      status: 'Subject to Confirmation',
+      id: 'travel-hostel',
+      index: '05',
+      title: 'Travel Reimbursement & Hostel Stay',
+      status: 'Confirmed Format',
       description:
-        'Cash awards, recognition for winning ventures, and official showcase coverage across university and regional startup channels.',
+        'Bus or 3-Tier AC train travel reimbursement and University hostel accommodation for external finale participants, plus university bus access from Vijayawada, Guntur, and Tenali.',
+    },
+    {
+      id: 'structured-shortlist',
+      index: '06',
+      title: 'Two-Tier National Shortlisting',
+      status: 'Confirmed Format',
+      description:
+        'Round 1 screening by Wadhwani Foundation-trained entrepreneurship faculty (top 80 teams) followed by virtual external jury selection across 5 tracks (8 ideation teams per track).',
     },
   ],
 };

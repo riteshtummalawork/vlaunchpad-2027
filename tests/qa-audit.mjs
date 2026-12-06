@@ -202,8 +202,8 @@ async function runAudit() {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' });
     await page.locator('[role="timer"]').waitFor({ state: 'visible', timeout: 8000 });
-    const hasSummitDate = await page.getByText(/March 18, 2027/i).first().isVisible();
-    if (!hasSummitDate) throw new Error('Summit date March 18, 2027 not visible on homepage');
+    const hasSummitDate = await page.getByText(/March 18.{1,4}19, 2027/i).first().isVisible();
+    if (!hasSummitDate) throw new Error('Summit date March 18-19, 2027 not visible on homepage');
 
     // Startup Journey interaction
     await page.getByRole('tab', { name: /Final Pitching/i }).click();
@@ -298,6 +298,14 @@ async function runAudit() {
     await page.goto(`${BASE_URL}/competition`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'competition-1440.png') });
+
+    await page.goto(`${BASE_URL}/prizes`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'prizes-1440.png') });
+
+    await page.goto(`${BASE_URL}/team`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'team-1440.png') });
 
     // Capture fresh-session LaunchLoader rocket -> heading -> orbit frames
     const introCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });

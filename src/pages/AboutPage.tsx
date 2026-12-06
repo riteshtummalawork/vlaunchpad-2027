@@ -37,7 +37,7 @@ export default function AboutPage() {
               Across campuses in India, compelling technical prototypes and social-impact ideas often stall between classroom concept and market launch. V-LaunchPad was created at VIT-AP University to close that gap with structured business mentorship, live jury stress-testing, and investor exposure.
             </p>
             <p>
-              Now entering its <strong className="text-[var(--text-dark)]">6th Edition in 2027</strong>, the summit brings together undergraduate founders, postgraduate innovators, and early-stage ventures across five thematic tracks.
+              Now entering its <strong className="text-[var(--text-dark)]">6th Edition on March 18 and 19, 2027</strong>, the two-day summit brings together students across India (up to 5 members per team) across five thematic tracks, featuring two VC Master Classes in January and February 2027, prototype showcase stalls in SAC Building, and jury evaluations in IIEC and AB1 Board Room.
             </p>
 
             <div className="pt-4 grid gap-4 sm:grid-cols-3 border-t border-[var(--border-light)]">

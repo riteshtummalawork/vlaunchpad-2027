@@ -18,7 +18,7 @@ export function StatsSection() {
               Historical Legacy and 2027 Status
             </h2>
             <p className="text-sm text-[var(--text-dark-muted)] max-w-md">
-              Verified historical numbers from Editions 1 to 5 are separated cleanly from upcoming 2027 metrics.
+              Verified outcomes from Editions 1 to 5 paired with confirmed targets and awards for V-LaunchPad 2027.
             </p>
           </div>
         </RevealText>
@@ -59,7 +59,7 @@ export function StatsSection() {
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <span className="text-xs font-semibold text-[var(--brand-gold)]">
-              6th Edition (2027) Live Status
+              6th Edition (2027) Confirmed Highlights
             </span>
             <span className="h-px flex-1 bg-[var(--border-light)]" aria-hidden="true" />
           </div>
@@ -67,7 +67,7 @@ export function StatsSection() {
             {upcoming2027.map((stat) => (
               <div
                 key={stat.id}
-                className="p-6 rounded-xl border border-dashed border-[var(--border-light-strong)] bg-[var(--bg-stone)]"
+                className="p-6 rounded-xl border border-[var(--brand-accent)]/30 bg-[var(--bg-stone)]"
               >
                 <div className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-dark)]">
                   {stat.displayFallback}

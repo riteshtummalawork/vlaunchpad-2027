@@ -92,9 +92,9 @@ export default function RegisterPage() {
                 Registration Instructions &amp; Guidelines
               </h3>
               <ol className="space-y-3 pl-5 text-[var(--text-dark-muted)]">
-                <li>Confirm your venture aligns with one of the five core V-LaunchPad tracks.</li>
-                <li>Prepare your team roster, institutional affiliation, and lead founder contact details.</li>
-                <li>Draft an executive pitch deck ready for Stage 02 submission once registration opens.</li>
+                <li>Confirm your venture aligns with one of the five core themes and submit your initial proposal with zero registration fee by January 9, 2027.</li>
+                <li>Attend the two VC Master Classes (January 16 and February 13, 2027) open to all registered teams to refine pitch decks and reports.</li>
+                <li>Submit idea pitch decks by January 23, 2027 ahead of Round 1 Wadhwani Foundation-trained faculty screening (80 teams) on February 6, 2027.</li>
                 {ELIGIBILITY_CONFIG.guidelines.map((g) => (
                   <li key={g}>{g}</li>
                 ))}

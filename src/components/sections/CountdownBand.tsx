@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarClock, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { EVENT_CONFIG } from '@/data/event';
 import { useCountdown } from '@/hooks/useCountdown';
 import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
@@ -45,31 +45,26 @@ export function CountdownBand() {
       aria-label="Event Countdown"
       className="surface-stone border-b border-[var(--border-light)] py-10 md:py-14"
     >
-      <div className="container-editorial flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-        <div className="flex items-start gap-4 max-w-md">
-          <div className="w-12 h-12 rounded-xl border border-[var(--border-light-strong)] bg-[var(--bg-white)] flex items-center justify-center shrink-0">
-            <Clock className="w-5 h-5 text-[var(--brand-accent)]" aria-hidden="true" />
+      <div className="container-editorial flex flex-col items-center text-center gap-7">
+        <div className="flex flex-col items-center gap-2 max-w-xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-xs font-semibold text-[var(--brand-gold)]">
+            <Clock className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
+            <span>Launch Countdown</span>
           </div>
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-gold)]">
-              <CalendarClock className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
-              <span>Launch Countdown</span>
-            </div>
-            <p className="font-display font-bold text-xl sm:text-2xl text-[var(--text-dark)]">
-              V-LaunchPad 2027
-            </p>
-            <p className="text-sm text-[var(--text-dark-muted)]">
-              {countdown.status === 'coming-soon'
-                ? 'Official 6th Edition date will be announced shortly by VIT-AP University.'
-                : countdown.status === 'live'
-                  ? 'V-LaunchPad 2027 Summit is underway at VIT-AP University.'
-                  : `Counting down to ${EVENT_CONFIG.eventDateDisplay}.`}
-            </p>
-          </div>
+          <p className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-dark)]">
+            V-LaunchPad 2027
+          </p>
+          <p className="text-sm sm:text-base text-[var(--text-dark-muted)]">
+            {countdown.status === 'coming-soon'
+              ? 'Official 6th Edition date will be announced shortly by VIT-AP University.'
+              : countdown.status === 'live'
+                ? 'V-LaunchPad 2027 Summit is underway at VIT-AP University.'
+                : `Counting down to ${EVENT_CONFIG.eventDateDisplay}.`}
+          </p>
         </div>
 
         {countdown.status === 'coming-soon' ? (
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <div className="px-5 py-3 rounded-lg border border-[var(--brand-accent)]/30 bg-[var(--bg-white)]">
               <span className="font-display font-bold text-lg text-[var(--brand-accent)]">
                 Coming Soon
@@ -84,7 +79,7 @@ export function CountdownBand() {
           </div>
         ) : (
           <div
-            className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-5 w-full lg:w-auto"
+            className="grid grid-cols-4 gap-2 sm:gap-5 md:gap-6 w-full max-w-2xl mx-auto"
             role="timer"
             aria-live="off"
           >
@@ -95,7 +90,7 @@ export function CountdownBand() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.32, delay: idx * 0.04, ease: EASE_OUT }}
-                className={`group relative overflow-hidden min-w-0 sm:min-w-[112px] md:min-w-[132px] px-2 py-4 sm:px-5 sm:py-6 rounded-2xl border bg-[var(--bg-white)] text-center transition-[transform,border-color] duration-200 hover:-translate-y-1 ${
+                className={`group relative overflow-hidden min-w-0 px-2 py-4 sm:px-6 sm:py-6 rounded-2xl border bg-[var(--bg-white)] text-center transition-[transform,border-color] duration-200 hover:-translate-y-1 ${
                   unit.accent
                     ? 'border-[var(--brand-accent)]/45 hover:border-[var(--brand-accent)]'
                     : 'border-[var(--border-light-strong)] hover:border-[var(--brand-gold)]/60'

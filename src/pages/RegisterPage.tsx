@@ -83,6 +83,15 @@ export default function RegisterPage() {
       setExistingReg(null);
       return;
     }
+    const fullNameMeta =
+      typeof user.user_metadata?.full_name === 'string'
+        ? user.user_metadata.full_name
+        : typeof user.user_metadata?.name === 'string'
+          ? user.user_metadata.name
+          : '';
+    if (fullNameMeta) {
+      setLeadName((prev) => prev || fullNameMeta);
+    }
     setLeadEmail((prev) => prev || user.email || '');
     setRegLoading(true);
     getMyRegistration(user.id)

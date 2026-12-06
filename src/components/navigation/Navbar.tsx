@@ -76,6 +76,24 @@ export function Navbar() {
       <div className="container-editorial flex items-center justify-between gap-4">
         <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-1">
           {PRIMARY_NAV.map((item) => {
+            if (item.id === 'home') {
+              return (
+                <NavLink
+                  key={item.id}
+                  to={item.to || '/'}
+                  aria-label="V-LaunchPad 2027 Home"
+                  className="touch-target inline-flex items-center pr-3 mr-1 rounded-md transition-opacity hover:opacity-85 shrink-0"
+                >
+                  <img
+                    src="/assets/logos/vlaunchpad-nav-logo.png"
+                    alt="V-LaunchPad 2027"
+                    width={74}
+                    height={38}
+                    className="h-9 w-auto object-contain"
+                  />
+                </NavLink>
+              );
+            }
             if (!item.children) {
               return (
                 <NavLink
@@ -163,9 +181,19 @@ export function Navbar() {
         <div className="hidden xl:block shrink-0">
           <RegistrationButton size="sm" compact />
         </div>
-        <span className="xl:hidden text-sm font-semibold text-[var(--text-dark)]">
-          Menu
-        </span>
+        <NavLink
+          to="/"
+          aria-label="V-LaunchPad 2027 Home"
+          className="xl:hidden touch-target inline-flex items-center shrink-0"
+        >
+          <img
+            src="/assets/logos/vlaunchpad-nav-logo.png"
+            alt="V-LaunchPad 2027"
+            width={68}
+            height={35}
+            className="h-8 w-auto object-contain"
+          />
+        </NavLink>
         <button
           type="button"
           onClick={() => setMobileOpen(true)}

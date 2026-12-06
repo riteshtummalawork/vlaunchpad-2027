@@ -287,6 +287,18 @@ async function runAudit() {
     await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'competition-1440.png') });
 
+    // Capture fresh-session LaunchLoader rocket -> heading -> orbit frames
+    const introCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const introPage = await introCtx.newPage();
+    await introPage.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' });
+    await introPage.waitForSelector('#launch-intro-overlay', { state: 'visible', timeout: 3000 });
+    await introPage.waitForTimeout(240);
+    await introPage.screenshot({ path: path.join(SCREENSHOT_DIR, 'intro-step1-rocket.png') });
+    await introPage.waitForTimeout(1650);
+    await introPage.screenshot({ path: path.join(SCREENSHOT_DIR, 'intro-step3-orbit.png') });
+    await introPage.waitForSelector('#launch-intro-overlay', { state: 'detached', timeout: 4000 });
+    await introCtx.close();
+
     if (consoleErrors.length > 0) {
       throw new Error(`Console errors encountered:\n${consoleErrors.join('\n')}`);
     }

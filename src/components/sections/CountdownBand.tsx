@@ -60,7 +60,11 @@ export function CountdownBand() {
                 key={unit.label}
                 className="min-w-[66px] sm:min-w-[84px] px-3 py-2.5 rounded-lg border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-center"
               >
-                <div className="font-mono-tech font-semibold text-xl sm:text-3xl text-[var(--text-dark)]">
+                <div
+                  className={`font-mono-tech font-semibold text-xl sm:text-3xl ${
+                    unit.label === 'Seconds' ? 'text-[var(--brand-accent)]' : 'text-[var(--text-dark)]'
+                  }`}
+                >
                   {unit.value}
                 </div>
                 <div className="text-xs text-[var(--text-dark-muted)] mt-0.5">

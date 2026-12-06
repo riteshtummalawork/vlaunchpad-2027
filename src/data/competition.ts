@@ -75,7 +75,7 @@ export const STARTUP_JOURNEY: JourneyStage[] = [
     code: 'STAGE 05',
     title: 'Final Pitching',
     phase: 'LAUNCH',
-    dateStatus: 'To Be Announced',
+    dateStatus: 'March 18, 2027',
     summary:
       'Finalists pitch live and showcase working prototypes before the V-LaunchPad 2027 jury panel at VIT-AP University, Amaravati.',
     deliverable: 'Live Demo & Jury Q&A',
@@ -85,7 +85,7 @@ export const STARTUP_JOURNEY: JourneyStage[] = [
     code: 'STAGE 06',
     title: 'Awards & Opportunities',
     phase: 'LAUNCH',
-    dateStatus: 'To Be Announced',
+    dateStatus: 'March 18, 2027',
     summary:
       'Top ventures receive recognition, awards, and pathways to incubation, ecosystem mentoring, and investor introductions.',
     deliverable: 'Awards & Incubation Pathways',

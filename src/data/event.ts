@@ -72,8 +72,8 @@ export const EVENT_CONFIG: EventConfig = {
     'The flagship national-level entrepreneurship summit and startup pitching competition of VIT-AP University.',
   description:
     'Hosted jointly by VIT-AP School of Business and the Innovation, Incubation and Entrepreneurship Cell (IIEC), V-LaunchPad brings together student innovators, early-stage founders, industry mentors, and investors on one launchpad.',
-  eventDateISO: null,
-  eventDateDisplay: 'Date To Be Announced (2027)',
+  eventDateISO: '2027-03-18T10:00:00+05:30',
+  eventDateDisplay: 'March 18, 2027, 10:00 AM IST',
   venue: {
     name: 'VIT-AP University Campus',
     campus: 'Inavolu, Beside AP Secretariat',

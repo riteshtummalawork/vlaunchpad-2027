@@ -201,7 +201,9 @@ async function runAudit() {
     console.log('Running interactive UI & accessibility checks...');
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' });
-    await page.getByText('Coming Soon').first().waitFor({ state: 'visible', timeout: 8000 });
+    await page.locator('[role="timer"]').waitFor({ state: 'visible', timeout: 8000 });
+    const hasSummitDate = await page.getByText(/March 18, 2027/i).first().isVisible();
+    if (!hasSummitDate) throw new Error('Summit date March 18, 2027 not visible on homepage');
 
     // Startup Journey interaction
     await page.getByRole('tab', { name: /Final Pitching/i }).click();

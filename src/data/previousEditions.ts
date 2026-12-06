@@ -140,18 +140,18 @@ export const SIXTH_EDITION_HIGHLIGHT: EditionRecord = {
   editionLabel: '6th Edition',
   year: 2027,
   title: 'V-LaunchPad 2027: 6th Edition',
-  dateDisplay: 'Date To Be Announced (2027)',
+  dateDisplay: 'March 18, 2027, 10:00 AM IST',
   venue: 'VIT-AP University Campus, Amaravati',
   description:
-    'Building on five editions of national momentum, V-LaunchPad 2027 introduces an elevated summit format designed around Ideate → Validate → Launch.',
+    'Building on five editions of national momentum, V-LaunchPad 2027 introduces an elevated summit format designed around Ideate, Validate, Launch.',
   highlights: [
     'Five focused startup tracks spanning Sustainability, HealthTech, AgriTech, Deep Tech, and Consumer Tech.',
     'Structured mentorship clinics, investor jury exposure, and institutional incubation pathways.',
-    'Official dates, prize pool, and keynote lineup to be announced.',
+    'Grand Finale scheduled for March 18, 2027; prize pool and keynote lineup to be announced.',
   ],
   verifiedStats: [
     { label: 'Edition', value: '6th (2027)' },
-    { label: 'Dates', value: 'Coming Soon' },
+    { label: 'Summit Date', value: 'March 18, 2027' },
     { label: 'Registrations', value: 'Opening Soon' },
   ],
   winners: [],

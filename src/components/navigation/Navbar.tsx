@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { PRIMARY_NAV, type NavItem } from '@/data/navigation';
@@ -171,28 +171,42 @@ export function Navbar() {
                     className="absolute left-0 top-full pt-2 w-72 z-50"
                   >
                     <div className="rounded-lg bg-[var(--bg-white)] border border-[var(--border-light-strong)] p-1.5">
-                      {item.children.map((child) => (
-                        <NavLink
-                          key={child.to}
-                          to={child.to}
-                          role="menuitem"
-                          onClick={() => setOpenDropdown(null)}
-                          className={({ isActive }) =>
-                            `block rounded-md px-3.5 py-2.5 transition-colors ${
-                              isActive
-                                ? 'bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]'
-                                : 'text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
-                            }`
-                          }
-                        >
-                          <div className="text-sm font-semibold">{child.label}</div>
-                          {child.description && (
-                            <div className="text-xs text-[var(--text-dark-muted)] mt-0.5">
-                              {child.description}
-                            </div>
-                          )}
-                        </NavLink>
-                      ))}
+                      {item.children.map((child, idx) => {
+                        const prevGroup = idx > 0 ? item.children?.[idx - 1]?.group : undefined;
+                        const showGroupHeading = Boolean(child.group && child.group !== prevGroup);
+
+                        return (
+                          <Fragment key={child.to}>
+                            {showGroupHeading && (
+                              <div
+                                role="presentation"
+                                className="mt-1.5 pt-2 border-t border-[var(--border-light)] px-3.5 pb-1 text-[11px] font-bold uppercase tracking-wider text-[var(--text-dark-muted)]"
+                              >
+                                {child.group}
+                              </div>
+                            )}
+                            <NavLink
+                              to={child.to}
+                              role="menuitem"
+                              onClick={() => setOpenDropdown(null)}
+                              className={({ isActive }) =>
+                                `block rounded-md px-3.5 py-2.5 transition-colors ${
+                                  isActive
+                                    ? 'bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]'
+                                    : 'text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
+                                }`
+                              }
+                            >
+                              <div className="text-sm font-semibold">{child.label}</div>
+                              {child.description && (
+                                <div className="text-xs text-[var(--text-dark-muted)] mt-0.5">
+                                  {child.description}
+                                </div>
+                              )}
+                            </NavLink>
+                          </Fragment>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -201,25 +215,22 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden xl:flex flex-1 items-center justify-center px-2 2xl:px-4 min-w-0">
+        <div className="hidden xl:flex items-center gap-3 2xl:gap-4 shrink-0">
           <a
             href="https://vitap.ac.in"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="VIT-AP University Official Website"
-            className="touch-target inline-flex items-center justify-center max-w-full transition-opacity hover:opacity-85"
+            className="touch-target inline-flex items-center justify-center transition-opacity hover:opacity-85 shrink-0"
           >
             <img
               src="/assets/logos/vitap-nav-logo.png"
               alt="VIT-AP University"
               width={154}
               height={42}
-              className="h-9 2xl:h-11 w-full max-w-[140px] 2xl:max-w-[175px] object-contain"
+              className="h-9 2xl:h-11 w-auto max-w-[140px] 2xl:max-w-[170px] object-contain"
             />
           </a>
-        </div>
-
-        <div className="hidden xl:block shrink-0">
           <RegistrationButton size="md" compact />
         </div>
         <NavLink
@@ -309,22 +320,33 @@ export function Navbar() {
                   </button>
                   {expanded && (
                     <div className="px-3 pb-3 space-y-1">
-                      {item.children.map((child) => (
-                        <NavLink
-                          key={child.to}
-                          to={child.to}
-                          onClick={() => setMobileOpen(false)}
-                          className={({ isActive }) =>
-                            `touch-target block px-3 py-2.5 rounded-md text-sm font-medium ${
-                              isActive
-                                ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]'
-                                : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
-                            }`
-                          }
-                        >
-                          {child.label}
-                        </NavLink>
-                      ))}
+                      {item.children.map((child, idx) => {
+                        const prevGroup = idx > 0 ? item.children?.[idx - 1]?.group : undefined;
+                        const showGroupHeading = Boolean(child.group && child.group !== prevGroup);
+
+                        return (
+                          <Fragment key={child.to}>
+                            {showGroupHeading && (
+                              <div className="mt-2 pt-2 border-t border-[var(--border-light)] px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-[var(--text-dark-muted)]">
+                                {child.group}
+                              </div>
+                            )}
+                            <NavLink
+                              to={child.to}
+                              onClick={() => setMobileOpen(false)}
+                              className={({ isActive }) =>
+                                `touch-target block px-3 py-2.5 rounded-md text-sm font-medium ${
+                                  isActive
+                                    ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]'
+                                    : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
+                                }`
+                              }
+                            >
+                              {child.label}
+                            </NavLink>
+                          </Fragment>
+                        );
+                      })}
                     </div>
                   )}
                 </div>

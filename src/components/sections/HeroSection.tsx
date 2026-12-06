@@ -61,32 +61,41 @@ export function HeroSection() {
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EASE_OUT }}
-            className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-2 sm:gap-3.5"
+            className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-3 gap-y-2.5 md:gap-3.5"
           >
-            <img
-              src="/assets/logos/iiec-hero-logo.png"
-              alt="IIEC, Innovation, Incubation and Entrepreneurship Cell"
-              width={107}
-              height={40}
-              className="h-6 sm:h-10 w-auto object-contain shrink-0"
-            />
+            <div className="inline-flex items-center gap-3 shrink-0">
+              <img
+                src="/assets/logos/vsb-hero-logo.png"
+                alt="VIT-AP School of Business (VSB)"
+                width={122}
+                height={36}
+                className="h-7 sm:h-9 w-auto object-contain shrink-0"
+              />
+              <img
+                src="/assets/logos/iiec-hero-logo.png"
+                alt="IIEC, Innovation, Incubation and Entrepreneurship Cell"
+                width={107}
+                height={40}
+                className="h-7 sm:h-9 w-auto object-contain shrink-0"
+              />
+            </div>
             <span
               aria-hidden="true"
-              className="block h-5 sm:h-6 w-px bg-[var(--border-light-strong)] shrink-0"
+              className="hidden md:block h-6 w-px bg-[var(--border-light-strong)] shrink-0"
             />
-            <span className="inline-flex items-center px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[11px] sm:text-xs font-semibold text-[var(--text-dark)] whitespace-nowrap">
+            <span className="inline-flex items-center px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-xs font-semibold text-[var(--text-dark)] whitespace-nowrap">
               {EVENT_CONFIG.editionLabel}, {EVENT_CONFIG.organisers.host}
             </span>
             <span
               aria-hidden="true"
-              className="block h-5 sm:h-6 w-px bg-[var(--border-light-strong)] shrink-0"
+              className="hidden md:block h-6 w-px bg-[var(--border-light-strong)] shrink-0"
             />
             <img
               src="/assets/logos/vtbif-hero-logo.png"
               alt="V-TBIF, Innovation, Incubation and Entrepreneurship"
               width={64}
               height={48}
-              className="h-7 sm:h-12 w-auto object-contain shrink-0"
+              className="h-8 sm:h-11 w-auto object-contain shrink-0"
             />
           </motion.div>
 

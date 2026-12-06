@@ -6,7 +6,7 @@ import { RegistrationButton } from '@/components/ui/RegistrationButton';
 export function HeroSection() {
   return (
     <section className="relative min-h-[86dvh] pt-28 pb-16 md:pt-36 md:pb-24 flex items-center surface-paper overflow-hidden border-b border-[var(--border-light)]">
-      {/* Official VIT-AP University Campus Background Photo at 20% Transparency */}
+      {/* Official VIT-AP University Campus Background Photo with Directional Legibility Scrim */}
       <picture aria-hidden="true" className="pointer-events-none absolute inset-0">
         <source srcSet="/assets/graphics/vitap-campus.webp" type="image/webp" />
         <img
@@ -15,17 +15,17 @@ export function HeroSection() {
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          className="w-full h-full object-cover object-center opacity-20"
+          className="w-full h-full object-cover object-center opacity-50"
         />
       </picture>
 
-      {/* Subtle Daylight Paper Wash for Legibility */}
+      {/* Directional Daylight Paper Scrim: protects left text contrast while letting building show clearly */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(250,250,248,0.72) 0%, rgba(250,250,248,0.52) 50%, rgba(250,250,248,0.92) 100%)',
+            'linear-gradient(90deg, rgba(250,250,248,0.88) 0%, rgba(250,250,248,0.62) 48%, rgba(250,250,248,0.20) 100%), linear-gradient(180deg, rgba(250,250,248,0.40) 0%, rgba(250,250,248,0.05) 35%, rgba(250,250,248,0.72) 100%)',
         }}
       />
 
@@ -57,7 +57,7 @@ export function HeroSection() {
           </div>
 
           <p
-            className="max-w-2xl text-[var(--text-dark-muted)] leading-relaxed"
+            className="max-w-2xl text-[var(--text-dark)]/85 leading-relaxed"
             style={{ fontSize: 'var(--text-body-lg)' }}
           >
             {EVENT_CONFIG.subtitle} Co-hosted by{' '}

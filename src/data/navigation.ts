@@ -29,8 +29,11 @@ export const PRIMARY_NAV: NavItem[] = [
       { label: 'Competition & Tracks', to: '/competition', description: '5 thematic venture tracks & stages' },
       { label: 'Eligibility & Rules', to: '/eligibility', description: 'Team rules, criteria & conduct' },
       { label: 'Prizes & Opportunities', to: '/prizes', description: 'Awards, incubation & grants' },
+      { label: 'Team Portal & PPT Upload', to: '/portal', description: 'Submit pitch deck & track shortlisting' },
+      { label: 'Verification Desk', to: '/admin', description: 'Organiser & Jury review console' },
     ],
   },
+  { id: 'portal', label: 'Portal', to: '/portal' },
   { id: 'schedule', label: 'Schedule', to: '/schedule' },
   {
     id: 'people',
@@ -72,6 +75,8 @@ export const FOOTER_COLUMNS = [
       { label: 'Schedule & Dates', to: '/schedule' },
       { label: 'Prizes & Opportunities', to: '/prizes' },
       { label: 'Registration', to: '/register' },
+      { label: 'Team Portal & PPT Upload', to: '/portal' },
+      { label: 'Verification Desk', to: '/admin' },
     ],
   },
   {

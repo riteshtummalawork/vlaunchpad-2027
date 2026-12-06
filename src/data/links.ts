@@ -41,8 +41,8 @@ export interface ExternalLinksConfig {
 export const LINKS_CONFIG: ExternalLinksConfig = {
   siteBaseUrl: 'https://knowyourproducts.in',
   registration: {
-    isOpen: false,
-    platformName: 'Official Registration Portal',
+    isOpen: true,
+    platformName: 'Official Registration & Team Portal',
     url: null,
     ctaLabel: 'Register Now',
     closedLabel: 'Registration Opening Soon',

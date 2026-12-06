@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SiteLayout } from '@/components/layout/SiteLayout';
+import { AuthProvider } from '@/contexts/AuthContext';
 
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
@@ -18,6 +19,8 @@ const TeamPage = lazy(() => import('@/pages/TeamPage'));
 const FaqsPage = lazy(() => import('@/pages/FaqsPage'));
 const ContactPage = lazy(() => import('@/pages/ContactPage'));
 const RegisterPage = lazy(() => import('@/pages/RegisterPage'));
+const PortalPage = lazy(() => import('@/pages/PortalPage'));
+const AdminPage = lazy(() => import('@/pages/AdminPage'));
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
@@ -34,30 +37,34 @@ function RouteLoadingFallback() {
 export default function App() {
   return (
     <BrowserRouter>
-      <SiteLayout>
-        <Suspense fallback={<RouteLoadingFallback />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/organisers" element={<OrganisersPage />} />
-            <Route path="/competition" element={<CompetitionPage />} />
-            <Route path="/eligibility" element={<EligibilityPage />} />
-            <Route path="/schedule" element={<SchedulePage />} />
-            <Route path="/speakers" element={<SpeakersPage />} />
-            <Route path="/mentors" element={<MentorsPage />} />
-            <Route path="/prizes" element={<PrizesPage />} />
-            <Route path="/previous-editions" element={<PreviousEditionsPage />} />
-            <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/sponsors" element={<SponsorsPage />} />
-            <Route path="/team" element={<TeamPage />} />
-            <Route path="/faqs" element={<FaqsPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="/privacy" element={<PrivacyPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </SiteLayout>
+      <AuthProvider>
+        <SiteLayout>
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/organisers" element={<OrganisersPage />} />
+              <Route path="/competition" element={<CompetitionPage />} />
+              <Route path="/eligibility" element={<EligibilityPage />} />
+              <Route path="/schedule" element={<SchedulePage />} />
+              <Route path="/speakers" element={<SpeakersPage />} />
+              <Route path="/mentors" element={<MentorsPage />} />
+              <Route path="/prizes" element={<PrizesPage />} />
+              <Route path="/previous-editions" element={<PreviousEditionsPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/sponsors" element={<SponsorsPage />} />
+              <Route path="/team" element={<TeamPage />} />
+              <Route path="/faqs" element={<FaqsPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route path="/portal" element={<PortalPage />} />
+              <Route path="/admin" element={<AdminPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </SiteLayout>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

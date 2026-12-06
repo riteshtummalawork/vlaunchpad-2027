@@ -31,6 +31,9 @@ jobs:
         run: npm ci
 
       - name: Build static site
+        env:
+          VITE_SUPABASE_URL: https://avpornwqeiqufiyaynhe.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_rtcQWpHaQOS9jg2bDVZ8XQ_ZIRd3cC0
         run: npm run build
 
       - name: Upload Pages artifact

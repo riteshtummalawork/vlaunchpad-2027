@@ -29,6 +29,8 @@ const ROUTES = [
   '/faqs',
   '/contact',
   '/register',
+  '/portal',
+  '/admin',
   '/privacy',
   '/does-not-exist-404',
 ];
@@ -294,6 +296,14 @@ async function runAudit() {
     await page.goto(`${BASE_URL}/register`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'register-1440.png') });
+
+    await page.goto(`${BASE_URL}/portal`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'portal-1440.png') });
+
+    await page.goto(`${BASE_URL}/admin`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'admin-1440.png') });
 
     await page.goto(`${BASE_URL}/competition`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(450);

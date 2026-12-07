@@ -206,7 +206,16 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
 ### 5.13 Sign in (demo, pass 6)
 - **Placeholder auth.** At the owner's request sign-in uses two hardcoded demo accounts in `src/config/demoAuth.ts` (participant and organiser). They ship in the client bundle and are readable by anyone: never put a real password there, and replace them with the Supabase sign-in (already wired in `AuthPanel.tsx`) before launch. The Supabase `AuthProvider` is untouched; the demo uses its own `DemoAuthProvider` (`src/contexts/DemoAuthContext.tsx`) with the session in `localStorage` (`vlp-demo-session`).
 - **`/sign-in`:** `PageHeader` ("Sign in"), then one form at most 420px wide: Email and Password labels above 48px inputs, a primary "Sign in" button. Error under the form, in crimson, announced (`role="alert"`): "That email and password don't match a team account. Check both and try again." Inputs get `aria-invalid` and `aria-describedby`. The demo accounts are listed under the form **only in development** (`import.meta.env.DEV`). Signed-in visitors go straight to the dashboard.
-- **`/dashboard`:** signed-out visitors go to `/sign-in`. `PageHeader` "Welcome, {name}" with role and team. Two ruled rows (next stage, summit date and venue) from the data files, then text links (pitch deck upload, schedule; organisers also get the verification desk), then a ghost "Sign out" button that returns home.
+- **`/dashboard`:** replaced in pass 7 by the signed-in area (§5.14).
+
+### 5.14 Signed-in area (pass 7)
+- **Layout:** `AccountLayout` (`src/components/account/`) guards every `/dashboard/*` route (signed out → `/sign-in`; after Sign out → home). Desktop: a 220px side menu that stays in view (team name, team code, page links, a quiet "Sign out" text link) beside the page. Phones: the menu becomes a row of tabs above the page and Sign out a ghost button at the end. The active link has a `--stone` fill and semibold text. Page content has its own loading boundary so the menu never blanks.
+- **Page title:** `AccountHeading`, an h2-sized h1 with one muted line under it and a `--rule` below. No `PageHeader` band in this area.
+- **Overview (`/dashboard`):** one stone panel with the single next action (upload the deck, or "Pitch deck received" once it's in), then ruled rows: application status (`VERIFICATION_LABELS`), shortlist progress (the three `SHORTLIST_LABELS` stages as a numbered list, since it is a real sequence: done = ink check, current = crimson, later = outlined) and the summit date and venue. Then text links to the schedule and FAQs.
+- **Team & venture (`/dashboard/team`):** read-only. Members as ruled rows (name, role and year, email), then the venture as label/value rows (track, category, venture, problem, solution). Changes go through the Contact page.
+- **Pitch deck (`/dashboard/deck`):** empty state is a dashed panel with "Choose file". Once uploaded: file icon, name, size, upload time, "Waiting for review", with Replace and Remove. Files are checked with `validateDeckFile()` from `launchpadDb.ts`, and its message shows in crimson (`role="alert"`). The deadline is January 23, 2027, from the journey data.
+- **Organiser:** Overview (summit, button to the verification desk) and a "Verification desk" menu link; team pages redirect to Overview.
+- **Demo data:** `src/data/demoTeam.ts` holds a made-up registration shaped like a real `registrations` row (every value says "Demo"), and `useDemoDeck` keeps only the deck's name, size and time in this browser. To go live, swap these for `getMyRegistration()` and `uploadTeamPitchDeck()`; the layouts need no change.
 
 ## 6. Images
 
@@ -279,6 +288,7 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
 | 4 | Declutter: homepage 11 → 9 sections, About + figures, journey timeline, why-participate icon grid, editions strip, gallery marquee, five-item full-width nav | Done 2026-12-07 |
 | 5 | Nav edge to edge, hero logos removed (kept in data), expand-in-place details, inner pages in line | Done 2026-12-07 |
 | 6 | Official-only figures, full-width nav, VIT-AP and Register separated, demo sign-in and dashboard | Done 2026-12-08 |
+| 7 | Signed-in area: side menu, Overview, Team & venture, Pitch deck (demo data) | Done 2026-12-08 |
 | 3b | Inner pages: remaining card borders and code labels | Open (see §5.12) |
 | 4 | YC-inspired structure (edition outcomes, participant quotes, jury grid) | Parked; needs the owner's OK |
 
@@ -316,3 +326,4 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
   - About figures: prize pool replaced by the venture-track count; official-only rule (§5.6).
   - Nav runs the full screen width; divider and Sign in / Dashboard link between the VIT-AP logo and Register (§5.1).
   - Demo sign-in and dashboard with placeholder credentials and their rules (§5.13). Inner-page status updated (§5.12).
+- **2026-12-08, pass 7** (owner: "lets begin working on the signed in pages"; chose Overview, Team & venture and Pitch deck with a side menu): signed-in area with guarded nested routes, demo registration and deck, organiser view (§5.14). `/dashboard` placeholder from pass 6 replaced (§5.13).

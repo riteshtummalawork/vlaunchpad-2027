@@ -5,3 +5,6 @@ dist/
 .env
 .env.*
 tests/*.png
+
+# Local parallel-agent log (see AGENTS.md)
+AGENT_LOG.md

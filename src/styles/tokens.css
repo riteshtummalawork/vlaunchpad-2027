@@ -64,6 +64,8 @@
   --text-hero: clamp(2.75rem, 10vw, 9.5rem);
   --text-h1: clamp(2.5rem, 6vw, 5.5rem);
   --text-h2: clamp(2.25rem, 5vw, 4.5rem);
+  --text-poster: clamp(3rem, 8.4vw, 8.5rem);
+  --text-list: clamp(1.5rem, 2.6vw, 2.25rem);
   --text-h3: clamp(1.25rem, 1.8vw, 1.625rem);
   --text-body-lg: 1.1875rem;
   --text-body: 1.0625rem;

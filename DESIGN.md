@@ -7,6 +7,8 @@ Changes to this file need the project owner's explicit OK and a dated entry in t
 
 **Direction: soft grotesk.** The visual reference is [vs-goods.store](https://vs-goods.store): one tight grotesk typeface at very large sizes, a warm sand page, content set in big rounded panels, full-bleed photos with white type over them, dark charcoal bands for emphasis, and a near-empty footer built around a giant wordmark. We take its **structure, type and shape**, not its colours, its motion overload or its pop-up clutter. Colours stay the site's own (§2).
 
+**Signature: giant type everywhere** (chosen by the owner, 2026-12-07). This design spends its boldness in one place: type. Every homepage section heading is set at poster scale (`--text-poster`), so sections read like posters. **Type is the default container; cards are the exception.** A box appears only where it holds something that isn't type: a photo, the journey's detail panel, a button. Everything around the type stays quiet: no decoration, one accent, generous space.
+
 The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philosophy: one accent, no decorative gradients or glass, sentence case, one orchestrated motion moment, reduced motion respected.
 
 ---
@@ -22,7 +24,7 @@ The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philoso
 
 ## 1. Banned
 
-- `backdrop-filter`, frosted or translucent panels (the original header's light blur is the one grandfathered exception)
+- `backdrop-filter`, frosted or translucent panels (the header's blur was removed on 2026-12-07; there are no exceptions)
 - decorative gradients and glows; the only gradient allowed is a bottom fade on a photo where text sits on it
 - shadows on cards and panels (a dropdown may have one soft shadow)
 - pop-ups, sticky promo bars, cookie-style overlays as decoration
@@ -32,6 +34,7 @@ The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philoso
 - `01 / 02 / 03` numbering on non-sequences
 - hover lift or scale on cards, nudging arrows, pulsing dots, scroll-triggered fades
 - new marquees (the original header ticker is grandfathered, §5.1)
+- card grids on the homepage where a list of type would do (titles, names, partners); see §5.7
 
 ## 2. Colour tokens (`src/styles/tokens.css`)
 
@@ -62,23 +65,28 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 
 | Role | Size | Weight / tracking / leading |
 |---|---|---|
-| Display (hero, footer wordmark) | `--text-hero` = `clamp(44px, 10vw, 152px)` | 600, `-0.045em`, line-height 0.92 |
-| Section heading (h2) | `--text-h2` = `clamp(36px, 5vw, 72px)` | 600, `-0.035em`, 1.0 |
+| Hero and footer wordmark | `--text-hero` = `clamp(44px, 10vw, 152px)` | 600, `-0.045em`, line-height 0.92 |
+| **Poster** (every homepage section heading, stat figures) | `--text-poster` = `clamp(48px, 8.4vw, 136px)`, class `.poster` | 600, `-0.05em`, line-height 0.9, `max-width: 16ch` |
+| Secondary display (inner-page h2, the Ideate/Validate/Launch line) | `--text-h2` = `clamp(36px, 5vw, 72px)`, class `.h2` | 600, `-0.035em`, 1.0 |
+| **List line** (type-led lists: why participate, speakers, editions, journey detail title) | `--text-list` = `clamp(24px, 2.6vw, 36px)`, class `.list-line` | 600, `-0.03em`, 1.1 |
 | Card heading (h3) | `--text-h3` = `clamp(20px, 1.8vw, 26px)` | 600, `-0.02em`, 1.15 |
 | Lead | 19px | 400, 1.45 |
 | Body | 16–17px | 400, 1.55, max ~60 characters per line |
 | Small / meta / chip | 13–14px | 500, normal tracking, sentence case |
 | Figures | any | `tabular-nums`, 600, tight tracking |
 
-- Headlines are big and short: aim for 2–6 words. Size, not colour or weight swaps, creates hierarchy.
+- The scale runs body 17 → lead 19 → h3 20–26 → list 24–36 → h2 36–72 → poster 48–136 → hero 44–152. Size, not colour or weight swaps, creates hierarchy.
+- **Poster headings stay 2–6 words.** A longer heading is a sign the section is trying to say too much.
+- Inside one panel, only one element is poster-scale. On the stats band that's the figures, so the band's heading drops to a `.lead` label.
 - Sentence case everywhere; official names keep their casing ("V-LaunchPad", "VIT-AP").
 
 ## 4. Shape, layout and spacing
 
 - **Radius scale** (Tailwind's `rounded-*` maps to these): `sm` 6px (chips), `md` 12px (buttons, cards, images), `lg` 12px, `xl` 16px, `2xl` and `--radius-panel` **24px** (panels and the hero).
 - **Panels:** every homepage section is a rounded panel (`.panel`) inset from the viewport by `--frame` = 12px (16px ≥ 900px) with the same 12px gap between panels, so the sand page shows as a frame around and between them. Panels are `--paper` or `--charcoal`. No borders, no shadows.
-- Inside a panel: container max width 1240px, padding `clamp(28px, 5vw, 72px)`.
-- **Cards** (`.card`) sit inside panels: `--white` or `--stone` fill, 12px radius, no border, no shadow.
+- **One content edge.** `.panel-inner` uses the same `max-width: var(--container-max)` and `padding-inline: var(--gutter)` as the header's `.container-editorial`, so the header logo, every heading and every list start at the same x (checked: 140px at 1440, 58px at 1280). On phones the panel frame adds 12px; that's intended.
+- Panel block padding: `clamp(40px, 6vw, 96px)`. Slim panels (countdown, partners) use less.
+- **Cards** (`.card`) sit inside panels: `--white` or `--stone` fill, 12px radius, no border, no shadow. On the homepage the only card left is the journey's detail panel.
 - Default alignment is left. A single short closing statement may be centred.
 - Breakpoints: 600px (phone), 900px (two columns), 1280px (desktop nav, from the original header).
 
@@ -102,6 +110,10 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 ### 5.1 Header (kept from the original)
 - The original `Navbar.tsx` stays: ticker strip, logo, nav links, dropdowns, VIT-AP logo, Register button, mobile drawer.
 - Allowed minimal changes: token colours and font follow §2–3 automatically; fix overlaps or broken states. Nothing else without the owner's OK.
+- Changes made so far (each one is a minimal change):
+  - 2026-12-07: background is solid `--sand` instead of translucent white with blur, so the header reads as part of the page frame. A 1px `--rule-strong` bottom line appears only after scrolling, to separate it from content passing under.
+  - 2026-12-07: ticker text "VIT-AP UNIVERSITY" set in sentence case ("VIT-AP University").
+  - 2026-12-07: content edge confirmed equal to the panels' edge (§4).
 
 ### 5.2 Buttons and links
 - `.btn` is 48px tall, 12px radius, 600 weight, padding 0 22px, `white-space: nowrap`.
@@ -119,20 +131,28 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 - Height: `min(88svh, 860px)` desktop, `82svh` phone.
 - The one load moment: the headline fades in (400ms).
 
-### 5.4 Section heading pattern
-- Two columns on desktop: big heading left (h2), a short body (≤ 40 words) and one link or button right, aligned to the heading's baseline area. One column on phone.
+### 5.4 Section heading pattern (`SectionHead.tsx`)
+- The heading is `.poster`, left-aligned, across the full width (max 16ch).
+- **With an intro:** one row under the heading. The intro (≤ 40 words, `max-w-[46ch]`, muted) sits on the left and the action is pushed to the right edge.
+- **Without an intro:** the action sits at the right end of the heading's last line, aligned to its baseline area. A lone button never floats on its own row.
+- On phones everything stacks: heading, intro, action.
+- On charcoal panels pass `dark` for the muted intro colour.
 
 ### 5.5 Cards and media
 - Media frames: fixed ratios (3:2 content, 4:5 portraits, 16:10 gallery), `object-fit: cover`, 12px radius, overflow hidden.
 - Hover on a linked media card: the image scales to 1.03 inside its frame (300ms); the card itself doesn't move.
-- Missing portrait: `--stone` frame with the person's initials, large, in `--muted`.
+- **People without photos get no frame.** No grey initials boxes: the name itself, at `.list-line` size, is the visual, with the organisation muted under it. When `photoSrc` exists, a small 4:5 `.media` frame sits to the left of the name.
 - A tag on a card is a small `.chip`: 13px, 6px radius, 1px outline, sentence case.
 
 ### 5.6 Figures (stats, countdown)
 - Big tabular numbers with a short label under them. No boxes around each number. On charcoal for the stats band; on paper for the countdown.
 
-### 5.7 Lists (editions, schedule)
-- Rows, not boxes: year or date large on the left, title and one line on the right, a 1px `--rule` between rows.
+### 5.7 Lists (type-led, replaces card grids)
+- **Editions:** rows. The year is large on the left (`text-4xl`/`text-6xl`, tabular), the title is `.list-line`, and the edition label is muted on the right. 1px `--rule` between rows; the upcoming year is the panel's one crimson element.
+- **Why participate:** two columns of `.list-line` titles separated by 1px `--rule`. Titles only; descriptions stay on the competition page.
+- **Speakers:** two columns of name blocks (see §5.5).
+- **Ideate / Validate / Launch:** one line of `.h2` type with small muted sequence numbers, under a hairline. It's a real sequence, so the numbers stay.
+- **Partners:** a slim panel with a `.lead` label "Partners", the action on the right, and a row of logos (40px tall) or names (20px, 600) with the category muted under each. No cards.
 
 ### 5.8 Forms (register, portal, admin)
 - Labels above fields, 14px 600. Inputs 48px tall, 16px text, `--white` fill, 1px `--rule-strong` border, 12px radius; focus: 3px crimson outline.
@@ -184,7 +204,8 @@ Structure taken from the reference; information cut to what a visitor needs:
 
 ## 10. Code rules
 
-- Use the utilities in `src/styles/global.css`: `.panel`, `.panel-dark`, `.panel-inner`, `.card`, `.media`, `.chip`, `.btn` + variants, `.display`, `.h2`, `.tabular`, and `src/components/ui/SectionHead.tsx`.
+- Use the utilities in `src/styles/global.css`: `.panel-stack`, `.panel`, `.panel-dark`, `.panel-inner`, `.card`, `.card-stone`, `.media`, `.chip`, `.btn` + variants, `.display`, `.poster`, `.h2`, `.list-line`, `.h3`, `.lead`, `.text-link`, `.tabular`, and `src/components/ui/SectionHead.tsx`.
+- Custom classes live inside `@layer components` so Tailwind utilities (for example `pt-[…]`, `!py-8`) can override them. Don't add unlayered component classes.
 - Only Track A (see `AGENT_LOG.md`) edits `tokens.css` and `global.css`; others request changes through the hand-off queue.
 - Checks before logging a change: `npm run lint`, `npm run build`, screenshots at 1440px and 390px (capture with reduced motion on, because `html` scrolls smoothly).
 
@@ -194,6 +215,9 @@ Structure taken from the reference; information cut to what a visitor needs:
 - [ ] Only §2 colours; one crimson element per screen
 - [ ] One typeface; big short headings; ≤ 40 words of body per homepage section
 - [ ] Sections are rounded panels on sand; cards have no borders or shadows
+- [ ] One poster-scale element per panel; poster headings 2–6 words
+- [ ] Header logo and section headings share one left edge at 1440 and 1280
+- [ ] No lone floating buttons; no empty grey placeholder boxes
 - [ ] Focus visible; targets ≥ 44px; white-on-photo text passes AA
 - [ ] No horizontal overflow at 390px
 - [ ] Reduced motion leaves nothing moving
@@ -203,7 +227,8 @@ Structure taken from the reference; information cut to what a visitor needs:
 | Pass | Scope | Status |
 |---|---|---|
 | 1 | Minimal + brutalist reskin | Retired 2026-12-07 at the owner's request ("looks bad") |
-| 2 | Soft grotesk (this file), header kept, footer decluttered, homepage decluttered | In progress |
+| 2 | Soft grotesk (this file), header kept, footer decluttered, homepage decluttered | Done 2026-12-07 |
+| 2.1 | Refinement: giant type everywhere, one content edge, type lists replace cards, header polish | Done 2026-12-07 |
 | 3 | Inner pages and portal in the same system (Track B) | Not started |
 | 4 | YC-inspired structure (edition outcomes, participant quotes, jury grid) | Parked; needs the owner's OK |
 
@@ -211,3 +236,10 @@ Structure taken from the reference; information cut to what a visitor needs:
 
 - **2026-12-07:** created (pass 1, minimal + brutalist).
 - **2026-12-07:** rewritten for the soft-grotesk direction from vs-goods.store; header restored to the original; footer decluttered; Caslon and ink rules dropped; rounded panels and Plus Jakarta Sans adopted.
+- **2026-12-07, refinement "giant type everywhere"** (owner chose scope "homepage + header polish" and signature "giant type everywhere"):
+  - Added `--text-poster` / `.poster` and `--text-list` / `.list-line`; documented the full type scale and the one-poster-per-panel rule (§3).
+  - `.panel-inner` now shares the header's content edge (`container-max` + `gutter`); panel padding tightened to `clamp(40px, 6vw, 96px)` (§4).
+  - `SectionHead`: poster heading full width; intro left and action right; without an intro, the action sits at the end of the heading's last line (§5.4).
+  - Homepage cards replaced by type: the Ideate/Validate/Launch cards became one `.h2` line; why-participate cards became a two-column list; speaker initials boxes removed in favour of name blocks; sponsor cards became a slim partners strip; edition rows scaled up (§5.5, §5.7).
+  - Stats band: the figures are the poster; heading reduced to a `.lead` label.
+  - Header: solid sand background, no blur, scroll-only hairline, ticker in sentence case (§5.1). Banned list updated (§1).

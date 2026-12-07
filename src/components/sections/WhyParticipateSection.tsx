@@ -15,10 +15,10 @@ export function WhyParticipateSection() {
             </Link>
           }
         />
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 list-none p-0 m-0">
+        <ul className="grid md:grid-cols-2 md:gap-x-10 list-none p-0 m-0 border-t border-[var(--rule)]">
           {EVENT_CONFIG.whyParticipate.map((item) => (
-            <li key={item.id} className="card card-stone p-6 sm:p-8 min-h-[150px] flex items-end">
-              <h3 className="h3">{item.title}</h3>
+            <li key={item.id} className="list-line py-5 md:py-6 border-b border-[var(--rule)]">
+              {item.title}
             </li>
           ))}
         </ul>

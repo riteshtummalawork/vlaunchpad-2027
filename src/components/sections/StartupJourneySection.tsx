@@ -37,7 +37,7 @@ export function StartupJourneySection() {
                   <span className={`tabular text-sm ${selected ? 'text-[var(--on-dark-muted)]' : 'text-[var(--muted)]'}`}>
                     {stage.step}
                   </span>
-                  <span className="flex-1 font-semibold">{stage.title}</span>
+                  <span className="flex-1 font-semibold text-lg md:text-xl tracking-[-0.02em] leading-snug">{stage.title}</span>
                 </button>
               );
             })}
@@ -46,7 +46,7 @@ export function StartupJourneySection() {
           <div role="tabpanel" className="lg:col-span-7 card card-stone p-6 sm:p-10 flex flex-col justify-between gap-10 min-h-[340px]">
             <div className="flex flex-col gap-4">
               <span className="chip self-start text-[var(--muted)]">{current.dateStatus}</span>
-              <h3 className="h2" style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.75rem)' }}>
+              <h3 className="list-line">
                 {current.title}
               </h3>
               <p className="lead text-[var(--muted)] max-w-[52ch]">{current.summary}</p>

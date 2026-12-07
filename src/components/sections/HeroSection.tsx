@@ -28,11 +28,11 @@ export function HeroSection() {
       />
 
       <div className="h-full flex flex-col justify-between p-4 sm:p-6 md:p-10">
-        <div className="self-start inline-flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[var(--radius-md)] bg-[var(--white)] px-4 py-3">
+        <div className="self-start inline-flex flex-wrap items-center gap-x-5 gap-y-2 bg-transparent">
           <img src="/assets/logos/vsb-hero-logo.png" alt="VIT-AP School of Business (VSB)" width={122} height={36} className="h-6 sm:h-8 w-auto" />
           <img src="/assets/logos/iiec-hero-logo.png" alt="IIEC, Innovation, Incubation and Entrepreneurship Cell" width={107} height={40} className="h-6 sm:h-8 w-auto" />
           <img src="/assets/logos/vtbif-hero-logo.png" alt="V-TBIF" width={64} height={48} className="h-7 sm:h-9 w-auto" />
-          <span className="text-sm font-medium text-[var(--muted)]">
+          <span className="text-sm font-medium text-[var(--on-dark)]">
             {EVENT_CONFIG.editionLabel}, {EVENT_CONFIG.organisers.host}
           </span>
         </div>

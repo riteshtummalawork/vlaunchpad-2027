@@ -67,10 +67,8 @@ export function Navbar() {
     <>
       <header
         ref={navRef}
-        className={`fixed top-0 inset-x-0 z-50 flex flex-col transition-colors duration-200 border-b ${
-          scrolled
-            ? 'bg-[var(--bg-white)] border-[var(--border-light-strong)]'
-            : 'bg-[var(--bg-white)]/95 backdrop-blur-sm border-[var(--border-light)]'
+        className={`fixed top-0 inset-x-0 z-50 flex flex-col bg-[var(--sand)] border-b transition-colors duration-200 ${
+          scrolled ? 'border-[var(--rule-strong)]' : 'border-transparent'
         }`}
       >
       <div
@@ -89,15 +87,15 @@ export function Navbar() {
                 <span className="text-[var(--brand-accent)] font-bold mr-1.5">*</span>
                 V-Launchpad 2027 Co-hosted by VIT-AP School of Business (VSB), Innovation, Incubation and Entrepreneurship Cell (IIEC), and V-TBIF
                 <span className="text-[var(--brand-accent)] font-bold mx-2">*</span>
-                VIT-AP UNIVERSITY
+                VIT-AP University
               </span>
             </span>
           ))}
         </div>
       </div>
 
-      <div className="container-editorial h-[77px] flex items-center justify-between gap-2 2xl:gap-4">
-        <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0">
+      <div className="w-full max-w-[1380px] mx-auto px-[var(--gutter)] h-[77px] flex items-center justify-between gap-2 2xl:gap-4">
+        <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-0 2xl:gap-0.5 shrink-0">
           {PRIMARY_NAV.map((item) => {
             if (item.id === 'home') {
               return (
@@ -123,7 +121,7 @@ export function Navbar() {
                   key={item.id}
                   to={item.to || '/'}
                   className={({ isActive }) =>
-                    `touch-target inline-flex items-center px-2.5 2xl:px-3.5 py-2.5 text-[14.5px] 2xl:text-[15.5px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                    `touch-target inline-flex items-center px-2 2xl:px-3 py-2.5 text-[14px] 2xl:text-[15px] font-medium rounded-md transition-colors whitespace-nowrap ${
                       isActive
                         ? 'text-[var(--brand-accent)] bg-[var(--brand-accent-soft)] font-semibold'
                         : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
@@ -151,7 +149,7 @@ export function Navbar() {
                   aria-haspopup="menu"
                   aria-controls={`dropdown-${item.id}`}
                   onClick={() => setOpenDropdown((cur) => (cur === item.id ? null : item.id))}
-                  className={`touch-target inline-flex items-center gap-1 2xl:gap-1.5 px-2.5 2xl:px-3.5 py-2.5 text-[14.5px] 2xl:text-[15.5px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                  className={`touch-target inline-flex items-center gap-1 2xl:gap-1.5 px-2 2xl:px-3 py-2.5 text-[14px] 2xl:text-[15px] font-medium rounded-md transition-colors whitespace-nowrap ${
                     active || isOpen
                       ? 'text-[var(--brand-accent)] bg-[var(--brand-accent-soft)] font-semibold'
                       : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
@@ -201,26 +199,26 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden xl:flex flex-1 items-center justify-center px-2 2xl:px-4 min-w-0">
+        <div className="hidden xl:flex flex-1 items-center justify-center px-2 2xl:px-4 shrink-0">
           <a
             href="https://vitap.ac.in"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="VIT-AP University Official Website"
-            className="touch-target inline-flex items-center justify-center max-w-full transition-opacity hover:opacity-85"
+            className="touch-target inline-flex items-center justify-center shrink-0 transition-opacity hover:opacity-85"
           >
             <img
               src="/assets/logos/vitap-nav-logo.png"
               alt="VIT-AP University"
               width={154}
               height={42}
-              className="h-9 2xl:h-11 w-full max-w-[140px] 2xl:max-w-[175px] object-contain"
+              className="h-9 2xl:h-10 w-auto object-contain"
             />
           </a>
         </div>
 
         <div className="hidden xl:block shrink-0">
-          <RegistrationButton size="md" compact />
+          <RegistrationButton size="sm" compact />
         </div>
         <NavLink
           to="/"

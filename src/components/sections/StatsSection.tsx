@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { EVENT_CONFIG } from '@/data/event';
-import { SectionHead } from '@/components/ui/SectionHead';
 
 export function StatsSection() {
   const historical = EVENT_CONFIG.stats.filter((s) => s.scope === 'historical');
@@ -9,19 +8,16 @@ export function StatsSection() {
   return (
     <section className="panel panel-dark">
       <div className="panel-inner">
-        <SectionHead
-          dark
-          title="Five editions in"
-          actions={
-            <Link to="/previous-editions" className="btn btn-light">
-              See past editions
-            </Link>
-          }
-        />
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 md:pb-12">
+          <h2 className="lead font-semibold text-[var(--on-dark)]">Five editions in</h2>
+          <Link to="/previous-editions" className="btn btn-light self-start sm:self-auto">
+            See past editions
+          </Link>
+        </div>
         <dl className="grid sm:grid-cols-3 gap-x-10 gap-y-8 m-0">
           {historical.map((stat) => (
             <div key={stat.id}>
-              <dd className="m-0 tabular font-semibold leading-none tracking-[-0.045em]" style={{ fontSize: 'clamp(3.5rem, 8vw, 7rem)' }}>
+              <dd className="m-0 tabular font-semibold leading-none tracking-[-0.05em]" style={{ fontSize: 'var(--text-poster)' }}>
                 {stat.value === null ? stat.displayFallback : `${stat.value}${stat.suffix ?? ''}`}
               </dd>
               <dt className="mt-3 text-[var(--on-dark-muted)]">{stat.label}</dt>

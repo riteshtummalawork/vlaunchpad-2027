@@ -133,6 +133,19 @@
   letter-spacing: -0.035em;
   line-height: 1;
 }
+.poster {
+  font-size: var(--text-poster);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+.list-line {
+  font-size: var(--text-list);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
 .h3 {
   font-size: var(--text-h3);
   font-weight: 600;
@@ -173,11 +186,13 @@
   background: var(--charcoal);
   color: var(--on-dark);
 }
+/* Shares the header's content edge: same max width and gutter as .container-editorial (DESIGN.md §4). */
 .panel-inner {
   width: 100%;
-  max-width: calc(var(--container-max) + 2 * clamp(28px, 5vw, 72px));
+  max-width: var(--container-max);
   margin-inline: auto;
-  padding: clamp(28px, 5vw, 72px);
+  padding-inline: var(--gutter);
+  padding-block: clamp(40px, 6vw, 96px);
 }
 
 .card {

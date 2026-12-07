@@ -10,21 +10,34 @@ interface SectionHeadProps {
   dark?: boolean;
 }
 
-/** DESIGN.md §5.4: big heading left; short body and one action right. */
+/**
+ * DESIGN.md §5.4: poster-scale heading across the full width.
+ * With an intro: one row under the heading, intro left and action pushed right.
+ * Without an intro: the action sits at the right end of the heading's last line.
+ */
 export function SectionHead({ title, intro, actions, id, dark = false }: SectionHeadProps) {
+  const heading = (
+    <h2 id={id} className="poster max-w-[16ch]">
+      {title}
+    </h2>
+  );
+
+  if (!intro) {
+    return (
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-10 md:pb-14">
+        {heading}
+        {actions && <div className="flex flex-wrap gap-3 shrink-0 md:pb-2">{actions}</div>}
+      </div>
+    );
+  }
+
   return (
-    <div className="grid lg:grid-cols-12 gap-x-10 gap-y-5 pb-10 md:pb-14 lg:items-end">
-      <h2 id={id} className="h2 lg:col-span-7">
-        {title}
-      </h2>
-      {(intro || actions) && (
-        <div className="lg:col-span-5 flex flex-col gap-5 lg:pb-1">
-          {intro && (
-            <div className={`max-w-[46ch] ${dark ? 'text-[var(--on-dark-muted)]' : 'text-[var(--muted)]'}`}>{intro}</div>
-          )}
-          {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
-        </div>
-      )}
+    <div className="flex flex-col gap-6 md:gap-8 pb-10 md:pb-14">
+      {heading}
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+        <div className={`max-w-[46ch] ${dark ? 'text-[var(--on-dark-muted)]' : 'text-[var(--muted)]'}`}>{intro}</div>
+        {actions && <div className="flex flex-wrap gap-3 shrink-0">{actions}</div>}
+      </div>
     </div>
   );
 }

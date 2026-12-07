@@ -23,11 +23,12 @@ export function AboutEditorialSection() {
             </>
           }
         />
-        <ol className="grid sm:grid-cols-3 gap-3 list-none p-0 m-0">
+        {/* DESIGN.md §5.7: the three stages as one line of type (h2 scale), not cards. */}
+        <ol className="pt-8 md:pt-10 border-t border-[var(--rule)] flex flex-wrap gap-x-[0.35em] gap-y-2 list-none p-0 m-0 h2">
           {PILLARS.map((name, idx) => (
-            <li key={name} className="card card-stone p-6 sm:p-8 flex flex-col justify-between min-h-[120px] sm:min-h-[240px]">
-              <span className="text-sm font-medium text-[var(--muted)] tabular">{idx + 1}</span>
-              <span className="h2">{name}</span>
+            <li key={name} className="flex items-start gap-[0.08em]">
+              <span className="text-sm font-medium tracking-normal text-[var(--muted)] tabular pt-[0.4em]">{idx + 1}</span>
+              <span>{name}</span>
             </li>
           ))}
         </ol>

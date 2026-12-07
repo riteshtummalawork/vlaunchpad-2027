@@ -16,7 +16,7 @@ export function CountdownBand() {
 
   return (
     <section aria-label="Event countdown" className="panel">
-      <div className="panel-inner !py-8 md:!py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div className="panel-inner !py-6 md:!py-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div>
           <p className="h3">
             {countdown.status === 'live' ? 'The summit is live' : 'Countdown to the summit'}

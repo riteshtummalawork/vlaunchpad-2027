@@ -189,7 +189,8 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden xl:flex flex-1 items-center justify-center px-2 2xl:px-4 min-w-0">
+        <div className="hidden xl:flex flex-1" aria-hidden="true" />
+        <div className="hidden 2xl:flex items-center justify-center px-4 shrink-0">
           <a
             href="https://vitap.ac.in"
             target="_blank"

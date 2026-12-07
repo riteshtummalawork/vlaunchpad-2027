@@ -28,11 +28,11 @@ export function RegistrationButton({
   const variantClasses = variant === 'primary' ? 'btn-primary' : 'btn-outline';
 
   const sharedClass = `btn ${variantClasses} ${sizeClasses} whitespace-nowrap ${className}`;
-  const isFullWidth = className.includes('w-full');
+  const wrapperWidth = className.includes('sm:w-auto') ? 'w-full sm:w-auto' : className.includes('w-full') ? 'w-full' : '';
 
   if (!forcePageLink && isOpen && safeUrl) {
     return (
-      <MagneticButton className={isFullWidth ? 'w-full' : ''}>
+      <MagneticButton className={wrapperWidth}>
         <a
           href={safeUrl}
           target="_blank"
@@ -48,7 +48,7 @@ export function RegistrationButton({
   }
 
   return (
-    <MagneticButton className={isFullWidth ? 'w-full' : ''}>
+    <MagneticButton className={wrapperWidth}>
       <Link to="/register" className={sharedClass}>
         {label}
       </Link>

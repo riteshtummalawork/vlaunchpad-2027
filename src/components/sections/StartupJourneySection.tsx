@@ -1,36 +1,31 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { STARTUP_JOURNEY } from '@/data/competition';
-import { RevealText } from '@/components/animations/RevealText';
+import { SectionHead } from '@/components/ui/SectionHead';
 
 export function StartupJourneySection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const current = STARTUP_JOURNEY[activeIndex];
 
   return (
-    <section className="surface-stone py-20 md:py-24 border-b border-[var(--border-light)]">
-      <div className="container-editorial space-y-10">
-        <RevealText>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2
-              className="font-display font-extrabold text-[var(--text-dark)]"
-              style={{ fontSize: 'var(--text-h2)' }}
-            >
-              The Six-Stage Startup Journey
-            </h2>
-            <Link
-              to="/competition"
-              className="touch-target inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-dark)] hover:text-[var(--brand-accent)] transition-colors"
-            >
-              <span>Explore Competition &amp; Tracks</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+    <section className="surface-stone section-pad border-b-2 border-[var(--ink)]">
+      <div className="container-editorial">
+        <SectionHead
+          label="Startup journey"
+          title="The six-stage startup journey"
+          actions={
+            <Link to="/competition" className="btn btn-outline">
+              Explore competition and tracks
             </Link>
-          </div>
-        </RevealText>
+          }
+        />
 
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5 space-y-2.5" role="tablist" aria-label="Startup Journey Stages">
+        <div className="grid lg:grid-cols-12 border-2 border-[var(--ink)] bg-[var(--paper)]">
+          <div
+            className="lg:col-span-5 flex flex-col lg:border-r-2 border-b-2 lg:border-b-0 border-[var(--ink)]"
+            role="tablist"
+            aria-label="Startup journey stages"
+          >
             {STARTUP_JOURNEY.map((stage, idx) => {
               const selected = idx === activeIndex;
               return (
@@ -40,29 +35,19 @@ export function StartupJourneySection() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveIndex(idx)}
-                  className={`touch-target w-full text-left px-4 py-3.5 rounded-xl border transition-colors flex items-center justify-between gap-4 ${
+                  className={`touch-target w-full text-left px-5 py-4 flex items-baseline gap-4 ${
+                    idx > 0 ? 'border-t border-[var(--ink)]' : ''
+                  } ${
                     selected
-                      ? 'bg-[var(--text-dark)] text-[var(--text-on-accent)] border-[var(--text-dark)]'
-                      : 'bg-[var(--bg-white)] text-[var(--text-dark)] border-[var(--border-light)] hover:border-[var(--border-light-strong)]'
+                      ? 'bg-[var(--ink)] text-[var(--paper)]'
+                      : 'text-[var(--ink)] hover:bg-[var(--stone)]'
                   }`}
                 >
-                  <div className="flex items-center gap-3.5">
-                    <span
-                      className={`font-mono-tech text-xs px-2 py-1 rounded ${
-                        selected
-                          ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]'
-                          : 'bg-[var(--bg-stone)] text-[var(--text-dark-muted)]'
-                      }`}
-                    >
-                      0{stage.step}
-                    </span>
-                    <span className="font-display font-bold text-base">{stage.title}</span>
-                  </div>
-                  <span
-                    className={`text-xs font-medium ${
-                      selected ? 'text-[var(--text-footer-muted)]' : 'text-[var(--text-dark-muted)]'
-                    }`}
-                  >
+                  <span className={`font-display text-xl tabular ${selected ? '' : 'text-[var(--accent)]'}`}>
+                    {stage.step}
+                  </span>
+                  <span className="flex-1 font-display text-lg">{stage.title}</span>
+                  <span className={`text-sm ${selected ? 'text-[var(--text-footer-muted)]' : 'text-[var(--muted)]'}`}>
                     {stage.phase}
                   </span>
                 </button>
@@ -70,44 +55,32 @@ export function StartupJourneySection() {
             })}
           </div>
 
-          <div
-            role="tabpanel"
-            className="lg:col-span-7 rounded-2xl bg-[var(--bg-white)] text-[var(--text-dark)] p-7 sm:p-10 flex flex-col justify-between border border-[var(--border-light)]"
-          >
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-light)] pb-4">
-                <span className="text-xs font-semibold text-[var(--brand-accent)]">
+          <div role="tabpanel" className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-10">
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                <span className="font-semibold text-[var(--ink)]">
                   {current.code} ({current.phase})
                 </span>
-                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--bg-stone)] text-[var(--text-dark)]">
-                  {current.dateStatus}
-                </span>
+                <span className="px-3 py-1 border border-[var(--ink)] text-[var(--ink)]">{current.dateStatus}</span>
               </div>
-
-              <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-[var(--text-dark)]">
+              <h3 className="font-display text-[var(--ink)]" style={{ fontSize: 'var(--text-h2)' }}>
                 {current.title}
               </h3>
-
-              <p className="text-[var(--text-dark-muted)] text-base sm:text-lg leading-relaxed">
+              <p className="text-[var(--ink)] max-w-[60ch]" style={{ fontSize: 'var(--text-body-lg)' }}>
                 {current.summary}
               </p>
             </div>
 
-            <div className="mt-10 pt-6 border-t border-[var(--border-light)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="pt-6 border-t-2 border-[var(--ink)] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
               <div>
-                <div className="text-xs text-[var(--text-dark-muted)]">
-                  Stage Output
-                </div>
-                <div className="text-sm font-semibold text-[var(--text-dark)] mt-1">
-                  {current.deliverable}
-                </div>
+                <p className="text-sm text-[var(--muted)]">Stage output</p>
+                <p className="mt-1 font-semibold text-[var(--ink)]">{current.deliverable}</p>
               </div>
               <Link
                 to="/eligibility"
-                className="touch-target inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-accent)] hover:underline"
+                className="inline-flex items-center min-h-[44px] font-semibold text-[var(--accent)] underline underline-offset-4"
               >
-                <span>Check Eligibility &amp; Rules</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                Check eligibility and rules
               </Link>
             </div>
           </div>

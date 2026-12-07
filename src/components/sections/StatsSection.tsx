@@ -1,86 +1,48 @@
 import { EVENT_CONFIG } from '@/data/event';
 import { AnimatedCounter } from '@/components/animations/AnimatedCounter';
-import { RevealText } from '@/components/animations/RevealText';
+import { SectionHead } from '@/components/ui/SectionHead';
 
 export function StatsSection() {
   const historical = EVENT_CONFIG.stats.filter((s) => s.scope === 'historical');
   const upcoming2027 = EVENT_CONFIG.stats.filter((s) => s.scope === 'edition-2027');
 
   return (
-    <section className="surface-paper py-20 md:py-24 border-b border-[var(--border-light)]">
-      <div className="container-editorial space-y-12">
-        <RevealText>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <h2
-              className="font-display font-extrabold text-[var(--text-dark)]"
-              style={{ fontSize: 'var(--text-h2)' }}
-            >
-              Historical Legacy and 2027 Status
-            </h2>
-            <p className="text-sm text-[var(--text-dark-muted)] max-w-md">
+    <section className="surface-paper section-pad border-b-2 border-[var(--ink)]">
+      <div className="container-editorial">
+        <SectionHead
+          label="Track record"
+          title="Historical legacy and 2027 status"
+          intro={
+            <p className="text-[var(--muted)]">
               Verified outcomes from Editions 1 to 5 paired with confirmed targets and awards for V-LaunchPad 2027.
             </p>
-          </div>
-        </RevealText>
+          }
+        />
 
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-[var(--brand-accent)]">
-              Editions 1 to 5 Track Record (2022 to 2026)
-            </span>
-            <span className="h-px flex-1 bg-[var(--border-light)]" aria-hidden="true" />
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {historical.map((stat) => (
-              <div
-                key={stat.id}
-                className="p-6 sm:p-7 rounded-xl border border-[var(--border-light)] bg-[var(--bg-white)] flex flex-col justify-between"
-              >
-                <div>
-                  <div className="font-display font-extrabold text-4xl sm:text-5xl text-[var(--text-dark)]">
-                    <AnimatedCounter
-                      value={stat.value}
-                      suffix={stat.suffix}
-                      fallbackText={stat.displayFallback}
-                    />
-                  </div>
-                  <div className="font-semibold text-base text-[var(--brand-accent)] mt-2">
-                    {stat.label}
-                  </div>
-                </div>
-                <p className="text-xs text-[var(--text-dark-muted)] mt-4 leading-relaxed">
-                  {stat.note}
-                </p>
+        <p className="text-sm font-semibold text-[var(--ink)] pb-3">Editions 1 to 5 (2022 to 2026)</p>
+        <div className="rule-grid md:grid-cols-3">
+          {historical.map((stat) => (
+            <div key={stat.id} className="p-6 sm:p-8 flex flex-col">
+              <div className="font-display text-[var(--ink)] tabular leading-none" style={{ fontSize: 'clamp(3rem, 6vw, 5rem)' }}>
+                <AnimatedCounter value={stat.value} suffix={stat.suffix} fallbackText={stat.displayFallback} />
               </div>
-            ))}
-          </div>
+              <p className="mt-4 font-semibold text-[var(--ink)]">{stat.label}</p>
+              <p className="mt-2 text-sm text-[var(--muted)]">{stat.note}</p>
+            </div>
+          ))}
         </div>
 
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-[var(--brand-gold)]">
-              6th Edition (2027) Confirmed Highlights
-            </span>
-            <span className="h-px flex-1 bg-[var(--border-light)]" aria-hidden="true" />
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {upcoming2027.map((stat) => (
-              <div
-                key={stat.id}
-                className="p-6 rounded-xl border border-[var(--brand-accent)]/30 bg-[var(--bg-stone)]"
-              >
-                <div className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-dark)]">
-                  {stat.displayFallback}
-                </div>
-                <div className="font-semibold text-sm text-[var(--brand-accent)] mt-1.5">
-                  {stat.label}
-                </div>
-                <p className="text-xs text-[var(--text-dark-muted)] mt-3 leading-relaxed">
-                  {stat.note}
-                </p>
+        <p className="text-sm font-semibold text-[var(--ink)] pt-10 pb-3">6th edition (2027), confirmed</p>
+        <div className="rule-grid md:grid-cols-3">
+          {upcoming2027.map((stat) => (
+            <div key={stat.id} className="p-6 sm:p-8">
+              <div className="font-display text-[var(--ink)] tabular leading-[1.05]" style={{ fontSize: 'var(--text-h2)' }}>
+                {stat.displayFallback}
               </div>
-            ))}
-          </div>
+              <p className="mt-3 font-semibold text-[var(--ink)]">{stat.label}</p>
+              <p className="mt-2 text-sm text-[var(--muted)]">{stat.note}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

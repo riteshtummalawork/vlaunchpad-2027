@@ -1,59 +1,38 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { EVENT_CONFIG } from '@/data/event';
 import { SPONSORS_CONFIG } from '@/data/sponsors';
-import { RevealText } from '@/components/animations/RevealText';
+import { SectionHead } from '@/components/ui/SectionHead';
 
 export function SponsorsShowcaseSection() {
   if (!EVENT_CONFIG.visibility.showSponsors) return null;
 
   return (
-    <section className="surface-white py-16 md:py-24 border-b border-[var(--border-light)]">
-      <div className="container-editorial space-y-10">
-        <RevealText>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2
-              className="font-display font-extrabold text-[var(--text-dark)]"
-              style={{ fontSize: 'var(--text-h2)' }}
-            >
-              Sponsors &amp; Ecosystem Partners
-            </h2>
-            <Link
-              to="/sponsors"
-              className="touch-target inline-flex items-center gap-2 text-sm font-semibold text-[var(--brand-accent)] hover:underline"
-            >
-              <span>View Sponsorship Tiers</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+    <section className="surface-paper section-pad border-b-2 border-[var(--ink)]">
+      <div className="container-editorial">
+        <SectionHead
+          label="Partners"
+          title="Sponsors and ecosystem partners"
+          actions={
+            <Link to="/sponsors" className="btn btn-outline">
+              View sponsorship tiers
             </Link>
-          </div>
-        </RevealText>
+          }
+        />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rule-grid sm:grid-cols-2 lg:grid-cols-4">
           {SPONSORS_CONFIG.sponsors.map((sponsor) => (
-            <div
-              key={sponsor.id}
-              className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-paper)] p-6 flex flex-col items-start justify-between min-h-[150px] hover:border-[var(--border-light-strong)] transition-colors"
-            >
-              <span className="text-xs font-semibold text-[var(--brand-accent)]">
-                {sponsor.category}
-              </span>
-              <div className="my-4 w-full flex items-center min-h-[48px]">
+            <div key={sponsor.id} className="p-6 flex flex-col gap-4 min-h-[180px]">
+              <p className="text-sm text-[var(--muted)]">{sponsor.category}</p>
+              <div className="flex-1 flex items-center">
                 {sponsor.logoSrc ? (
-                  <img
-                    src={sponsor.logoSrc}
-                    alt={sponsor.name}
-                    loading="eager"
-                    className="h-12 w-auto object-contain"
-                  />
+                  <img src={sponsor.logoSrc} alt={sponsor.name} loading="lazy" className="h-12 w-auto object-contain" />
                 ) : (
-                  <span className="font-display font-bold text-base text-[var(--text-dark)]">
-                    {sponsor.name}
-                  </span>
+                  <span className="font-display text-xl text-[var(--ink)]">{sponsor.name}</span>
                 )}
               </div>
-              <span className="text-xs text-[var(--text-dark-muted)]">
-                {sponsor.announced ? 'Confirmed Institutional Partner' : '2027 Partnership Open'}
-              </span>
+              <p className="text-sm text-[var(--muted)]">
+                {sponsor.announced ? 'Confirmed institutional partner' : '2027 partnership open'}
+              </p>
             </div>
           ))}
         </div>

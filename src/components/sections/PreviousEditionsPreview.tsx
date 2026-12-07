@@ -1,126 +1,61 @@
-import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { PREVIOUS_EDITIONS, SIXTH_EDITION_HIGHLIGHT } from '@/data/previousEditions';
-import { RevealText } from '@/components/animations/RevealText';
+import { SectionHead } from '@/components/ui/SectionHead';
 
 export function PreviousEditionsPreview() {
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  const scrollByCard = (dir: -1 | 1) => {
-    if (!trackRef.current) return;
-    trackRef.current.scrollBy({ left: dir * 360, behavior: 'smooth' });
-  };
-
   return (
-    <section className="surface-stone py-20 md:py-24 border-b border-[var(--border-light)]">
-      <div className="container-editorial space-y-10">
-        <RevealText>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2
-              className="font-display font-extrabold text-[var(--text-dark)]"
-              style={{ fontSize: 'var(--text-h2)' }}
-            >
-              Editions 1 to 5 Archive
-            </h2>
+    <section className="surface-paper section-pad border-b-2 border-[var(--ink)]">
+      <div className="container-editorial">
+        <SectionHead
+          label="Archive"
+          title="Editions 1 to 5 archive"
+          actions={
+            <Link to="/previous-editions" className="btn btn-outline">
+              Full timeline
+            </Link>
+          }
+        />
 
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => scrollByCard(-1)}
-                aria-label="Scroll previous editions left"
-                className="touch-target inline-flex items-center justify-center rounded-full border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[var(--text-dark)] hover:bg-[var(--bg-paper)] transition-colors"
-              >
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollByCard(1)}
-                aria-label="Scroll previous editions right"
-                className="touch-target inline-flex items-center justify-center rounded-full border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[var(--text-dark)] hover:bg-[var(--bg-paper)] transition-colors"
-              >
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <Link
-                to="/previous-editions"
-                className="touch-target inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[var(--text-dark)] text-[var(--text-on-accent)] text-sm font-semibold hover:bg-[var(--brand-accent)] transition-colors"
-              >
-                <span>Full Timeline</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </RevealText>
-
-        <div
-          ref={trackRef}
-          className="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2"
-        >
+        <div className="rule-grid md:grid-cols-2 lg:grid-cols-3">
           {PREVIOUS_EDITIONS.map((ed) => (
-            <article
-              key={ed.editionNumber}
-              className="snap-start shrink-0 w-[85vw] sm:w-[360px] md:w-[390px] rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 sm:p-7 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-4">
-                  <span className="text-xs font-semibold text-[var(--brand-accent)]">
-                    {ed.editionLabel}
-                  </span>
-                  <span className="font-display font-bold text-2xl text-[var(--text-dark)]">
-                    {ed.year}
-                  </span>
-                </div>
-
-                <h3 className="font-display font-bold text-xl text-[var(--text-dark)] mt-5">
-                  {ed.title}
-                </h3>
-                <p className="text-xs font-medium text-[var(--brand-gold)] mt-1">
-                  {ed.dateDisplay}
-                </p>
-                <p className="text-sm text-[var(--text-dark-muted)] mt-4 leading-relaxed">
-                  {ed.description}
-                </p>
+            <article key={ed.editionNumber} className="p-6 sm:p-8 flex flex-col">
+              <div className="flex items-baseline justify-between gap-3 pb-4 border-b border-[var(--ink)]">
+                <span className="text-sm font-semibold text-[var(--ink)]">{ed.editionLabel}</span>
+                <span className="font-display text-3xl tabular text-[var(--ink)]">{ed.year}</span>
               </div>
-
-              <div className="mt-6 pt-4 border-t border-[var(--border-light)] flex flex-wrap gap-2">
+              <h3 className="mt-5 font-display text-[var(--ink)]" style={{ fontSize: 'var(--text-h3)' }}>
+                {ed.title}
+              </h3>
+              <p className="mt-1 text-sm text-[var(--muted)] tabular">{ed.dateDisplay}</p>
+              <p className="mt-4 text-[var(--muted)]">{ed.description}</p>
+              <dl className="mt-auto pt-6 grid grid-cols-2 gap-x-4 gap-y-2 m-0 text-sm">
                 {ed.verifiedStats.map((st) => (
-                  <span
-                    key={st.label}
-                    className="text-xs px-2.5 py-1 rounded bg-[var(--bg-paper)] border border-[var(--border-light)] text-[var(--text-dark)]"
-                  >
-                    {st.label}: {st.value}
-                  </span>
+                  <div key={st.label}>
+                    <dt className="text-[var(--muted)]">{st.label}</dt>
+                    <dd className="m-0 font-semibold text-[var(--ink)] tabular">{st.value}</dd>
+                  </div>
                 ))}
-              </div>
+              </dl>
             </article>
           ))}
 
-          <article className="snap-start shrink-0 w-[85vw] sm:w-[360px] md:w-[400px] rounded-2xl border border-[var(--brand-accent)]/35 bg-[var(--bg-white)] p-6 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between border-b border-[var(--border-light)] pb-4">
-                <span className="text-xs font-semibold text-[var(--brand-accent)]">
-                  {SIXTH_EDITION_HIGHLIGHT.editionLabel} (Upcoming)
-                </span>
-                <span className="font-display font-bold text-2xl text-[var(--brand-accent)]">
-                  {SIXTH_EDITION_HIGHLIGHT.year}
-                </span>
-              </div>
-              <h3 className="font-display font-bold text-xl text-[var(--text-dark)] mt-5">
-                {SIXTH_EDITION_HIGHLIGHT.title}
-              </h3>
-              <p className="text-sm text-[var(--text-dark-muted)] mt-4 leading-relaxed">
-                {SIXTH_EDITION_HIGHLIGHT.description}
-              </p>
+          <article className="p-6 sm:p-8 flex flex-col">
+            <div className="flex items-baseline justify-between gap-3 pb-4 border-b border-[var(--ink)]">
+              <span className="text-sm font-semibold text-[var(--accent)]">
+                {SIXTH_EDITION_HIGHLIGHT.editionLabel} (upcoming)
+              </span>
+              <span className="font-display text-3xl tabular text-[var(--accent)]">{SIXTH_EDITION_HIGHLIGHT.year}</span>
             </div>
-            <div className="mt-6 pt-4 border-t border-[var(--border-light)]">
-              <Link
-                to="/previous-editions#edition-2027"
-                className="touch-target inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-accent)] hover:underline"
-              >
-                <span>Explore 2027 Chapter</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-            </div>
+            <h3 className="mt-5 font-display text-[var(--ink)]" style={{ fontSize: 'var(--text-h3)' }}>
+              {SIXTH_EDITION_HIGHLIGHT.title}
+            </h3>
+            <p className="mt-4 text-[var(--muted)]">{SIXTH_EDITION_HIGHLIGHT.description}</p>
+            <Link
+              to="/previous-editions#edition-2027"
+              className="mt-auto pt-6 inline-flex items-center min-h-[44px] font-semibold text-[var(--accent)] underline underline-offset-4"
+            >
+              Explore the 2027 chapter
+            </Link>
           </article>
         </div>
       </div>

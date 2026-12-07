@@ -1,79 +1,59 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, UserCheck } from 'lucide-react';
 import { EVENT_CONFIG } from '@/data/event';
 import { SPEAKERS_AND_JURY } from '@/data/speakers';
-import { RevealText } from '@/components/animations/RevealText';
+import { SectionHead } from '@/components/ui/SectionHead';
+
+function initials(name: string) {
+  return name
+    .replace(/^(Dr|Mr|Ms|Mrs|Prof|Sri|Smt)\.?\s+/i, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('');
+}
 
 export function SpeakersPreviewSection() {
   if (!EVENT_CONFIG.visibility.showSpeakers) return null;
 
   return (
-    <section className="surface-paper py-20 md:py-24 border-b border-[var(--border-light)]">
-      <div className="container-editorial space-y-12">
-        <RevealText>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <div className="max-w-2xl">
-              <h2
-                className="font-display font-extrabold text-[var(--text-dark)]"
-                style={{ fontSize: 'var(--text-h2)' }}
-              >
-                Founders, Investors &amp; Evaluators
-              </h2>
-              <p className="text-[var(--text-dark-muted)] mt-3 text-sm sm:text-base">
-                {SPEAKERS_AND_JURY.announcementNote}
-              </p>
-            </div>
-            <Link
-              to="/speakers"
-              className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-sm font-semibold text-[var(--text-dark)] hover:bg-[var(--text-dark)] hover:text-[var(--text-on-accent)] transition-colors shrink-0"
-            >
-              <span>Speakers &amp; Jury Page</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+    <section className="surface-paper section-pad border-b-2 border-[var(--ink)]">
+      <div className="container-editorial">
+        <SectionHead
+          label="Speakers and jury"
+          title="Founders, investors and evaluators"
+          intro={<p className="text-[var(--muted)]">{SPEAKERS_AND_JURY.announcementNote}</p>}
+          actions={
+            <Link to="/speakers" className="btn btn-outline">
+              Speakers and jury page
             </Link>
-          </div>
-        </RevealText>
+          }
+        />
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rule-grid sm:grid-cols-2 lg:grid-cols-4">
           {SPEAKERS_AND_JURY.profiles.map((person) => (
-            <article
-              key={person.id}
-              className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 flex flex-col justify-between"
-            >
-              <div>
-                {person.photoSrc ? (
-                  <div className="aspect-[4/3] rounded-xl overflow-hidden mb-5">
-                    <img
-                      src={person.photoSrc}
-                      alt={person.name}
-                      loading="eager"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="pb-4 mb-4 border-b border-[var(--border-light)] flex items-center justify-between text-[var(--text-dark-muted)]">
-                    <UserCheck className="w-5 h-5" aria-hidden="true" />
-                    <span className="text-xs font-medium">
-                      {person.announced ? 'Confirmed' : 'To Be Announced'}
-                    </span>
-                  </div>
-                )}
-
-                <div className="space-y-1.5">
-                  <div className="text-xs font-semibold text-[var(--brand-accent)]">
-                    {person.roleType}
-                  </div>
-                  <h3 className="font-display font-bold text-lg text-[var(--text-dark)]">
-                    {person.name}
-                  </h3>
-                  <p className="text-sm font-medium text-[var(--text-dark-muted)]">
-                    {person.designation}
-                  </p>
-                  <p className="text-xs text-[var(--text-dark-muted)]">{person.organisation}</p>
+            <article key={person.id} className="flex flex-col">
+              {person.photoSrc ? (
+                <div className="tinted aspect-[4/5] border-b border-[var(--ink)]">
+                  <img src={person.photoSrc} alt={person.name} loading="lazy" />
                 </div>
-              </div>
-
-              <div className="mt-5 pt-3 border-t border-[var(--border-light)] text-xs text-[var(--text-dark-muted)]">
-                Focus: {person.domain}
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="aspect-[4/5] border-b border-[var(--ink)] bg-[var(--stone)] flex items-center justify-center font-display text-6xl text-[var(--muted)]"
+                >
+                  {initials(person.name)}
+                </div>
+              )}
+              <div className="p-5 sm:p-6 flex flex-col gap-1 flex-1">
+                <p className="text-sm text-[var(--muted)]">
+                  {person.roleType}
+                  {person.announced ? '' : ', to be announced'}
+                </p>
+                <h3 className="font-display text-xl text-[var(--ink)]">{person.name}</h3>
+                <p className="text-sm font-medium text-[var(--ink)]">{person.designation}</p>
+                <p className="text-sm text-[var(--muted)]">{person.organisation}</p>
+                <p className="mt-auto pt-4 text-sm text-[var(--muted)]">Focus: {person.domain}</p>
               </div>
             </article>
           ))}

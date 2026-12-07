@@ -1,50 +1,34 @@
 import { EVENT_CONFIG } from '@/data/event';
-import { RevealText } from '@/components/animations/RevealText';
+import { SectionHead } from '@/components/ui/SectionHead';
 
 export function WhyParticipateSection() {
   return (
-    <section className="surface-white py-20 md:py-24 border-b border-[var(--border-light)]">
+    <section className="surface-paper section-pad border-b-2 border-[var(--ink)]">
       <div className="container-editorial">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start space-y-4">
-            <RevealText>
-              <h2
-                className="font-display font-extrabold text-[var(--text-dark)]"
-                style={{ fontSize: 'var(--text-h2)' }}
-              >
-                Built for serious student founders
-              </h2>
-              <p className="text-[var(--text-dark-muted)] text-sm sm:text-base leading-relaxed mt-4">
-                Every stage converts promising concepts into investor-ready ventures through mentorship, prototype rigour, and national visibility.
-              </p>
-            </RevealText>
-          </div>
+        <SectionHead
+          label="Why participate"
+          title="Built for serious student founders"
+          intro={
+            <p className="text-[var(--muted)]">
+              Every stage converts promising concepts into investor-ready ventures through mentorship, prototype
+              rigour, and national visibility.
+            </p>
+          }
+        />
 
-          <div className="lg:col-span-8 divide-y divide-[var(--border-light)] border-t border-b border-[var(--border-light)]">
-            {EVENT_CONFIG.whyParticipate.map((item) => (
-              <div
-                key={item.id}
-                className="py-7 grid gap-4 sm:grid-cols-12 sm:items-start"
-              >
-                <div className="sm:col-span-2 font-mono-tech text-sm font-semibold text-[var(--brand-accent)]">
-                  {item.index}
-                </div>
-                <div className="sm:col-span-10 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-display font-bold text-xl text-[var(--text-dark)]">
-                      {item.title}
-                    </h3>
-                    <span className="text-xs px-2.5 py-1 rounded border border-[var(--border-light)] bg-[var(--bg-paper)] text-[var(--text-dark-muted)]">
-                      {item.status}
-                    </span>
-                  </div>
-                  <p className="text-sm sm:text-base text-[var(--text-dark-muted)] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
+        <div className="rule-grid md:grid-cols-2">
+          {EVENT_CONFIG.whyParticipate.map((item) => (
+            <div key={item.id} className="p-6 sm:p-8 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-3 text-sm text-[var(--muted)]">
+                <span className="tabular">{item.index}</span>
+                <span>{item.status}</span>
               </div>
-            ))}
-          </div>
+              <h3 className="font-display text-[var(--ink)]" style={{ fontSize: 'var(--text-h3)' }}>
+                {item.title}
+              </h3>
+              <p className="text-[var(--muted)] max-w-[52ch]">{item.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

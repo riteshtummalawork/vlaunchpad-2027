@@ -1,35 +1,27 @@
+import { Link } from 'react-router-dom';
 import { EVENT_CONFIG } from '@/data/event';
 import { SectionHead } from '@/components/ui/SectionHead';
 
 export function WhyParticipateSection() {
   return (
-    <section className="surface-paper section-pad border-b-2 border-[var(--ink)]">
-      <div className="container-editorial">
+    <section className="panel">
+      <div className="panel-inner">
         <SectionHead
-          label="Why participate"
           title="Built for serious student founders"
-          intro={
-            <p className="text-[var(--muted)]">
-              Every stage converts promising concepts into investor-ready ventures through mentorship, prototype
-              rigour, and national visibility.
-            </p>
+          intro={<p>Mentorship, prototype rigour and national visibility at every stage.</p>}
+          actions={
+            <Link to="/competition" className="btn btn-ghost">
+              What you get
+            </Link>
           }
         />
-
-        <div className="rule-grid md:grid-cols-2">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 list-none p-0 m-0">
           {EVENT_CONFIG.whyParticipate.map((item) => (
-            <div key={item.id} className="p-6 sm:p-8 flex flex-col gap-3">
-              <div className="flex items-center justify-between gap-3 text-sm text-[var(--muted)]">
-                <span className="tabular">{item.index}</span>
-                <span>{item.status}</span>
-              </div>
-              <h3 className="font-display text-[var(--ink)]" style={{ fontSize: 'var(--text-h3)' }}>
-                {item.title}
-              </h3>
-              <p className="text-[var(--muted)] max-w-[52ch]">{item.description}</p>
-            </div>
+            <li key={item.id} className="card card-stone p-6 sm:p-8 min-h-[150px] flex items-end">
+              <h3 className="h3">{item.title}</h3>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

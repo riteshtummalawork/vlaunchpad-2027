@@ -19,7 +19,7 @@ export function SiteLayout({ children }: SiteLayoutProps) {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[var(--bg-paper)] text-[var(--text-dark)]">
+    <div className="min-h-dvh flex flex-col bg-[var(--sand)] text-[var(--ink)]">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

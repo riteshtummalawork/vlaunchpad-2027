@@ -67,22 +67,36 @@ export function Navbar() {
     <>
       <header
         ref={navRef}
-        className={`fixed top-0 inset-x-0 z-50 flex flex-col bg-[var(--white)] border-b-2 border-[var(--ink)] ${
-          scrolled ? 'is-scrolled' : ''
+        className={`fixed top-0 inset-x-0 z-50 flex flex-col transition-colors duration-200 border-b ${
+          scrolled
+            ? 'bg-[var(--bg-white)] border-[var(--border-light-strong)]'
+            : 'bg-[var(--bg-white)]/95 backdrop-blur-sm border-[var(--border-light)]'
         }`}
       >
       <div
-        className="w-full h-[34px] bg-[var(--deep)] text-[var(--text-footer)] flex items-center"
+        className="header-ticker-group w-full h-[34px] bg-[var(--bg-slate-footer)] text-[var(--text-footer)] border-b border-[var(--border-footer)] flex items-center overflow-hidden"
         role="region"
-        aria-label="Summit announcement"
+        aria-label="Summit Announcement Ticker"
       >
-        <p className="container-editorial truncate text-[13px] font-medium">
-          V-LaunchPad 2027 is co-hosted by VIT-AP School of Business (VSB), Innovation, Incubation and
-          Entrepreneurship Cell (IIEC), and V-TBIF, VIT-AP University.
-        </p>
+        <div className="w-max flex items-center animate-header-ticker">
+          {[0, 1, 2, 3].map((idx) => (
+            <span
+              key={idx}
+              aria-hidden={idx > 0}
+              className="inline-flex items-center gap-6 px-6 text-xs font-medium tracking-wide whitespace-nowrap"
+            >
+              <span>
+                <span className="text-[var(--brand-accent)] font-bold mr-1.5">*</span>
+                V-Launchpad 2027 Co-hosted by VIT-AP School of Business (VSB), Innovation, Incubation and Entrepreneurship Cell (IIEC), and V-TBIF
+                <span className="text-[var(--brand-accent)] font-bold mx-2">*</span>
+                VIT-AP UNIVERSITY
+              </span>
+            </span>
+          ))}
+        </div>
       </div>
 
-      <div className="container-editorial h-[75px] flex items-center justify-between gap-2 2xl:gap-4">
+      <div className="container-editorial h-[77px] flex items-center justify-between gap-2 2xl:gap-4">
         <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0">
           {PRIMARY_NAV.map((item) => {
             if (item.id === 'home') {
@@ -91,7 +105,7 @@ export function Navbar() {
                   key={item.id}
                   to={item.to || '/'}
                   aria-label="V-LaunchPad 2027 Home"
-                  className="touch-target inline-flex items-center pr-3 2xl:pr-4 mr-2 border-r-2 border-[var(--ink)] shrink-0"
+                  className="touch-target inline-flex items-center pr-2 2xl:pr-3 mr-1 rounded-md transition-opacity hover:opacity-85 shrink-0"
                 >
                   <img
                     src="/assets/logos/vlaunchpad-nav-logo.png"
@@ -109,10 +123,10 @@ export function Navbar() {
                   key={item.id}
                   to={item.to || '/'}
                   className={({ isActive }) =>
-                    `touch-target inline-flex items-center px-2.5 2xl:px-3.5 py-2.5 text-[14.5px] 2xl:text-[15.5px] font-medium whitespace-nowrap border-b-[3px] ${
+                    `touch-target inline-flex items-center px-2.5 2xl:px-3.5 py-2.5 text-[14.5px] 2xl:text-[15.5px] font-medium rounded-md transition-colors whitespace-nowrap ${
                       isActive
-                        ? 'text-[var(--accent)] border-[var(--accent)] font-semibold'
-                        : 'text-[var(--ink)] border-transparent hover:underline underline-offset-4'
+                        ? 'text-[var(--brand-accent)] bg-[var(--brand-accent-soft)] font-semibold'
+                        : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
                     }`
                   }
                 >
@@ -137,17 +151,15 @@ export function Navbar() {
                   aria-haspopup="menu"
                   aria-controls={`dropdown-${item.id}`}
                   onClick={() => setOpenDropdown((cur) => (cur === item.id ? null : item.id))}
-                  className={`touch-target inline-flex items-center gap-1 2xl:gap-1.5 px-2.5 2xl:px-3.5 py-2.5 text-[14.5px] 2xl:text-[15.5px] font-medium whitespace-nowrap border-b-[3px] ${
-                    active
-                      ? 'text-[var(--accent)] border-[var(--accent)] font-semibold'
-                      : isOpen
-                        ? 'text-[var(--ink)] border-[var(--ink)]'
-                        : 'text-[var(--ink)] border-transparent hover:underline underline-offset-4'
+                  className={`touch-target inline-flex items-center gap-1 2xl:gap-1.5 px-2.5 2xl:px-3.5 py-2.5 text-[14.5px] 2xl:text-[15.5px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                    active || isOpen
+                      ? 'text-[var(--brand-accent)] bg-[var(--brand-accent-soft)] font-semibold'
+                      : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
                   }`}
                 >
                   <span>{item.label}</span>
                   <ChevronDown
-                    className={`w-3.5 2xl:w-4 h-3.5 2xl:h-4 ${isOpen ? 'rotate-180' : ''}`}
+                    className={`w-3.5 2xl:w-4 h-3.5 2xl:h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
                     aria-hidden="true"
                   />
                 </button>
@@ -156,9 +168,9 @@ export function Navbar() {
                   <div
                     id={`dropdown-${item.id}`}
                     role="menu"
-                    className="absolute left-0 top-full pt-[2px] w-72 z-50"
+                    className="absolute left-0 top-full pt-2 w-72 z-50"
                   >
-                    <div className="bg-[var(--white)] border-2 border-[var(--ink)] divide-y divide-[var(--ink)]">
+                    <div className="rounded-lg bg-[var(--bg-white)] border border-[var(--border-light-strong)] p-1.5">
                       {item.children.map((child) => (
                         <NavLink
                           key={child.to}
@@ -166,16 +178,16 @@ export function Navbar() {
                           role="menuitem"
                           onClick={() => setOpenDropdown(null)}
                           className={({ isActive }) =>
-                            `group block px-4 py-3 ${
+                            `block rounded-md px-3.5 py-2.5 transition-colors ${
                               isActive
-                                ? 'text-[var(--accent)] border-l-[3px] border-l-[var(--accent)]'
-                                : 'text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)]'
+                                ? 'bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]'
+                                : 'text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
                             }`
                           }
                         >
                           <div className="text-sm font-semibold">{child.label}</div>
                           {child.description && (
-                            <div className="text-xs text-[var(--muted)] group-hover:text-[var(--paper)] mt-0.5">
+                            <div className="text-xs text-[var(--text-dark-muted)] mt-0.5">
                               {child.description}
                             </div>
                           )}
@@ -189,14 +201,13 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden xl:flex flex-1" aria-hidden="true" />
-        <div className="hidden 2xl:flex items-center justify-center px-4 shrink-0">
+        <div className="hidden xl:flex flex-1 items-center justify-center px-2 2xl:px-4 min-w-0">
           <a
             href="https://vitap.ac.in"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="VIT-AP University Official Website"
-            className="touch-target inline-flex items-center justify-center max-w-full"
+            className="touch-target inline-flex items-center justify-center max-w-full transition-opacity hover:opacity-85"
           >
             <img
               src="/assets/logos/vitap-nav-logo.png"
@@ -230,7 +241,7 @@ export function Navbar() {
           aria-label="Open navigation menu"
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation-drawer"
-          className="xl:hidden touch-target inline-flex items-center justify-center border-2 border-[var(--ink)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)]"
+          className="xl:hidden touch-target inline-flex items-center justify-center rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-paper)] text-[var(--text-dark)] hover:bg-[var(--bg-stone)] transition-colors"
         >
           <Menu className="w-5 h-5" aria-hidden="true" />
         </button>
@@ -245,8 +256,8 @@ export function Navbar() {
           aria-label="Mobile Navigation"
           className="fixed inset-0 z-[100] bg-[var(--bg-paper)] flex flex-col overflow-y-auto xl:hidden"
         >
-          <div className="container-editorial h-[77px] flex items-center justify-between border-b-2 border-[var(--ink)]">
-            <span className="font-display text-lg text-[var(--ink)]">
+          <div className="container-editorial h-[77px] flex items-center justify-between border-b border-[var(--border-light)]">
+            <span className="text-sm font-bold text-[var(--brand-accent)]">
               V-LaunchPad 2027
             </span>
             <button
@@ -254,13 +265,13 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label="Close navigation menu"
-              className="touch-target inline-flex items-center justify-center border-2 border-[var(--ink)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)]"
+              className="touch-target inline-flex items-center justify-center rounded-md border border-[var(--border-light-strong)] text-[var(--text-dark)] hover:bg-[var(--bg-stone)]"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
 
-          <nav aria-label="Mobile Primary Navigation" className="container-editorial flex-1 py-6">
+          <nav aria-label="Mobile Primary Navigation" className="container-editorial flex-1 py-6 space-y-2">
             {PRIMARY_NAV.map((item) => {
               if (!item.children) {
                 return (
@@ -269,8 +280,10 @@ export function Navbar() {
                     to={item.to || '/'}
                     onClick={() => setMobileOpen(false)}
                     className={({ isActive }) =>
-                      `touch-target flex items-center justify-between py-4 border-b border-[var(--ink)] font-display text-2xl ${
-                        isActive ? 'text-[var(--accent)]' : 'text-[var(--ink)]'
+                      `touch-target flex items-center justify-between px-4 py-3.5 rounded-lg text-base font-display font-bold transition-colors ${
+                        isActive
+                          ? 'bg-[var(--brand-accent-soft)] text-[var(--brand-accent)] border border-[var(--brand-accent)]/30'
+                          : 'text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
                       }`
                     }
                   >
@@ -281,29 +294,31 @@ export function Navbar() {
 
               const expanded = mobileExpanded === item.id;
               return (
-                <div key={item.id} className="border-b border-[var(--ink)]">
+                <div key={item.id} className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-white)]">
                   <button
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => setMobileExpanded((cur) => (cur === item.id ? null : item.id))}
-                    className="touch-target w-full flex items-center justify-between py-4 font-display text-2xl text-[var(--ink)]"
+                    className="touch-target w-full flex items-center justify-between px-4 py-3.5 text-base font-display font-bold text-[var(--text-dark)]"
                   >
                     <span>{item.label}</span>
                     <ChevronDown
-                      className={`w-5 h-5 ${expanded ? 'rotate-180' : ''}`}
+                      className={`w-5 h-5 transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}
                       aria-hidden="true"
                     />
                   </button>
                   {expanded && (
-                    <div className="pb-3 pl-4 border-l-2 border-[var(--ink)] ml-1">
+                    <div className="px-3 pb-3 space-y-1">
                       {item.children.map((child) => (
                         <NavLink
                           key={child.to}
                           to={child.to}
                           onClick={() => setMobileOpen(false)}
                           className={({ isActive }) =>
-                            `touch-target block py-2.5 text-base font-medium ${
-                              isActive ? 'text-[var(--accent)] font-semibold' : 'text-[var(--ink)] hover:underline underline-offset-4'
+                            `touch-target block px-3 py-2.5 rounded-md text-sm font-medium ${
+                              isActive
+                                ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]'
+                                : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
                             }`
                           }
                         >
@@ -317,7 +332,7 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="container-editorial py-6">
+          <div className="container-editorial py-6 border-t border-[var(--border-light)]">
             <RegistrationButton size="lg" className="w-full" />
           </div>
         </div>

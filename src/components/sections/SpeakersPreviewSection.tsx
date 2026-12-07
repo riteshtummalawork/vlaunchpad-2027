@@ -17,47 +17,35 @@ export function SpeakersPreviewSection() {
   if (!EVENT_CONFIG.visibility.showSpeakers) return null;
 
   return (
-    <section className="surface-paper section-pad border-b-2 border-[var(--ink)]">
-      <div className="container-editorial">
+    <section className="panel">
+      <div className="panel-inner">
         <SectionHead
-          label="Speakers and jury"
           title="Founders, investors and evaluators"
-          intro={<p className="text-[var(--muted)]">{SPEAKERS_AND_JURY.announcementNote}</p>}
           actions={
-            <Link to="/speakers" className="btn btn-outline">
-              Speakers and jury page
+            <Link to="/speakers" className="btn btn-ghost">
+              Speakers and jury
             </Link>
           }
         />
-
-        <div className="rule-grid sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 list-none p-0 m-0">
           {SPEAKERS_AND_JURY.profiles.map((person) => (
-            <article key={person.id} className="flex flex-col">
-              {person.photoSrc ? (
-                <div className="tinted aspect-[4/5] border-b border-[var(--ink)]">
+            <li key={person.id} className="flex flex-col gap-3">
+              <div className="media aspect-[4/5]">
+                {person.photoSrc ? (
                   <img src={person.photoSrc} alt={person.name} loading="lazy" />
-                </div>
-              ) : (
-                <div
-                  aria-hidden="true"
-                  className="aspect-[4/5] border-b border-[var(--ink)] bg-[var(--stone)] flex items-center justify-center font-display text-6xl text-[var(--muted)]"
-                >
-                  {initials(person.name)}
-                </div>
-              )}
-              <div className="p-5 sm:p-6 flex flex-col gap-1 flex-1">
-                <p className="text-sm text-[var(--muted)]">
-                  {person.roleType}
-                  {person.announced ? '' : ', to be announced'}
-                </p>
-                <h3 className="font-display text-xl text-[var(--ink)]">{person.name}</h3>
-                <p className="text-sm font-medium text-[var(--ink)]">{person.designation}</p>
-                <p className="text-sm text-[var(--muted)]">{person.organisation}</p>
-                <p className="mt-auto pt-4 text-sm text-[var(--muted)]">Focus: {person.domain}</p>
+                ) : (
+                  <div aria-hidden="true" className="w-full h-full flex items-center justify-center text-6xl font-semibold tracking-[-0.04em] text-[var(--muted)]">
+                    {initials(person.name)}
+                  </div>
+                )}
               </div>
-            </article>
+              <div className="px-1">
+                <h3 className="font-semibold leading-snug">{person.name}</h3>
+                <p className="text-sm text-[var(--muted)]">{person.organisation}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

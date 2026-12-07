@@ -56,7 +56,7 @@ export default function HomePage() {
   });
 
   return (
-    <>
+    <div className="panel-stack pt-[calc(var(--nav-height)+var(--frame))]">
       <HeroSection />
       <CountdownBand />
       <AboutEditorialSection />
@@ -68,6 +68,6 @@ export default function HomePage() {
       <SponsorsShowcaseSection />
       <GalleryPreviewSection />
       <FinalCtaSection />
-    </>
+    </div>
   );
 }

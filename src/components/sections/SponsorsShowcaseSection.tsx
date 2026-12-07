@@ -7,35 +7,28 @@ export function SponsorsShowcaseSection() {
   if (!EVENT_CONFIG.visibility.showSponsors) return null;
 
   return (
-    <section className="surface-paper section-pad border-b-2 border-[var(--ink)]">
-      <div className="container-editorial">
+    <section className="panel">
+      <div className="panel-inner">
         <SectionHead
-          label="Partners"
-          title="Sponsors and ecosystem partners"
+          title="Partners"
           actions={
-            <Link to="/sponsors" className="btn btn-outline">
-              View sponsorship tiers
+            <Link to="/sponsors" className="btn btn-ghost">
+              Become a sponsor
             </Link>
           }
         />
-
-        <div className="rule-grid sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 list-none p-0 m-0">
           {SPONSORS_CONFIG.sponsors.map((sponsor) => (
-            <div key={sponsor.id} className="p-6 flex flex-col gap-4 min-h-[180px]">
+            <li key={sponsor.id} className="card card-stone p-5 sm:p-6 min-h-[160px] flex flex-col justify-between gap-4">
               <p className="text-sm text-[var(--muted)]">{sponsor.category}</p>
-              <div className="flex-1 flex items-center">
-                {sponsor.logoSrc ? (
-                  <img src={sponsor.logoSrc} alt={sponsor.name} loading="lazy" className="h-12 w-auto object-contain" />
-                ) : (
-                  <span className="font-display text-xl text-[var(--ink)]">{sponsor.name}</span>
-                )}
-              </div>
-              <p className="text-sm text-[var(--muted)]">
-                {sponsor.announced ? 'Confirmed institutional partner' : '2027 partnership open'}
-              </p>
-            </div>
+              {sponsor.logoSrc ? (
+                <img src={sponsor.logoSrc} alt={sponsor.name} loading="lazy" className="h-12 w-auto object-contain self-start" />
+              ) : (
+                <p className="h3">{sponsor.name}</p>
+              )}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

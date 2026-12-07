@@ -3,61 +3,38 @@ import { PREVIOUS_EDITIONS, SIXTH_EDITION_HIGHLIGHT } from '@/data/previousEditi
 import { SectionHead } from '@/components/ui/SectionHead';
 
 export function PreviousEditionsPreview() {
+  const rows = [
+    ...PREVIOUS_EDITIONS.map((ed) => ({ key: String(ed.editionNumber), year: ed.year, title: ed.title, label: ed.editionLabel, upcoming: false })),
+    { key: 'upcoming', year: SIXTH_EDITION_HIGHLIGHT.year, title: SIXTH_EDITION_HIGHLIGHT.title, label: `${SIXTH_EDITION_HIGHLIGHT.editionLabel}, upcoming`, upcoming: true },
+  ].reverse();
+
   return (
-    <section className="surface-paper section-pad border-b-2 border-[var(--ink)]">
-      <div className="container-editorial">
+    <section className="panel">
+      <div className="panel-inner">
         <SectionHead
-          label="Archive"
-          title="Editions 1 to 5 archive"
+          title="Six editions of founders"
           actions={
-            <Link to="/previous-editions" className="btn btn-outline">
+            <Link to="/previous-editions" className="btn btn-ghost">
               Full timeline
             </Link>
           }
         />
-
-        <div className="rule-grid md:grid-cols-2 lg:grid-cols-3">
-          {PREVIOUS_EDITIONS.map((ed) => (
-            <article key={ed.editionNumber} className="p-6 sm:p-8 flex flex-col">
-              <div className="flex items-baseline justify-between gap-3 pb-4 border-b border-[var(--ink)]">
-                <span className="text-sm font-semibold text-[var(--ink)]">{ed.editionLabel}</span>
-                <span className="font-display text-3xl tabular text-[var(--ink)]">{ed.year}</span>
-              </div>
-              <h3 className="mt-5 font-display text-[var(--ink)]" style={{ fontSize: 'var(--text-h3)' }}>
-                {ed.title}
-              </h3>
-              <p className="mt-1 text-sm text-[var(--muted)] tabular">{ed.dateDisplay}</p>
-              <p className="mt-4 text-[var(--muted)]">{ed.description}</p>
-              <dl className="mt-auto pt-6 grid grid-cols-2 gap-x-4 gap-y-2 m-0 text-sm">
-                {ed.verifiedStats.map((st) => (
-                  <div key={st.label}>
-                    <dt className="text-[var(--muted)]">{st.label}</dt>
-                    <dd className="m-0 font-semibold text-[var(--ink)] tabular">{st.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
+        <ul className="list-none p-0 m-0 border-t border-[var(--rule)]">
+          {rows.map((row) => (
+            <li key={row.key} className="border-b border-[var(--rule)]">
+              <Link
+                to={row.upcoming ? '/previous-editions#edition-2027' : '/previous-editions'}
+                className="grid grid-cols-[5.5rem_1fr] sm:grid-cols-[9rem_1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 sm:py-6 hover:bg-[var(--stone)] rounded-[var(--radius-md)] px-2 -mx-2 transition-colors duration-150"
+              >
+                <span className={`tabular font-semibold tracking-[-0.03em] text-3xl sm:text-5xl leading-none ${row.upcoming ? 'text-[var(--accent)]' : ''}`}>
+                  {row.year}
+                </span>
+                <span className="h3">{row.title}</span>
+                <span className="col-start-2 sm:col-start-3 text-sm text-[var(--muted)]">{row.label}</span>
+              </Link>
+            </li>
           ))}
-
-          <article className="p-6 sm:p-8 flex flex-col">
-            <div className="flex items-baseline justify-between gap-3 pb-4 border-b border-[var(--ink)]">
-              <span className="text-sm font-semibold text-[var(--accent)]">
-                {SIXTH_EDITION_HIGHLIGHT.editionLabel} (upcoming)
-              </span>
-              <span className="font-display text-3xl tabular text-[var(--accent)]">{SIXTH_EDITION_HIGHLIGHT.year}</span>
-            </div>
-            <h3 className="mt-5 font-display text-[var(--ink)]" style={{ fontSize: 'var(--text-h3)' }}>
-              {SIXTH_EDITION_HIGHLIGHT.title}
-            </h3>
-            <p className="mt-4 text-[var(--muted)]">{SIXTH_EDITION_HIGHLIGHT.description}</p>
-            <Link
-              to="/previous-editions#edition-2027"
-              className="mt-auto pt-6 inline-flex items-center min-h-[44px] font-semibold text-[var(--accent)] underline underline-offset-4"
-            >
-              Explore the 2027 chapter
-            </Link>
-          </article>
-        </div>
+        </ul>
       </div>
     </section>
   );

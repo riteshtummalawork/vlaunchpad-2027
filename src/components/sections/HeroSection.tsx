@@ -8,88 +8,56 @@ export function HeroSection() {
   const reducedMotion = useReducedMotionPreference();
 
   return (
-    <section className="surface-paper pt-[calc(var(--nav-height)+32px)] md:pt-[calc(var(--nav-height)+48px)] border-b-2 border-[var(--ink)]">
-      <div className="container-editorial">
-        {/* Host logos, on a ruled row */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pb-5 border-b-2 border-[var(--ink)]">
-          <img
-            src="/assets/logos/vsb-hero-logo.png"
-            alt="VIT-AP School of Business (VSB)"
-            width={122}
-            height={36}
-            className="h-7 sm:h-9 w-auto object-contain"
-          />
-          <img
-            src="/assets/logos/iiec-hero-logo.png"
-            alt="IIEC, Innovation, Incubation and Entrepreneurship Cell"
-            width={107}
-            height={40}
-            className="h-7 sm:h-9 w-auto object-contain"
-          />
-          <img
-            src="/assets/logos/vtbif-hero-logo.png"
-            alt="V-TBIF, Innovation, Incubation and Entrepreneurship"
-            width={64}
-            height={48}
-            className="h-8 sm:h-10 w-auto object-contain"
-          />
-          <span className="sm:ml-auto text-sm font-medium text-[var(--muted)]">
+    <section className="panel relative isolate h-[82svh] min-h-[560px] md:h-[min(88svh,860px)] text-[var(--on-dark)]">
+      <picture className="absolute inset-0 -z-10">
+        <source srcSet="/assets/graphics/vitap-campus.webp" type="image/webp" />
+        <img
+          src="/assets/graphics/vitap-campus.jpg"
+          alt="VIT-AP University campus, Amaravati"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="w-full h-full object-cover object-center"
+        />
+      </picture>
+      {/* The one gradient DESIGN.md allows: a bottom fade so white text stays legible. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10"
+        style={{ background: 'linear-gradient(to top, rgba(22,25,31,0.92) 0%, rgba(22,25,31,0.55) 38%, rgba(22,25,31,0) 68%)' }}
+      />
+
+      <div className="h-full flex flex-col justify-between p-4 sm:p-6 md:p-10">
+        <div className="self-start inline-flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[var(--radius-md)] bg-[var(--white)] px-4 py-3">
+          <img src="/assets/logos/vsb-hero-logo.png" alt="VIT-AP School of Business (VSB)" width={122} height={36} className="h-6 sm:h-8 w-auto" />
+          <img src="/assets/logos/iiec-hero-logo.png" alt="IIEC, Innovation, Incubation and Entrepreneurship Cell" width={107} height={40} className="h-6 sm:h-8 w-auto" />
+          <img src="/assets/logos/vtbif-hero-logo.png" alt="V-TBIF" width={64} height={48} className="h-7 sm:h-9 w-auto" />
+          <span className="text-sm font-medium text-[var(--muted)]">
             {EVENT_CONFIG.editionLabel}, {EVENT_CONFIG.organisers.host}
           </span>
         </div>
 
-        <motion.h1
-          initial={reducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4, ease: [0.2, 0.7, 0.2, 1] }}
-          className="font-display text-[var(--ink)] pt-8 md:pt-12 pb-8 md:pb-10"
-          style={{ fontSize: 'var(--text-hero)', lineHeight: 0.95, letterSpacing: '-0.02em' }}
-        >
-          V-LaunchPad 2027
-        </motion.h1>
-
-        <div className="grid lg:grid-cols-12 border-t-2 border-[var(--ink)]">
-          <div className="lg:col-span-7 py-8 md:py-10 lg:pr-10 lg:border-r-2 lg:border-[var(--ink)] flex flex-col gap-6">
-            <p className="font-display text-2xl sm:text-3xl text-[var(--ink)]">Ideate, Validate, Launch</p>
-            <p className="max-w-[60ch] text-[var(--ink)]" style={{ fontSize: 'var(--text-body-lg)' }}>
-              {EVENT_CONFIG.subtitle} Co-hosted by {EVENT_CONFIG.organisers.primaryUnit},{' '}
-              {EVENT_CONFIG.organisers.coHostUnit}, and V-TBIF.
+        <div className="flex flex-col gap-6">
+          <motion.h1
+            initial={reducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, ease: [0.2, 0.7, 0.2, 1] }}
+            className="display text-[var(--on-dark)]"
+          >
+            <span className="whitespace-nowrap">V-LaunchPad</span> 2027
+          </motion.h1>
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <p className="lead max-w-[44ch] text-[var(--on-dark)]">
+              {EVENT_CONFIG.tagline}. {EVENT_CONFIG.eventDateDisplay.replace(/\s*\(.*\)$/, '')}, {EVENT_CONFIG.venue.name}.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row gap-3">
               <RegistrationButton size="lg" className="w-full sm:w-auto" />
-              <Link to="/about" className="btn btn-outline w-full sm:w-auto">
+              <Link to="/about" className="btn btn-light w-full sm:w-auto">
                 Explore V-LaunchPad
               </Link>
             </div>
           </div>
-
-          <div className="lg:col-span-5 pb-8 lg:py-10 lg:pl-10">
-            <picture className="tinted block aspect-[4/3] border-2 border-[var(--ink)]">
-              <source srcSet="/assets/graphics/vitap-campus.webp" type="image/webp" />
-              <img
-                src="/assets/graphics/vitap-campus.jpg"
-                alt="VIT-AP University campus, Amaravati"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
-          </div>
         </div>
-
-        {/* Date and venue, as plain text in a ruled row */}
-        <dl className="grid sm:grid-cols-2 lg:grid-cols-12 border-t-2 border-[var(--ink)] m-0">
-          <div className="lg:col-span-7 py-5 sm:pr-6 lg:pr-10 sm:border-r-2 sm:border-[var(--ink)]">
-            <dt className="text-sm text-[var(--muted)]">Summit date</dt>
-            <dd className="m-0 mt-1 text-lg font-semibold tabular text-[var(--ink)]">{EVENT_CONFIG.eventDateDisplay}</dd>
-          </div>
-          <div className="lg:col-span-5 py-5 sm:pl-6 lg:pl-10 border-t-2 sm:border-t-0 border-[var(--ink)]">
-            <dt className="text-sm text-[var(--muted)]">Venue</dt>
-            <dd className="m-0 mt-1 text-lg font-semibold text-[var(--ink)]">
-              {EVENT_CONFIG.venue.name}, {EVENT_CONFIG.venue.city}
-            </dd>
-          </div>
-        </dl>
       </div>
     </section>
   );

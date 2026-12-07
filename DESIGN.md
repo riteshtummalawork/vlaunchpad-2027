@@ -2,218 +2,212 @@
 
 **This file is the gospel.** It is the single source of truth for how the V-LaunchPad 2027 site looks and moves.
 Every agent and every human reads it before any UI change. If code and this file disagree, the code is wrong.
-If this file is silent on something, choose the most minimal option and ask; don't invent a new pattern.
+If this file is silent on something, choose the calmest option and ask; don't invent a new pattern.
 Changes to this file need the project owner's explicit OK and a dated entry in the changelog at the bottom.
 
-Lineage: the philosophy comes from the VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`). The colours are this site's own. The YC-inspired structure is staged for a later pass (§12).
+**Direction: soft grotesk.** The visual reference is [vs-goods.store](https://vs-goods.store): one tight grotesk typeface at very large sizes, a warm sand page, content set in big rounded panels, full-bleed photos with white type over them, dark charcoal bands for emphasis, and a near-empty footer built around a giant wordmark. We take its **structure, type and shape**, not its colours, its motion overload or its pop-up clutter. Colours stay the site's own (§2).
+
+The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philosophy: one accent, no decorative gradients or glass, sentence case, one orchestrated motion moment, reduced motion respected.
 
 ---
 
 ## 0. Ground rules
 
-1. **Current pass: minimal + brutalist.** Type, ink rules and a visible grid carry the design. Nothing is added for decoration.
-2. **Colours are the site's existing palette only** (§2). No new hues, no tints of new hues, no gradients.
-3. **Skin first, structure later.** In pass 1, restyle existing elements; don't add, remove or reorder sections, pages, routes, links or data. Structural changes happen only when a pass in §12 is approved by name.
-4. **Content lives in `src/data/*`.** Components never hard-code event copy. Copy changes need the owner's OK.
-5. **Never touch backend logic while styling.** `src/lib/supabase.ts`, `src/services/launchpadDb.ts`, `src/contexts/AuthContext.tsx` and the handlers in Register, Portal and Admin are off limits for a reskin. Only change class names and markup wrappers there.
-6. **Respect `prefers-reduced-motion` everywhere** (§8).
-7. **Accessibility is the floor, not a feature.** Visible focus, 44px touch targets, AA contrast, real labels.
+1. **Less on every screen.** The landing page shows the headline idea of each section, not its full content. Detail lives on the inner pages. If a homepage section needs more than ~40 words of body copy, it's doing an inner page's job.
+2. **Colours are the site's existing palette only** (§2). No new hues.
+3. **Header and footer are kept from the original site.** Only the minimal changes listed in §5.1 and §5.9 are allowed.
+4. **Content lives in `src/data/*`.** Components never invent facts. Copy changes need the owner's OK. Leaving a field out of the homepage is fine; deleting it from the data is not.
+5. **Never touch backend logic while styling.** `src/lib/supabase.ts`, `src/services/launchpadDb.ts`, `src/contexts/AuthContext.tsx` and the handlers in Register, Portal and Admin are off limits. Change class names and wrappers only.
+6. **Accessibility is the floor.** Visible focus, 44px touch targets, AA contrast (including white text on photos), real labels, `prefers-reduced-motion` respected.
 
-## 1. Banned (the "do not" list)
+## 1. Banned
 
-- `backdrop-filter`, frosted or translucent panels, glass cards
-- gradients of any kind as decoration (including radial "glow" washes over photos)
-- shadows (`shadow-*`, `box-shadow`) on anything except a floating menu, and even there prefer a 2px ink border
-- border radius other than `0`; `rounded-full` only for avatars, status dots and toggles
-- marquees, tickers, auto-scrolling rows, auto-rotating carousels and slideshows
-- ALL-CAPS eyebrow labels, wide letter-spacing on small labels, `A · B · C` meta strings as decoration
-- accenting one word of a headline in a different colour, italic or weight
-- `01 / 02 / 03` numbering on things that are not a real sequence
-- icons in coloured circles, hover lift or scale on cards, nudging arrows, pulsing dots
-- scroll-triggered fade or slide on text and sections
-- monospace fonts; use Public Sans with tabular figures for numbers
-- the retired navy (`#1e3a5f`) or any colour not in §2
+- `backdrop-filter`, frosted or translucent panels (the original header's light blur is the one grandfathered exception)
+- decorative gradients and glows; the only gradient allowed is a bottom fade on a photo where text sits on it
+- shadows on cards and panels (a dropdown may have one soft shadow)
+- pop-ups, sticky promo bars, cookie-style overlays as decoration
+- hairline-ruled "spreadsheet" grids and heavy black borders (the brutalist pass is retired)
+- serif display faces; monospace for data (use tabular figures)
+- ALL-CAPS eyebrow labels above headings; accenting one word of a headline
+- `01 / 02 / 03` numbering on non-sequences
+- hover lift or scale on cards, nudging arrows, pulsing dots, scroll-triggered fades
+- new marquees (the original header ticker is grandfathered, §5.1)
 
 ## 2. Colour tokens (`src/styles/tokens.css`)
 
-Use the token names; never hard-code hex values in components (official third-party logo colours excepted).
+Existing hex values only. Use token names; never hard-code hex in components (official third-party logo colours excepted).
 
 | Token | Value | Role |
 |---|---|---|
-| `--paper` | `#fafaf8` | Page background |
-| `--white` | `#fdfcfa` | Raised surfaces (inputs, panels) |
-| `--stone` | `#f2f1ed` | The one alternate band. At most one stone band per page section run |
-| `--ink` | `#14161a` | Text and **all structural rules** |
-| `--muted` | `#525866` | Secondary text, captions, meta |
-| `--rule-soft` | `#e2e1dc` | Only for dense data (table zebra lines, form dividers inside a panel) |
-| `--accent` | `#a6192e` | The **only** accent: primary button fill, link underline, active nav marker, focus ring |
-| `--accent-deep` | `#8b1426` | Hover and active state of accent elements |
-| `--deep` | `#16191f` | Footer background |
-| `--text-footer` / `--text-footer-muted` | `#f5f5f3` / `#a1a7b3` | Text on `--deep` |
+| `--sand` | `#e7e5df` | **Page background.** The ground everything sits on, like the reference's warm grey |
+| `--paper` | `#fafaf8` | Main panel surface |
+| `--white` | `#fdfcfa` | Cards inside panels, inputs |
+| `--stone` | `#f2f1ed` | Secondary card surface inside a paper panel |
+| `--ink` | `#14161a` | Text; dark buttons |
+| `--muted` | `#525866` | Secondary text |
+| `--rule` | `#e2e1dc` | Hairlines and card outlines (rarely needed) |
+| `--rule-strong` | `#c8c6bf` | Outlined buttons and chips |
+| `--charcoal` | `#16191f` | Dark panels (stats, closing call to action) and footer |
+| `--on-dark` / `--on-dark-muted` | `#f5f5f3` / `#a1a7b3` | Text on charcoal and on photos |
+| `--accent` | `#a6192e` | The **only** accent: the primary button, the active nav state, focus ring, one highlight figure |
+| `--accent-deep` | `#8b1426` | Hover/active of accent elements |
 
-- **Accent budget:** about 5% of any screen. If crimson is on more than a button, a marker and links, cut it.
-- Red only for errors and green only for success messages, in forms and the admin desk; never decorative.
-- Legacy names (`--bg-*`, `--text-dark*`, `--brand-accent*`, `--border-*`) are aliases kept so old classes keep working. New code uses the role names.
+- **Accent budget:** one crimson thing per screen, usually the Register button.
+- The navy `#1e3a5f` is retired; its legacy token resolves to ink.
+- Red only for errors and green only for success, in forms and the admin desk.
 
 ## 3. Type
 
-| Role | Face | Size | Notes |
-|---|---|---|---|
-| Hero headline | Libre Caslon Text 400 | `var(--text-hero)` = `clamp(48px, 9vw, 140px)` | line-height 0.95, letter-spacing -0.02em, left-aligned. The type is the image. |
-| Page title (h1) | Caslon 400 | `var(--text-h1)` = `clamp(40px, 6vw, 80px)` | |
-| Section heading (h2) | Caslon 400 | `var(--text-h2)` = `clamp(30px, 3.6vw, 44px)` | |
-| Cell/card heading (h3) | Caslon 400–700 | `var(--text-h3)` = 20–26px | |
-| Body | Public Sans 400 | 17px, line-height 1.6 | max ~60 characters per line (`max-w-[60ch]`) |
-| UI, buttons, nav | Public Sans 500–600 | 15–16px | |
-| Meta, captions | Public Sans 400–500 | 13–14px, `--muted` | sentence case, normal tracking |
-| Numbers | Public Sans 600 or Caslon | any | `tabular-nums` always |
+**One family: Plus Jakarta Sans** (400, 500, 600, 700), loaded in `index.html`. It is the closest free match to the reference's grotesk and the site's original face.
 
-- Two families only. Caslon italic is allowed for a pull quote only.
-- Sentence case everywhere. Logos and official names keep their own casing (e.g. "V-LaunchPad", "VIT-AP").
-- Headings are weight 400 by default. Bold Caslon is reserved for small headings (h3 and below).
+| Role | Size | Weight / tracking / leading |
+|---|---|---|
+| Display (hero, footer wordmark) | `--text-hero` = `clamp(44px, 10vw, 152px)` | 600, `-0.045em`, line-height 0.92 |
+| Section heading (h2) | `--text-h2` = `clamp(36px, 5vw, 72px)` | 600, `-0.035em`, 1.0 |
+| Card heading (h3) | `--text-h3` = `clamp(20px, 1.8vw, 26px)` | 600, `-0.02em`, 1.15 |
+| Lead | 19px | 400, 1.45 |
+| Body | 16–17px | 400, 1.55, max ~60 characters per line |
+| Small / meta / chip | 13–14px | 500, normal tracking, sentence case |
+| Figures | any | `tabular-nums`, 600, tight tracking |
 
-## 4. Layout and grid
+- Headlines are big and short: aim for 2–6 words. Size, not colour or weight swaps, creates hierarchy.
+- Sentence case everywhere; official names keep their casing ("V-LaunchPad", "VIT-AP").
 
-- Container: `.container-editorial`, max width **1240px**, side padding `max(5vw, 16px)`.
-- **12-column grid**, left-aligned. Content never centres by default; centre only a single short closing line if the section has nothing else.
-- Section padding: `.section-pad` = `clamp(48px, 7vw, 112px)` top and bottom. Generous empty space is the "minimal" half of the style.
-- **Rules are the "brutalist" half:**
-  - Sections are separated by a 2px `--ink` rule (`.rule-t` / `.rule-b`), not by background colour changes.
-  - Groups of items sit in a **ruled grid** (`.rule-grid`): cells share 1px ink lines inside a 2px ink frame. No gaps with floating cards.
-  - Section headings sit on the grid with a short label column on the left (desktop): `[ label 3 cols | content 9 cols ]`.
-- Breakpoints: **600px** (phone), **900px** (one column ↔ two columns), **1180px** (desktop nav).
-- No overlap tricks, no offset/staggered cards, no masonry.
+## 4. Shape, layout and spacing
+
+- **Radius scale** (Tailwind's `rounded-*` maps to these): `sm` 6px (chips), `md` 12px (buttons, cards, images), `lg` 12px, `xl` 16px, `2xl` and `--radius-panel` **24px** (panels and the hero).
+- **Panels:** every homepage section is a rounded panel (`.panel`) inset from the viewport by `--frame` = 12px (16px ≥ 900px) with the same 12px gap between panels, so the sand page shows as a frame around and between them. Panels are `--paper` or `--charcoal`. No borders, no shadows.
+- Inside a panel: container max width 1240px, padding `clamp(28px, 5vw, 72px)`.
+- **Cards** (`.card`) sit inside panels: `--white` or `--stone` fill, 12px radius, no border, no shadow.
+- Default alignment is left. A single short closing statement may be centred.
+- Breakpoints: 600px (phone), 900px (two columns), 1280px (desktop nav, from the original header).
 
 ```
-┌──────────────────────────────────────────────────────────── 2px ink ─┐
-│ Section label   │ Big Caslon heading                                  │
-│ (muted, 14px)   │ Body ≤ 60ch                                         │
-├─────────────────┴──────────┬──────────────────────┬───────────────────┤ 1px ink
-│ cell                       │ cell                 │ cell              │
-│ Caslon h3 / body / link    │                      │                   │
-└────────────────────────────┴──────────────────────┴───────────────────┘
+ sand ┌───────────────────────────────── 24px radius ─┐
+      │  [photo, full bleed]                           │  ← hero panel
+      │  V-LaunchPad 2027                (white, huge) │
+      │  one line          [Register] [Explore]        │
+      └────────────────────────────────────────────────┘
+ sand ┌────────────────────────────────────────────────┐
+      │  Heading, big        │  short body + one link  │  ← paper panel
+      │  [card] [card] [card]   (12px radius, no border) │
+      └────────────────────────────────────────────────┘
+ sand ┌────────────────────────────────────────────────┐
+      │  5        600+        200+      (charcoal)     │  ← dark band
+      └────────────────────────────────────────────────┘
 ```
 
 ## 5. Components
 
-### 5.1 Buttons and links
-- `.btn` + `.btn-primary`: crimson fill, white text, 600, **48px** tall, 0 radius. Hover: `--accent-deep`.
-- `.btn` + `.btn-outline`: 2px ink border, ink text, transparent. Hover: inverts (ink fill, paper text).
-- One primary button per view. Everything else is outline or a text link.
-- Text links: ink or crimson, 600, underlined (`underline-offset: 3px`, 1–2px thickness). Hover: crimson.
-- No arrows appended to button text; an existing icon stays the text colour and does not move.
+### 5.1 Header (kept from the original)
+- The original `Navbar.tsx` stays: ticker strip, logo, nav links, dropdowns, VIT-AP logo, Register button, mobile drawer.
+- Allowed minimal changes: token colours and font follow §2–3 automatically; fix overlaps or broken states. Nothing else without the owner's OK.
 
-### 5.2 Cells (replaces "cards")
-- A cell is a region of a `.rule-grid`: paper fill, ink rules, 0 radius, no shadow.
-- Hover/focus (only if the whole cell is a link): `.cell-invert`, an **instant** inversion to ink with paper text. No lift, no scale, no transition.
-- Photos inside cells sit in fixed-ratio frames (§6).
+### 5.2 Buttons and links
+- `.btn` is 48px tall, 12px radius, 600 weight, padding 0 22px, `white-space: nowrap`.
+  - `.btn-primary`: crimson fill, white text. Hover `--accent-deep`.
+  - `.btn-dark`: ink fill, white text (secondary on light panels).
+  - `.btn-light`: white fill, ink text (on photos and charcoal).
+  - `.btn-ghost`: transparent with a 1px `--rule-strong` outline.
+- One primary per view. Text links: ink, 600, underline with `underline-offset: 4px`.
+- No appended arrows; the external-link icon in the Register button is allowed because it signals a new tab.
 
-### 5.3 Navbar
-- White bar, 2px ink bottom rule. Logo left, links right, one primary "Register" button.
-- Active link: a 3px crimson bar under the item. Hover: underline.
-- Dropdowns: flat paper panel, 2px ink border, no shadow, no blur. Items separated by 1px rules.
-- The announcement line is **static text** in a thin ink-ruled strip (no ticker). Link out if there is a target.
-- Phone: hamburger stays as built; the drawer is a full-width paper panel with 1px ruled rows.
+### 5.3 Hero
+- A full-bleed rounded panel (24px) with the campus photo filling it; a bottom fade to `--charcoal` for legibility.
+- Top-left: the host logos (VSB, IIEC, V-TBIF) on a small white rounded plate.
+- Bottom-left: the event name in display size in white, one line of supporting text, Register (`.btn-primary`) and Explore (`.btn-light`).
+- Height: `min(88svh, 860px)` desktop, `82svh` phone.
+- The one load moment: the headline fades in (400ms).
 
-### 5.4 Hero
-- Oversized Caslon event name, one supporting line, date and venue as plain text in a ruled row, one primary + one outline button.
-- Image: the tinted campus photo in a framed cell (2px ink border). No 3D scene, no glass, no gradient overlay, no glow.
-- One load moment allowed (§8).
+### 5.4 Section heading pattern
+- Two columns on desktop: big heading left (h2), a short body (≤ 40 words) and one link or button right, aligned to the heading's baseline area. One column on phone.
 
-### 5.5 Countdown
-- One ruled row: four cells, large tabular numbers, muted 14px unit under each. Ticking numbers are the only motion.
+### 5.5 Cards and media
+- Media frames: fixed ratios (3:2 content, 4:5 portraits, 16:10 gallery), `object-fit: cover`, 12px radius, overflow hidden.
+- Hover on a linked media card: the image scales to 1.03 inside its frame (300ms); the card itself doesn't move.
+- Missing portrait: `--stone` frame with the person's initials, large, in `--muted`.
+- A tag on a card is a small `.chip`: 13px, 6px radius, 1px outline, sentence case.
 
-### 5.6 Sequences (startup journey, schedule, application steps)
-- Real sequences keep their numbers: number in Caslon, cells on a ruled row, connected by the grid rules themselves. No chevrons, no arrows.
+### 5.6 Figures (stats, countdown)
+- Big tabular numbers with a short label under them. No boxes around each number. On charcoal for the stats band; on paper for the countdown.
 
-### 5.7 Lists of people, sponsors, editions, gallery
-- Static ruled grids. Equal frames per row. No carousel, no autoplay, no marquee. If there are more items than fit, they wrap.
-- Missing photo: the frame keeps its ratio and shows a `--stone` fill with the person's initials in Caslon.
+### 5.7 Lists (editions, schedule)
+- Rows, not boxes: year or date large on the left, title and one line on the right, a 1px `--rule` between rows.
 
-### 5.8 Page header (`PageHeader.tsx`)
-- Paper background, breadcrumb (13px muted, `/` separators), big Caslon h1, one supporting line ≤ 60ch, 2px ink rule below.
+### 5.8 Forms (register, portal, admin)
+- Labels above fields, 14px 600. Inputs 48px tall, 16px text, `--white` fill, 1px `--rule-strong` border, 12px radius; focus: 3px crimson outline.
+- Errors in words, not colour alone.
 
-### 5.9 Forms (register, portal, admin)
-- Labels above fields, Public Sans 14px 600. Inputs 48px tall, 16px text, `--white` fill, 1px ink border, 0 radius. Focus: 3px crimson outline.
-- Errors in text (with an icon), not colour alone. Required fields marked in words.
-- Status badges: 1px ink outline, 13px text, 0 radius; meaning carried by the words.
-
-### 5.10 Tables and accordions
-- Tables: 2px ink header rule, 1px `--rule-soft` row lines, numbers right-aligned and tabular; scroll horizontally on phone inside a 2px-ink frame.
-- Accordions (FAQ): ruled rows, Caslon question, `+` rotating to `×` (200ms), height via `grid-template-rows: 0fr → 1fr`.
-
-### 5.11 Footer
-- `--deep` background, footer text tokens. Link columns on a grid separated by 1px rules in `--border-footer`. Copyright and legal line at the bottom on its own ruled row.
-
-### 5.12 Loader
-- `LaunchLoader` shows only if the app isn't ready within 400ms, once per session, and never delays a ready page. Mark + wordmark, fade out ≤ 300ms.
+### 5.9 Footer (kept from the original, decluttered)
+Structure taken from the reference; information cut to what a visitor needs:
+1. A giant "V-LaunchPad 2027" wordmark in display size, between two hairlines (`--border-footer`).
+2. Three short columns: **Contact** (official email, office hours), **Venue** (one line), **Follow** (social links).
+3. A bottom line: copyright on the left; Privacy policy and Contact organisers on the right.
+- Removed from the footer: the five link columns (they duplicate the header), the unit chips and the subtitle paragraph.
 
 ## 6. Images
 
-- Every photo is in a **fixed-ratio frame** (`aspect-ratio` + `object-fit: cover`): 3:2 content, 4:5 portraits, 16:9 banners.
-- Frames have a 2px ink border when they stand alone, or sit flush inside a ruled cell.
-- Photos get the `.tinted` wrapper (grayscale 0.3, contrast 1.05, crimson multiply at 0.18). Never on logos or posters with text.
-- Logos: `object-fit: contain` on a `--paper` or `--white` frame. The official logo background colours in `LogoMark.tsx` are allowed.
+- Real photos fill their frames, rounded 12px (24px when they are a panel). No tint is required; keep photos natural.
+- Text on a photo always sits on the bottom fade and must pass AA.
+- Logos: `object-fit: contain`, on `--white`.
 
 ## 7. Responsive
 
 | Width | Behaviour |
 |---|---|
-| ≥ 1180px | Desktop nav inline, label/content split, 3–4 column ruled grids |
-| 900–1180px | Two-column grids |
-| 600–900px | Two-column grids for small cells; prose single column |
-| < 600px | One column; the hero headline still dominates; buttons full width; no horizontal overflow, ever |
+| ≥ 1280px | Desktop header, two-column section heads, 3–4 card columns |
+| 900–1280px | Mobile header (drawer), two-column grids |
+| 600–900px | Two-column small cards, single-column text |
+| < 600px | One column; 12px panel frame; buttons full width; never any horizontal overflow |
 
-Use `env(safe-area-inset-*)` on iOS. `theme-color` is `#a6192e`.
+`theme-color` is `#e7e5df` (sand). Respect `env(safe-area-inset-*)`.
 
 ## 8. Motion
 
-- Animate only `opacity` and `transform`.
-- **One orchestrated moment per page load:** the hero headline fades in (400ms, `--ease`). Nothing else animates on load or on scroll.
-- Hover states are **instant** (brutal): colour swaps, no transitions on cells and buttons.
-- Allowed motion that answers an action: dropdown open (150ms opacity), drawer, accordion (200ms), page change (150ms opacity).
-- `RevealText` and `MagneticButton` are kept for API compatibility but render static.
-- Removed: 3D hero scene, magnetic buttons, scroll reveals, ticker and gallery marquees.
-- `@media (prefers-reduced-motion: reduce)` turns everything off, including the countdown's tick transitions.
+- One orchestrated moment: the hero headline fade (400ms, `--ease`).
+- Hover: image scale 1.03 inside its frame; buttons change colour (150ms).
+- Allowed: dropdowns, drawer, tabs, accordion (≤ 250ms), page change (150ms opacity), the countdown's ticking numbers, the original header ticker.
+- `RevealText`, `MagneticButton` and `AnimatedCounter` render static.
+- `@media (prefers-reduced-motion: reduce)` turns everything off, including the ticker.
 
 | Token | Value |
 |---|---|
 | `--ease` | `cubic-bezier(.2,.7,.2,1)` |
 | `--duration-fast` | 150ms |
-| `--duration-base` | 200ms |
+| `--duration-base` | 250ms |
 
 ## 9. Copy
 
-- Plain, direct, sentence case. Facts over adjectives. No exclamation marks.
-- Buttons say exactly what happens: "Register your team", "Upload pitch deck", not "Submit" or "Get started".
-- Errors say what went wrong and how to fix it; they don't apologise.
+- Plain, direct, sentence case. Short headings. No exclamation marks, no hype.
+- Buttons say what happens ("Register your team", "Explore V-LaunchPad").
 - No invented facts or figures. Unknown values are marked `TODO` in `src/data/*` and listed in `AGENT_LOG.md`.
 
 ## 10. Code rules
 
-- Tailwind classes with token variables (`text-[var(--ink)]`) or the utilities in `src/styles/global.css` (`.btn`, `.rule-grid`, `.cell-invert`, `.rule-t`, `.tinted`, `.tabular`).
-- Only **Track A** (see `AGENT_LOG.md`) edits `tokens.css` and `global.css`. Others request changes through the hand-off queue.
-- When you touch a file, remove dead classes and marketing-style comments; don't change behaviour.
-- Checks before you log a change: `npm run lint`, `npm run build`, `npm run test:qa`, and screenshots at 1440px and 390px.
+- Use the utilities in `src/styles/global.css`: `.panel`, `.panel-dark`, `.panel-inner`, `.card`, `.media`, `.chip`, `.btn` + variants, `.display`, `.h2`, `.tabular`, and `src/components/ui/SectionHead.tsx`.
+- Only Track A (see `AGENT_LOG.md`) edits `tokens.css` and `global.css`; others request changes through the hand-off queue.
+- Checks before logging a change: `npm run lint`, `npm run build`, screenshots at 1440px and 390px (capture with reduced motion on, because `html` scrolls smoothly).
 
-## 11. Review checklist (run before every commit)
+## 11. Review checklist
 
-- [ ] No banned item from §1 (grep: `backdrop-`, `gradient`, `shadow-`, `rounded-` other than `rounded-full`, `uppercase`, `tracking-wide`, `animate-`)
-- [ ] Only §2 colours; one primary button per view
-- [ ] Caslon headings, Public Sans body, tabular numbers
-- [ ] Sections divided by ink rules; groups in ruled grids
-- [ ] Focus visible on every interactive element; targets ≥ 44px
-- [ ] Phone (390px) has no horizontal overflow
+- [ ] Nothing from §1 (grep: `backdrop-` outside `Navbar.tsx`, `gradient` outside the hero fade, `shadow-`, `uppercase`, `font-serif`, `font-mono`)
+- [ ] Only §2 colours; one crimson element per screen
+- [ ] One typeface; big short headings; ≤ 40 words of body per homepage section
+- [ ] Sections are rounded panels on sand; cards have no borders or shadows
+- [ ] Focus visible; targets ≥ 44px; white-on-photo text passes AA
+- [ ] No horizontal overflow at 390px
 - [ ] Reduced motion leaves nothing moving
 
-## 12. Passes (roadmap)
+## 12. Passes
 
 | Pass | Scope | Status |
 |---|---|---|
-| 1 | Minimal + brutalist reskin of every page (this file) | In progress |
-| 2 | YC-inspired structure: hero footnote quote, single stat line, then-and-now edition cards with edition codes, participant quotes, "jury were founders first" grid, sponsor logo wall, plain closing CTA, directory-style menu, footer tagline | Not started; needs the owner's OK |
-| 3 | To be decided with the owner | — |
+| 1 | Minimal + brutalist reskin | Retired 2026-12-07 at the owner's request ("looks bad") |
+| 2 | Soft grotesk (this file), header kept, footer decluttered, homepage decluttered | In progress |
+| 3 | Inner pages and portal in the same system (Track B) | Not started |
+| 4 | YC-inspired structure (edition outcomes, participant quotes, jury grid) | Parked; needs the owner's OK |
 
 ## Changelog
 
-- **2026-12-07:** created. Pass 1 rules: existing palette, Caslon + Public Sans, 0 radius, ink rules, no decorative motion.
+- **2026-12-07:** created (pass 1, minimal + brutalist).
+- **2026-12-07:** rewritten for the soft-grotesk direction from vs-goods.store; header restored to the original; footer decluttered; Caslon and ink rules dropped; rounded panels and Plus Jakarta Sans adopted.

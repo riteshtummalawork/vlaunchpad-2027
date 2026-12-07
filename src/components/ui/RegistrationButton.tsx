@@ -25,7 +25,8 @@ export function RegistrationButton({
 
   const sizeClasses = size === 'sm' ? 'min-h-[44px] px-4 text-sm' : size === 'lg' ? 'px-7 text-base' : '';
 
-  const variantClasses = variant === 'primary' ? 'btn-primary' : 'btn-outline';
+  const variantClasses =
+    variant === 'primary' ? 'btn-primary' : variant === 'outline-dark' ? 'btn-ghost' : 'btn-light';
 
   const sharedClass = `btn ${variantClasses} ${sizeClasses} whitespace-nowrap ${className}`;
   const wrapperWidth = className.includes('sm:w-auto') ? 'w-full sm:w-auto' : className.includes('w-full') ? 'w-full' : '';

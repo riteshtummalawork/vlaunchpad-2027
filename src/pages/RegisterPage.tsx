@@ -226,7 +226,7 @@ export default function RegisterPage() {
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-4 space-y-5">
+            <div className="lg:col-span-4 min-w-0 space-y-5">
               <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-paper)] p-6 space-y-4">
                 <h2 className="text-lg font-bold text-[var(--text-dark)]">
                   Portal Submission Workflow
@@ -271,7 +271,7 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-8 min-w-0">
               {authLoading || regLoading ? (
                 <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] p-8 text-sm text-[var(--text-dark-muted)]">
                   Checking account session and registration status...

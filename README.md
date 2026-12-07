@@ -84,6 +84,17 @@ Run `npm run build` to generate the production `dist/` directory.
 - `public/404.html` + the inline restore script in `index.html` ensure direct links to sub-routes work cleanly on GitHub Pages.
 - If deploying under a subpath (e.g., `/repo-name/`), set `base: '/repo-name/'` in `vite.config.ts` and `pathSegmentsToKeep = 1` in `public/404.html`.
 
+### 6. AWS Hosting (S3 + CloudFront or AWS Amplify) & Domain Migration
+When migrating to AWS and the official university domain (e.g. `https://vlaunchpad.vitap.ac.in`):
+1. **Build Variables**: Set `VITE_SITE_URL`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_PUBLISHABLE_KEY`, then run `npm run build` to output `dist/`.
+2. **SPA Routing on AWS**:
+   - **AWS Amplify**: Add a single rewrite rule (`</^[^.]+$|\.(?!(css|gif|ico|jpg|jpeg|js|png|svg|txt|webp|woff2?|xml|json)$)([^.]+$)/>` -> `/index.html` `200 Rewrite`).
+   - **S3 + CloudFront**: Configure CloudFront **Custom Error Responses** for `403` and `404` -> `/index.html` with HTTP status `200` (or set S3 Static Website Error Document to `404.html`, which restores SPA paths automatically).
+3. **Domain Metadata**: Update canonical/Open Graph URLs in `index.html`, `public/sitemap.xml`, `public/robots.txt`, and `public/CNAME` (remove `CNAME` outside GitHub Pages).
+4. **Auth Allowlists (Critical for Login & Google OAuth)**:
+   - **Supabase Dashboard (`Authentication -> URL Configuration`)**: Update **Site URL** and add `https://<your-domain>/**` to **Redirect URLs**.
+   - **Google Cloud Console (`Credentials -> OAuth 2.0 Client`)**: Add `https://<your-domain>` to **Authorized JavaScript origins** (keep `https://avpornwqeiqufiyaynhe.supabase.co/auth/v1/callback` in Redirect URIs).
+
 ### Connecting the Official Domain (`vlaunchpad.in`)
 1. Point the apex `@` A record (or ALIAS/ANAME) and `www` CNAME record at your chosen host's DNS targets (Netlify, Vercel, Cloudflare Pages, or GoDaddy hosting IP).
 2. Enable automatic TLS/SSL (HTTPS) and set `https://vlaunchpad.in` as the primary canonical domain.

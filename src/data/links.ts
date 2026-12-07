@@ -39,7 +39,9 @@ export interface ExternalLinksConfig {
 }
 
 export const LINKS_CONFIG: ExternalLinksConfig = {
-  siteBaseUrl: 'https://knowyourproducts.in',
+  siteBaseUrl:
+    import.meta.env.VITE_SITE_URL?.trim() ||
+    (typeof window !== 'undefined' ? window.location.origin : 'https://knowyourproducts.in'),
   registration: {
     isOpen: true,
     platformName: 'Official Registration & Team Portal',

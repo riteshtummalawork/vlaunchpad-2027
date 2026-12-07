@@ -37,11 +37,12 @@ export function RegistrationButton({
         ? 'bg-transparent text-[var(--text-dark)] border border-[var(--border-light-strong)] hover:border-[var(--text-dark)]'
         : 'bg-[var(--bg-white)] text-[var(--text-dark)] border border-[var(--border-light-strong)] hover:bg-[var(--bg-stone)]';
 
+  const isFullWidth = className.includes('w-full');
   const sharedClass = `touch-target inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-tight whitespace-nowrap transition-colors duration-200 ${sizeClasses} ${variantClasses} ${className}`;
 
   if (!forcePageLink && isOpen && safeUrl) {
     return (
-      <MagneticButton>
+      <MagneticButton className={isFullWidth ? 'w-full' : ''}>
         <a
           href={safeUrl}
           target="_blank"
@@ -56,7 +57,7 @@ export function RegistrationButton({
   }
 
   return (
-    <MagneticButton>
+    <MagneticButton className={isFullWidth ? 'w-full' : ''}>
       <Link to="/register" className={sharedClass}>
         <span>{label}</span>
         <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />

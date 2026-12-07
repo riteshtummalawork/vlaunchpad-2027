@@ -285,7 +285,7 @@ export default function AdminPage() {
             </div>
           ) : !user ? (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-7 min-w-0">
                 <AuthPanel
                   title="Reviewer & Organiser Sign-In"
                   subtitle="Sign in with an authorised V-LaunchPad 2027 convener, faculty reviewer, or jury email."
@@ -293,7 +293,7 @@ export default function AdminPage() {
                   redirectPath="/admin"
                 />
               </div>
-              <div className="lg:col-span-5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-paper)] p-6 space-y-4">
+              <div className="lg:col-span-5 min-w-0 rounded-lg border border-[var(--border-light)] bg-[var(--bg-paper)] p-6 space-y-4">
                 <h2 className="text-lg font-bold text-[var(--text-dark)]">
                   Verification &amp; Screening Workflow
                 </h2>
@@ -535,7 +535,7 @@ export default function AdminPage() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div className="lg:col-span-5 space-y-2.5 max-h-[760px] overflow-y-auto pr-1">
+                <div className="lg:col-span-5 min-w-0 space-y-2.5 max-h-[760px] overflow-y-auto pr-1">
                   {filteredRows.length === 0 ? (
                     <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] p-6 text-sm text-[var(--text-dark-muted)]">
                       No matching team registrations found.
@@ -578,7 +578,7 @@ export default function AdminPage() {
                   )}
                 </div>
 
-                <div className="lg:col-span-7">
+                <div className="lg:col-span-7 min-w-0">
                   {!selectedReg ? (
                     <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] p-8 text-sm text-[var(--text-dark-muted)]">
                       Select a team on the left to inspect its submission and update verification or shortlist status.

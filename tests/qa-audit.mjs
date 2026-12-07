@@ -161,21 +161,42 @@ async function runAudit() {
       console.log(`  PASS ${route} -> "${title}"`);
     }
 
-    // 2. Audit all 13 viewport profiles on Home, Gallery, and Register
+    // 2. Audit responsive viewports: test ALL routes at 320px and 390px phone widths, plus core pages across all 13 viewports
     console.log('Checking responsive viewports (320px through 2560px + mobile landscape)...');
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      for (const pathCheck of ['/', '/gallery', '/register']) {
+      const pathsToCheck =
+        vp.name === 'w320' || vp.name === 'w390'
+          ? ROUTES
+          : ['/', '/competition', '/gallery', '/register', '/portal', '/admin'];
+      for (const pathCheck of pathsToCheck) {
         await page.goto(`${BASE_URL}${pathCheck}`, { waitUntil: 'domcontentloaded' });
-        await page.waitForTimeout(250);
-        const overflow = await page.evaluate(() => {
-          const docOverflow = document.documentElement.scrollWidth > window.innerWidth + 1;
+        await page.waitForTimeout(220);
+        const layoutIssues = await page.evaluate(() => {
+          const issues = [];
+          const vw = window.innerWidth;
+          if (document.documentElement.scrollWidth > vw + 1) {
+            issues.push(`docOverflow(${document.documentElement.scrollWidth}>${vw})`);
+          }
           const header = document.querySelector('header');
-          const headerClipped = header ? header.scrollWidth > window.innerWidth + 1 : false;
-          return docOverflow || headerClipped;
+          if (header && header.scrollWidth > vw + 1) {
+            issues.push(`headerClip(${header.scrollWidth}>${vw})`);
+          }
+          const containers = Array.from(document.querySelectorAll('main .container-editorial'));
+          if (containers.length >= 2) {
+            const lefts = containers.map((el) => Math.round(el.getBoundingClientRect().left));
+            const minL = Math.min(...lefts);
+            const maxL = Math.max(...lefts);
+            if (maxL - minL > 2) {
+              issues.push(`containerIndentMismatch(${minL}..${maxL})`);
+            }
+          }
+          return issues;
         });
-        if (overflow) {
-          throw new Error(`Horizontal overflow at ${vp.name} (${vp.width}x${vp.height}) on ${pathCheck}`);
+        if (layoutIssues.length > 0) {
+          throw new Error(
+            `Layout issue at ${vp.name} (${vp.width}x${vp.height}) on ${pathCheck}: ${layoutIssues.join(', ')}`
+          );
         }
         if (pathCheck === '/') {
           const heroOverlap = await page.evaluate(() => {
@@ -244,6 +265,27 @@ async function runAudit() {
     await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(750);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'home-mobile-390.png') });
+
+    await page.locator('[aria-label="Event Countdown"]').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(550);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'countdown-mobile-390.png') });
+
+    await page.locator('[aria-label="About V-LaunchPad"]').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(550);
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'trajectory-mobile-390.png') });
+
+    for (const [routePath, shotName] of [
+      ['/register', 'register-mobile-390.png'],
+      ['/portal', 'portal-mobile-390.png'],
+      ['/admin', 'admin-mobile-390.png'],
+      ['/competition', 'competition-mobile-390.png'],
+      ['/schedule', 'schedule-mobile-390.png'],
+      ['/prizes', 'prizes-mobile-390.png'],
+    ]) {
+      await page.goto(`${BASE_URL}${routePath}`, { waitUntil: 'domcontentloaded' });
+      await page.waitForTimeout(450);
+      await page.screenshot({ path: path.join(SCREENSHOT_DIR, shotName) });
+    }
 
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' });

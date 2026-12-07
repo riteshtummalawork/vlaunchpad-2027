@@ -237,7 +237,7 @@ export default function PortalPage() {
             </div>
           ) : !user ? (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-7 min-w-0">
                 <AuthPanel
                   title="Sign In to Your Team Portal"
                   subtitle="Use the email and password created during V-LaunchPad 2027 registration."
@@ -245,7 +245,7 @@ export default function PortalPage() {
                   redirectPath="/portal"
                 />
               </div>
-              <div className="lg:col-span-5 rounded-lg border border-[var(--border-light)] bg-[var(--bg-paper)] p-6 space-y-4">
+              <div className="lg:col-span-5 min-w-0 rounded-lg border border-[var(--border-light)] bg-[var(--bg-paper)] p-6 space-y-4">
                 <h2 className="text-lg font-bold text-[var(--text-dark)]">
                   New Team Joining V-LaunchPad 2027?
                 </h2>
@@ -405,7 +405,7 @@ export default function PortalPage() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-7 space-y-6">
+                <div className="lg:col-span-7 min-w-0 space-y-6">
                   <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] p-6 space-y-5">
                     <div className="flex items-start justify-between gap-4 flex-wrap">
                       <div>
@@ -855,7 +855,7 @@ export default function PortalPage() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-5 space-y-6">
+                <div className="lg:col-span-5 min-w-0 space-y-6">
                   <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-paper)] p-6 space-y-4">
                     <div className="flex items-center gap-2 text-base font-bold text-[var(--text-dark)]">
                       <History className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />

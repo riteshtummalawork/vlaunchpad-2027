@@ -105,6 +105,16 @@
   padding-inline: var(--gutter);
 }
 
+.section-pad {
+  padding-block: 3.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-pad {
+    padding-block: 5rem;
+  }
+}
+
 .surface-paper,
 .surface-obsidian,
 .surface-ivory {

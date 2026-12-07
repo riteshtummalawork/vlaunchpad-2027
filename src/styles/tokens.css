@@ -3,8 +3,10 @@
   /* Core Daylight Surfaces */
   --bg-paper: #fafaf8;
   --bg-stone: #f2f1ed;
+  --bg-stone-warm: #eae8e1;
   --bg-stone-deep: #e7e5df;
   --bg-white: #fdfcfa;
+  --bg-card: #fdfcfa;
   --bg-slate-footer: #16191f;
 
   /* Mapped Surface Aliases */
@@ -28,8 +30,10 @@
 
   /* Institutional Accents (VIT-AP Crimson + Academic Navy) */
   --brand-accent: #a6192e;
+  --brand-accent-dark: #8b1426;
   --brand-accent-hover: #8b1426;
   --brand-accent-soft: rgba(166, 25, 46, 0.08);
+  --brand-accent-border: rgba(166, 25, 46, 0.35);
   --brand-gold: #1e3a5f;
   --brand-gold-soft: rgba(30, 58, 95, 0.08);
 

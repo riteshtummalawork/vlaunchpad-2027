@@ -95,33 +95,30 @@ export function Navbar() {
       </div>
 
       <div className="container-editorial h-[77px] flex items-center justify-between gap-2">
-        <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-0 shrink-0">
+        <NavLink
+          to="/"
+          aria-label="V-LaunchPad 2027 Home"
+          className="hidden xl:inline-flex touch-target items-center rounded-md transition-opacity hover:opacity-85 shrink-0"
+        >
+          <img
+            src="/assets/logos/vlaunchpad-nav-logo.png"
+            alt="V-LaunchPad 2027"
+            width={88}
+            height={45}
+            className="h-10 w-auto object-contain"
+          />
+        </NavLink>
+        {/* DESIGN.md §5.1 (pass 4): five items spread evenly across all the space between the two logos. */}
+        <nav aria-label="Primary Navigation" className="hidden xl:flex flex-1 items-center justify-evenly px-6">
           {PRIMARY_NAV.map((item) => {
-            if (item.id === 'home') {
-              return (
-                <NavLink
-                  key={item.id}
-                  to={item.to || '/'}
-                  aria-label="V-LaunchPad 2027 Home"
-                  className="touch-target inline-flex items-center pr-2 mr-1 rounded-md transition-opacity hover:opacity-85 shrink-0"
-                >
-                  <img
-                    src="/assets/logos/vlaunchpad-nav-logo.png"
-                    alt="V-LaunchPad 2027"
-                    width={88}
-                    height={45}
-                    className="h-10 w-auto object-contain"
-                  />
-                </NavLink>
-              );
-            }
+            if (item.id === 'home') return null;
             if (!item.children) {
               return (
                 <NavLink
                   key={item.id}
                   to={item.to || '/'}
                   className={({ isActive }) =>
-                    `touch-target inline-flex items-center px-2 py-2.5 text-[14px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                    `touch-target inline-flex items-center px-3 py-2.5 text-[15px] font-medium rounded-md transition-colors whitespace-nowrap ${
                       isActive
                         ? 'text-[var(--brand-accent)] bg-[var(--brand-accent-soft)] font-semibold'
                         : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
@@ -149,7 +146,7 @@ export function Navbar() {
                   aria-haspopup="menu"
                   aria-controls={`dropdown-${item.id}`}
                   onClick={() => setOpenDropdown((cur) => (cur === item.id ? null : item.id))}
-                  className={`touch-target inline-flex items-center gap-1 px-2 py-2.5 text-[14px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                  className={`touch-target inline-flex items-center gap-1 px-3 py-2.5 text-[15px] font-medium rounded-md transition-colors whitespace-nowrap ${
                     active || isOpen
                       ? 'text-[var(--brand-accent)] bg-[var(--brand-accent-soft)] font-semibold'
                       : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
@@ -199,7 +196,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden xl:flex flex-1 items-center justify-center px-2 shrink-0">
+        <div className="hidden xl:flex items-center gap-5 shrink-0">
           <a
             href="https://vitap.ac.in"
             target="_blank"
@@ -215,9 +212,6 @@ export function Navbar() {
               className="h-8 w-auto object-contain"
             />
           </a>
-        </div>
-
-        <div className="hidden xl:block shrink-0">
           <RegistrationButton size="sm" compact />
         </div>
         <NavLink

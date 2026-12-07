@@ -5,14 +5,12 @@ import { usePageMeta } from '@/utils/seo';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { CountdownBand } from '@/components/sections/CountdownBand';
 import { AboutEditorialSection } from '@/components/sections/AboutEditorialSection';
-import { StatsSection } from '@/components/sections/StatsSection';
 import { StartupJourneySection } from '@/components/sections/StartupJourneySection';
 import { WhyParticipateSection } from '@/components/sections/WhyParticipateSection';
 import { PreviousEditionsPreview } from '@/components/sections/PreviousEditionsPreview';
 import { SpeakersPreviewSection } from '@/components/sections/SpeakersPreviewSection';
 import { SponsorsShowcaseSection } from '@/components/sections/SponsorsShowcaseSection';
 import { GalleryPreviewSection } from '@/components/sections/GalleryPreviewSection';
-import { FinalCtaSection } from '@/components/sections/FinalCtaSection';
 
 export default function HomePage() {
   const structuredData = useMemo(() => {
@@ -60,14 +58,12 @@ export default function HomePage() {
       <HeroSection />
       <CountdownBand />
       <AboutEditorialSection />
-      <StatsSection />
       <StartupJourneySection />
       <WhyParticipateSection />
       <PreviousEditionsPreview />
       <SpeakersPreviewSection />
       <SponsorsShowcaseSection />
       <GalleryPreviewSection />
-      <FinalCtaSection />
     </div>
   );
 }

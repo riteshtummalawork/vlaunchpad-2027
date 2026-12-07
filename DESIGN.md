@@ -16,6 +16,7 @@ The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philoso
 ## 0. Ground rules
 
 1. **Less on every screen.** The landing page shows the headline idea of each section, not its full content. Detail lives on the inner pages. If a homepage section needs more than ~40 words of body copy, it's doing an inner page's job.
+   - **Homepage budget (pass 4):** nine sections at most: hero, countdown, about + figures, journey, why participate, editions, speakers, partners, gallery. Each carries one idea and at most one link. No summaries or descriptions where an inner page already has them.
 2. **Colours are the site's existing palette only** (§2). No new hues.
 3. **Header and footer are kept from the original site.** Only the minimal changes listed in §5.1 and §5.9 are allowed.
 4. **Content lives in `src/data/*`.** Components never invent facts. Copy changes need the owner's OK. Leaving a field out of the homepage is fine; deleting it from the data is not.
@@ -33,7 +34,9 @@ The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philoso
 - ALL-CAPS eyebrow labels above headings; accenting one word of a headline
 - `01 / 02 / 03` numbering on non-sequences
 - hover lift or scale on cards, nudging arrows, pulsing dots, scroll-triggered fades
-- new marquees (the original header ticker is grandfathered, §5.1)
+- new marquees, except the original header ticker (§5.1) and the gallery's photo marquee (§5.11)
+- carousel arrow or dot buttons; a carousel moves by itself and offers only a pause toggle
+- summaries, descriptions or second buttons in homepage sections (pass 4)
 - card grids on the homepage where a type list would do (titles, names, partners); see §5.7
 - poster-scale or "giant" headings (retired in pass 3); any heading above 44px except the hero
 - rounded panels floating on a coloured page with gaps between them (retired in pass 3); sections are flush
@@ -117,6 +120,8 @@ Existing hex values only. Use token names; never hard-code hex in components (of
   - 2026-12-07: ticker text "VIT-AP UNIVERSITY" set in sentence case ("VIT-AP University").
   - 2026-12-07: content edge confirmed equal to the panels' edge (§4).
   - 2026-12-07 (pass 3): background changed from `--sand` to `--paper` to match the flush page; a 1px `--rule` bottom line always, `--rule-strong` after scrolling.
+  - 2026-12-07 (pass 4, owner asked to declutter): five items only: **About▾** (About V-LaunchPad, Organisers, FAQs, Contact), **Competition▾** (tracks, eligibility, prizes, team portal, verification desk), **Schedule**, **Speakers**, **Editions**. Portal, Sponsors, Team, Contact, Mentors and Gallery left the top bar; Sponsors, Team, Mentors and Gallery are reached from the footer, Portal and Contact from the dropdowns.
+  - 2026-12-07 (pass 4): the bar uses the full width: V-LaunchPad logo at the left, the five items spread evenly (`flex-1 justify-evenly`) across the middle, the VIT-AP logo and Register together at the right. Link text 15px. The mobile drawer reads the same list.
 
 ### 5.2 Buttons and links
 - `.btn` is 48px tall, 6px radius, 600 weight, padding 0 22px, `white-space: nowrap`.
@@ -148,12 +153,13 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 - A tag on a card is a small `.chip`: 13px, 6px radius, 1px outline, sentence case.
 
 ### 5.6 Figures (stats, countdown)
-- Tabular numbers with a short label under them. No boxes around each number. Stats sit on charcoal; the countdown has its own band (§5.10).
+- **About figures (pass 4):** one row of three figures under the About title, spread across the full width with 1px `--rule` dividers: editions completed, 2026 teams, 2027 prize pool (picked by id from `EVENT_CONFIG.stats`). `clamp(36px, 4vw, 52px)`, tabular, label 15px muted. The charcoal stats band is retired from the homepage. The countdown has its own band (§5.10).
 
 ### 5.7 Lists (type-led, replaces card grids)
-- **Editions:** rows. The year is large on the left (`text-4xl`/`text-6xl`, tabular), the title is `.list-line`, and the edition label is muted on the right. 1px `--rule` between rows; the upcoming year is the panel's one crimson element.
-- **Why participate:** two columns of `.list-line` titles separated by 1px `--rule`. Titles only; descriptions stay on the competition page.
-- **Ideate / Validate / Launch:** one line of `.h3` type with small muted sequence numbers, under a hairline. It's a real sequence, so the numbers stay.
+- **Editions (pass 4):** one strip of six years across the full width (3×2 on phones), 2022 → 2027: the year (22px, tabular) and the edition label (13px, muted); 2027 in crimson as "upcoming". Titles live on `/previous-editions`.
+- **Why participate (pass 4):** an icon grid, three columns × two rows (two columns on tablets, one on phones). Each item: a 20px lucide icon in a 40px `--stone` square, then the title (17px, 600). Icons are mapped by id in `WhyParticipateSection.tsx`. No intro, no button, no descriptions.
+- **Journey (pass 4):** a timeline across the full width: six numbered 27px ink dots on a 1px `--rule-strong` line, each with the stage title (17px, 600) and its date (13px, muted). On phones the line turns vertical. No tabs, no summaries, no card; one text link to `/competition`.
+- **Ideate / Validate / Launch:** removed from the homepage in pass 4 (the hero's tagline already says it).
 - **Partners:** a slim panel with a `.lead` label "Partners", the action on the right, and a row of logos (40px tall) or names (20px, 600) with the category muted under each. No cards.
 
 ### 5.8 Forms (register, portal, admin)
@@ -165,7 +171,8 @@ Structure taken from the reference; information cut to what a visitor needs:
 1. A "V-LaunchPad 2027" wordmark at `clamp(32px, 6vw, 80px)` (reduced in pass 3), between two hairlines (`--border-footer`).
 2. Three short columns: **Contact** (official email, office hours), **Venue** (one line), **Follow** (social links).
 3. A bottom line: copyright on the left; Privacy policy and Contact organisers on the right.
-- Removed from the footer: the five link columns (they duplicate the header), the unit chips and the subtitle paragraph.
+- Removed from the footer: the unit chips.
+- Pass 4: Sponsors & Partners and Organising Team (with Mentors and Gallery) are reached from the footer's link columns now that they've left the top bar. The footer's current layout is the owner's own edit; leave it alone unless asked.
 
 ### 5.10 Countdown (`CountdownBand.tsx`, `ui/FlipDigit.tsx`)
 - A full-width crimson band (`--accent`, `--text-on-accent` text): the screen's one accent block and the page's one ambient motion.
@@ -175,11 +182,11 @@ Structure taken from the reference; information cut to what a visitor needs:
 - Reduced motion: plain numbers that update in place.
 
 ### 5.11 Gallery (`GalleryPreviewSection.tsx`, `ui/GalleryViewer.tsx`)
-- **Collapsed:** one carousel row of 16:10 photos (80% wide on phones, 46% ≥ 600px, 38% ≥ 1024px), scroll-snap, no visible scrollbar. Previous and next icon buttons (44px, labelled) sit with the action in the section head.
-- **Expand:** "Show all photos" (`aria-expanded`) animates the row into a grid of every photo (two columns, three ≥ 1024px). Each photo moves to its new place with a framer-motion layout animation (450ms). "Show fewer" reverses it.
-- **Viewer:** clicking a photo opens a full-screen charcoal viewer; the photo grows out of its thumbnail (shared `layoutId`). Close button, Esc and backdrop close it; arrow keys and the side buttons step through; focus moves to the close button, stays inside, and returns to the thumbnail on close. Page scroll is locked while open.
-- Reduced motion: `MotionConfig reducedMotion="user"` makes the expand and the viewer instant.
-- A text link under the row goes to the full gallery page.
+- **Marquee (pass 4):** one full-width row of 16:10 photos (72vw on phones, 40vw ≥ 640px, 30vw ≥ 1024px, max 460px) that moves left by itself in an endless loop (two copies of the row, `translateX(-50%)`, 45s, linear). No scrollbar, no arrows.
+- **Pausing:** the loop pauses while the pointer is over it, while keyboard focus is inside it, while the viewer is open, and with the "Pause" / "Play" text toggle in the section head (`aria-pressed`; required by WCAG 2.2.2 for motion longer than 5 seconds). The second copy is `aria-hidden` and its buttons are out of the tab order.
+- **Viewer (the expansion):** clicking a photo opens a full-screen charcoal viewer; the photo grows out of its thumbnail (shared `layoutId`). Close button, Esc and backdrop close it; arrow keys and the side buttons step through every photo; focus moves to the close button, stays inside, and returns to the thumbnail on close. Page scroll is locked while open.
+- **Reduced motion:** no marquee; the photos sit in a static grid (two columns, three ≥ 1024px) on the content edge, and the viewer opens instantly.
+- The section head carries the Pause toggle and one "Open the gallery" text link.
 
 ## 6. Images
 
@@ -203,7 +210,8 @@ Structure taken from the reference; information cut to what a visitor needs:
 - One orchestrated moment: the hero headline fade (400ms, `--ease`).
 - Hover: image scale 1.03 inside its frame; buttons change colour (150ms).
 - Allowed: dropdowns, drawer, tabs, accordion (≤ 250ms), page change (150ms opacity), the original header ticker.
-- Pass 3 additions: the countdown's rolling digits (the one ambient motion, §5.10); the gallery's expand layout animation and the viewer opening from its thumbnail (both answer a click, §5.11).
+- Pass 3 additions: the countdown's rolling digits (§5.10) and the viewer opening from its thumbnail (answers a click, §5.11).
+- Pass 4: the gallery marquee is the second ambient motion; it pauses on hover, focus, the toggle and an open viewer, and is off with reduced motion (§5.11).
 - `RevealText`, `MagneticButton` and `AnimatedCounter` render static.
 - `@media (prefers-reduced-motion: reduce)` turns everything off, including the ticker.
 
@@ -247,6 +255,7 @@ Structure taken from the reference; information cut to what a visitor needs:
 | 2 | Soft grotesk (this file), header kept, footer decluttered, homepage decluttered | Done 2026-12-07 |
 | 2.1 | Refinement: giant type everywhere, one content edge, type lists replace cards, header polish | Done 2026-12-07 |
 | 3 | Flush sections, modest VIT-AP-style sizes, flip countdown, speaker photo cards, gallery carousel and viewer (homepage, Track A) | Done 2026-12-07 |
+| 4 | Declutter: homepage 11 → 9 sections, About + figures, journey timeline, why-participate icon grid, editions strip, gallery marquee, five-item full-width nav | Done 2026-12-07 |
 | 3b | Inner pages and portal in the same system (Track B) | Not started |
 | 4 | YC-inspired structure (edition outcomes, participant quotes, jury grid) | Parked; needs the owner's OK |
 
@@ -270,3 +279,8 @@ Structure taken from the reference; information cut to what a visitor needs:
   - Countdown: crimson band with rolling digits (§5.10).
   - Speakers: photo cards with a portrait-glyph fallback (§5.5).
   - Gallery: one carousel, expand-to-grid animation, full-screen viewer (§5.11). Motion rules updated (§8).
+- **2026-12-07, pass 4 "declutter"** (owner: "focus on declutter of info try to minimalise", journey and why-participate "need to be revamped", gallery "a dynamic animated carousel, no manual scroll or buttons", nav "way too cluttered", "break the justification, utilise entire space", sponsors and team in the footer as links only; chose to keep dropdowns):
+  - Homepage budget of nine sections; stats band and final CTA removed from the homepage; About reduced to title, one link and three figures (§0, §5.6).
+  - Journey becomes a six-dot timeline; why participate becomes an icon grid; editions become a year strip; the Ideate/Validate/Launch line is removed (§5.7).
+  - Gallery becomes a self-moving marquee with pause rules; arrows and the expand toggle are removed; the viewer stays (§5.11, §8).
+  - Nav cut to five items, spread across the full width; Sponsors, Team, Mentors, Gallery reached from the footer, Portal and Contact from the dropdowns (§5.1, §5.9). Banned list updated (§1).

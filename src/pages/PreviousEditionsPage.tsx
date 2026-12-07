@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ExternalLink, Image as ImageIcon, Trophy } from 'lucide-react';
+import { ExternalLink, Image as ImageIcon, Trophy } from 'lucide-react';
 import { PREVIOUS_EDITIONS, SIXTH_EDITION_HIGHLIGHT } from '@/data/previousEditions';
 import { usePageMeta } from '@/utils/seo';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -40,7 +40,7 @@ export default function PreviousEditionsPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedEdition(ed.editionNumber)}
-                  className={`touch-target px-5 py-3 rounded-xl border font-display font-bold text-sm sm:text-base transition-colors ${
+                  className={`touch-target px-5 py-3 rounded-[var(--radius-md)] border font-display font-bold text-sm sm:text-base transition-colors ${
                     active
                       ? 'bg-[var(--text-dark)] text-[var(--text-on-accent)] border-[var(--text-dark)]'
                       : 'bg-[var(--bg-white)] text-[var(--text-dark)] border-[var(--border-light)] hover:border-[var(--text-dark)]'
@@ -61,7 +61,7 @@ export default function PreviousEditionsPage() {
 
           <div
             role="tabpanel"
-            className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-7 sm:p-10 grid gap-10 lg:grid-cols-12"
+            className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-7 sm:p-10 grid gap-10 lg:grid-cols-12"
           >
             <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-3">
@@ -73,7 +73,7 @@ export default function PreviousEditionsPage() {
                 </span>
               </div>
 
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--text-dark)]">
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[var(--text-dark)]">
                 {current.title}
               </h2>
 
@@ -94,7 +94,7 @@ export default function PreviousEditionsPage() {
 
               <div className="pt-4 border-t border-[var(--border-light)] grid gap-4 sm:grid-cols-3">
                 {current.verifiedStats.map((st) => (
-                  <div key={st.label} className="p-4 rounded-xl bg-[var(--bg-paper)] border border-[var(--border-light)]">
+                  <div key={st.label} className="p-4 rounded-[var(--radius-md)] bg-[var(--bg-paper)] border border-[var(--border-light)]">
                     <div className="font-display font-bold text-xl text-[var(--text-dark)]">
                       {st.value}
                     </div>
@@ -107,7 +107,7 @@ export default function PreviousEditionsPage() {
             </div>
 
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-stone)] p-6 text-center space-y-3">
+              <div className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-stone)] p-6 text-center space-y-3">
                 {current.posterSrc ? (
                   <img
                     src={current.posterSrc}
@@ -127,7 +127,7 @@ export default function PreviousEditionsPage() {
                 )}
               </div>
 
-              <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-paper)] p-5 space-y-3">
+              <div className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-paper)] p-5 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[var(--brand-accent)]">
                   <Trophy className="w-4 h-4" aria-hidden="true" />
                   <span>Winners Archive</span>
@@ -146,7 +146,6 @@ export default function PreviousEditionsPage() {
                   className="touch-target inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-[var(--border-light-strong)] text-sm font-semibold text-[var(--text-dark)] hover:bg-[var(--text-dark)] hover:text-[var(--text-on-accent)] transition-colors"
                 >
                   <span>Browse Gallery</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 {safeVideoUrl && (
                   <a
@@ -167,15 +166,15 @@ export default function PreviousEditionsPage() {
 
       <section
         id="edition-2027"
-        className="surface-stone py-20 md:py-28"
+        className="surface-stone py-[var(--section-y)]"
       >
         <div className="container-editorial">
-          <div className="rounded-2xl border border-[var(--border-light-strong)] bg-[var(--bg-white)] p-8 sm:p-12 grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="rounded-[var(--radius-md)] border border-[var(--border-light-strong)] bg-[var(--bg-white)] p-8 sm:p-12 grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-5">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] border border-[var(--brand-accent)]/30 text-xs font-semibold text-[var(--brand-accent)]">
                 Next Chapter (2027)
               </span>
-              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-[var(--text-dark)]">
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[var(--text-dark)]">
                 {SIXTH_EDITION_HIGHLIGHT.title}
               </h2>
               <p className="text-[var(--text-dark-muted)] text-base sm:text-lg leading-relaxed">
@@ -193,7 +192,7 @@ export default function PreviousEditionsPage() {
                 {SIXTH_EDITION_HIGHLIGHT.verifiedStats.map((st) => (
                   <div
                     key={st.label}
-                    className="p-4 rounded-xl border border-[var(--border-light)] bg-[var(--bg-paper)] flex items-center justify-between"
+                    className="p-4 rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-paper)] flex items-center justify-between"
                   >
                     <span className="text-xs text-[var(--text-dark-muted)]">
                       {st.label}

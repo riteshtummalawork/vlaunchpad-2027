@@ -1,7 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   CheckCircle2,
   FileUp,
   Plus,
@@ -317,7 +316,6 @@ export default function RegisterPage() {
                       className="inline-flex items-center gap-2 rounded-md bg-[var(--brand-accent)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-accent-dark)] transition-colors"
                     >
                       <span>Open Team Portal &amp; Upload PPT</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -729,7 +727,6 @@ export default function RegisterPage() {
                       className="inline-flex items-center gap-2 rounded-md bg-[var(--brand-accent)] px-6 py-3 text-sm font-semibold text-white hover:bg-[var(--brand-accent-dark)] transition-colors disabled:opacity-60"
                     >
                       <span>{submitting ? 'Submitting Registration...' : 'Submit Official Registration'}</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
                 </form>

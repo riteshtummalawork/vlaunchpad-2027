@@ -66,9 +66,9 @@ export default function GalleryPage() {
         breadcrumbLabel="Gallery"
       />
 
-      <section className="surface-paper py-16 md:py-24">
+      <section className="surface-paper py-[var(--section-y)]">
         <div className="container-editorial space-y-10">
-          <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-5 sm:p-6 space-y-5">
+          <div className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-5 sm:p-6 space-y-5">
             <div className="space-y-2">
               <span className="text-xs font-medium text-[var(--text-dark-muted)]">
                 Filter by Edition
@@ -121,7 +121,7 @@ export default function GalleryPage() {
           </div>
 
           {filteredItems.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[var(--border-light-strong)] bg-[var(--bg-white)] p-12 text-center space-y-3">
+            <div className="rounded-[var(--radius-md)] border border-dashed border-[var(--border-light-strong)] bg-[var(--bg-white)] p-12 text-center space-y-3">
               <p className="font-display font-bold text-xl text-[var(--text-dark)]">
                 No media uploaded for this filter yet
               </p>
@@ -144,7 +144,7 @@ export default function GalleryPage() {
               {filteredItems.map((item, idx) => (
                 <article
                   key={item.id}
-                  className="break-inside-avoid rounded-xl overflow-hidden border border-[var(--border-light)] bg-[var(--bg-white)] text-[var(--text-dark)] hover:border-[var(--brand-accent)] transition-colors"
+                  className="break-inside-avoid rounded-[var(--radius-md)] overflow-hidden border border-[var(--border-light)] bg-[var(--bg-white)] text-[var(--text-dark)] hover:border-[var(--brand-accent)] transition-colors"
                 >
                   <button
                     type="button"
@@ -231,19 +231,19 @@ export default function GalleryPage() {
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
 
-            <div className="max-w-5xl max-h-[72dvh] flex items-center justify-center overflow-hidden rounded-xl">
+            <div className="max-w-5xl max-h-[72dvh] flex items-center justify-center overflow-hidden rounded-[var(--radius-md)]">
               {activeItem.mediaType === 'video' ? (
                 <video
                   src={activeItem.src}
                   poster={activeItem.posterSrc || '/assets/graphics/og-cover.svg'}
                   controls
-                  className="max-h-[70dvh] w-auto rounded-xl"
+                  className="max-h-[70dvh] w-auto rounded-[var(--radius-md)]"
                 />
               ) : (
                 <img
                   src={activeItem.src}
                   alt={activeItem.title}
-                  className="max-h-[70dvh] w-auto object-contain rounded-xl"
+                  className="max-h-[70dvh] w-auto object-contain rounded-[var(--radius-md)]"
                 />
               )}
             </div>

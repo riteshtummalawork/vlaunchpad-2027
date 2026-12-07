@@ -122,6 +122,7 @@ Existing hex values only. Use token names; never hard-code hex in components (of
   - 2026-12-07 (pass 3): background changed from `--sand` to `--paper` to match the flush page; a 1px `--rule` bottom line always, `--rule-strong` after scrolling.
   - 2026-12-07 (pass 4, owner asked to declutter): five items only: **About▾** (About V-LaunchPad, Organisers, FAQs, Contact), **Competition▾** (tracks, eligibility, prizes, team portal, verification desk), **Schedule**, **Speakers**, **Editions**. Portal, Sponsors, Team, Contact, Mentors and Gallery left the top bar; Sponsors, Team, Mentors and Gallery are reached from the footer, Portal and Contact from the dropdowns.
   - 2026-12-07 (pass 4): the bar uses the full width: V-LaunchPad logo at the left, the five items spread evenly (`flex-1 justify-evenly`) across the middle, the VIT-AP logo and Register together at the right. Link text 15px. The mobile drawer reads the same list.
+  - 2026-12-07 (pass 5, owner: "break the justification", chose edge to edge): the five items use `justify-between`: the first starts 24px after the V-LaunchPad logo and the last ends 24px before the VIT-AP logo.
 
 ### 5.2 Buttons and links
 - `.btn` is 48px tall, 6px radius, 600 weight, padding 0 22px, `white-space: nowrap`.
@@ -134,7 +135,7 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 
 ### 5.3 Hero
 - Flush and full bleed, square edges, with the campus photo filling it; a bottom fade to `--charcoal` for legibility.
-- Top-left: the host logos (VSB, IIEC, V-TBIF) with the edition label. Content sits on the shared content edge.
+- Top-left: the edition label only ("6th Edition, VIT-AP University", 14px, white). **The host logos (VSB, IIEC, V-TBIF) were removed in pass 5** at the owner's request and are kept, unchanged, in `src/data/hostLogos.ts` (`HOST_LOGOS`) for a future placement; the files stay in `public/assets/logos/`.
 - Bottom-left: the event name at hero size (72px max) in white, one line of supporting text, Register (`.btn-primary`) and Explore (`.btn-light`).
 - Height: `min(82svh, 780px)` desktop, `78svh` phone.
 - The one load moment: the headline fades in (400ms).
@@ -157,8 +158,9 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 
 ### 5.7 Lists (type-led, replaces card grids)
 - **Editions (pass 4):** one strip of six years across the full width (3×2 on phones), 2022 → 2027: the year (22px, tabular) and the edition label (13px, muted); 2027 in crimson as "upcoming". Titles live on `/previous-editions`.
-- **Why participate (pass 4):** an icon grid, three columns × two rows (two columns on tablets, one on phones). Each item: a 20px lucide icon in a 40px `--stone` square, then the title (17px, 600). Icons are mapped by id in `WhyParticipateSection.tsx`. No intro, no button, no descriptions.
-- **Journey (pass 4):** a timeline across the full width: six numbered 27px ink dots on a 1px `--rule-strong` line, each with the stage title (17px, 600) and its date (13px, muted). On phones the line turns vertical. No tabs, no summaries, no card; one text link to `/competition`.
+- **Why participate (pass 4, details added in pass 5):** an icon grid, three columns × two rows (two on tablets, one on phones). Each item: a 20px lucide icon in a 40px `--stone` square, then the title (17px, 600). **Hovering, keyboard-focusing or tapping an item expands it in place**: its background turns `--stone`, the icon square turns ink, and its `description` (15px, muted) and `status` (13px) open under the title; its row grows and the rows below shift down.
+- **Journey (pass 4, details added in pass 5):** a timeline across the full width: six numbered 27px ink dots on a 1px `--rule-strong` line, each with the stage title (17px, 600) and its date (13px, muted). One text link to `/competition`. **Hovering, keyboard-focusing or tapping a stage expands it in place**: on desktop its column grows (`flex-grow` 1 → 2.6) and the others narrow; on phones it grows downward. The open stage's dot turns crimson and its `summary` (15px, muted) and `deliverable` (13px) appear.
+- **Expand-in-place rules (both lists):** one item open at a time; each item is a `<button>` with `aria-expanded` and `aria-controls`; pointer hover and keyboard focus (`:focus-visible` only) open it, a click or tap toggles it, leaving the list closes it. The detail uses the `grid-template-rows: 0fr → 1fr` technique with opacity, 300ms `--ease`; `motion-reduce:transition-none` makes it instant. Data comes from `src/data/competition.ts` and `src/data/event.ts`; no new copy.
 - **Ideate / Validate / Launch:** removed from the homepage in pass 4 (the hero's tagline already says it).
 - **Partners:** a slim panel with a `.lead` label "Partners", the action on the right, and a row of logos (40px tall) or names (20px, 600) with the category muted under each. No cards.
 
@@ -188,6 +190,17 @@ Structure taken from the reference; information cut to what a visitor needs:
 - **Reduced motion:** no marquee; the photos sit in a static grid (two columns, three ≥ 1024px) on the content edge, and the viewer opens instantly.
 - The section head carries the Pause toggle and one "Open the gallery" text link.
 
+### 5.12 Inner pages (pass 5)
+The owner allowed Track A to bring the inner pages in line. Rules for every page under `src/pages/`:
+- **`PageHeader.tsx`:** a flush band (`--stone` or `--paper`) starting `--nav-height` + 40px from the top with `--section-y` below. Breadcrumb at 13px: muted links, the current page in ink (`aria-current="page"`). Title at `--text-h1` (36–56px), weight 600, `-0.03em`. Subtitle `.lead`, muted, max 60ch. No reveal animation.
+- **Section padding:** `py-[var(--section-y)]`; no `py-20 md:py-28` style values.
+- **Weights:** 600 for headings, 700 at most anywhere; no `font-extrabold` or `font-black`.
+- **No appended arrows** on buttons or links; `ArrowUpRight` only where a link opens a new tab.
+- **Radii:** cards and panels use `rounded-[var(--radius-md)]` (6px); no `rounded-xl/2xl/3xl`.
+- No ALL-CAPS labels; nothing larger than the h1 except the homepage hero.
+- Register, Portal and Admin: class names only; handlers and data flow are off limits (§0.5).
+- Known follow-up: many inner-page cards still have a 1px border (§4 says cards have none) and some use crimson code labels ("TRK-01", "Phase 01"); both are left for a later pass with the owner.
+
 ## 6. Images
 
 - Real photos fill their frames, rounded 6px (square when they are full bleed, like the hero). No tint is required; keep photos natural.
@@ -212,6 +225,7 @@ Structure taken from the reference; information cut to what a visitor needs:
 - Allowed: dropdowns, drawer, tabs, accordion (≤ 250ms), page change (150ms opacity), the original header ticker.
 - Pass 3 additions: the countdown's rolling digits (§5.10) and the viewer opening from its thumbnail (answers a click, §5.11).
 - Pass 4: the gallery marquee is the second ambient motion; it pauses on hover, focus, the toggle and an open viewer, and is off with reduced motion (§5.11).
+- Pass 5: expand-in-place details on the journey and why-participate lists (answer hover, focus or tap; 300ms; instant with reduced motion, §5.7).
 - `RevealText`, `MagneticButton` and `AnimatedCounter` render static.
 - `@media (prefers-reduced-motion: reduce)` turns everything off, including the ticker.
 
@@ -256,7 +270,8 @@ Structure taken from the reference; information cut to what a visitor needs:
 | 2.1 | Refinement: giant type everywhere, one content edge, type lists replace cards, header polish | Done 2026-12-07 |
 | 3 | Flush sections, modest VIT-AP-style sizes, flip countdown, speaker photo cards, gallery carousel and viewer (homepage, Track A) | Done 2026-12-07 |
 | 4 | Declutter: homepage 11 → 9 sections, About + figures, journey timeline, why-participate icon grid, editions strip, gallery marquee, five-item full-width nav | Done 2026-12-07 |
-| 3b | Inner pages and portal in the same system (Track B) | Not started |
+| 5 | Nav edge to edge, hero logos removed (kept in data), expand-in-place details, inner pages in line | Done 2026-12-07 |
+| 3b | Inner pages: remaining card borders and code labels | Open (see §5.12) |
 | 4 | YC-inspired structure (edition outcomes, participant quotes, jury grid) | Parked; needs the owner's OK |
 
 ## Changelog
@@ -284,3 +299,8 @@ Structure taken from the reference; information cut to what a visitor needs:
   - Journey becomes a six-dot timeline; why participate becomes an icon grid; editions become a year strip; the Ideate/Validate/Launch line is removed (§5.7).
   - Gallery becomes a self-moving marquee with pause rules; arrows and the expand toggle are removed; the viewer stays (§5.11, §8).
   - Nav cut to five items, spread across the full width; Sponsors, Team, Mentors, Gallery reached from the footer, Portal and Contact from the dropdowns (§5.1, §5.9). Banned list updated (§1).
+- **2026-12-07, pass 5** (owner: "break the justification on the navbar" → edge to edge; "remove all logos from hero, keep them safe"; journey and why-participate "need a hover effect where event details come up" → expand in place; "work on inner pages is also permitted" → bring them in line):
+  - Nav items `justify-between` between the two logos (§5.1).
+  - Hero host logos removed; kept in `src/data/hostLogos.ts` (§5.3).
+  - Journey and why-participate expand in place on hover, focus or tap, with the interaction rules (§5.7, §8).
+  - Inner pages: new `PageHeader`, section padding on `--section-y`, weights capped at 600–700, appended arrows removed, card radii 6px, one ALL-CAPS label and two oversized headings fixed (§5.12).

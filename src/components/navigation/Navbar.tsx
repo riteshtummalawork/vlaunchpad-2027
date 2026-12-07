@@ -108,8 +108,8 @@ export function Navbar() {
             className="h-10 w-auto object-contain"
           />
         </NavLink>
-        {/* DESIGN.md §5.1 (pass 4): five items spread evenly across all the space between the two logos. */}
-        <nav aria-label="Primary Navigation" className="hidden xl:flex flex-1 items-center justify-evenly px-6">
+        {/* DESIGN.md §5.1 (pass 4): five items run edge to edge between the two logos (justify-between). */}
+        <nav aria-label="Primary Navigation" className="hidden xl:flex flex-1 items-center justify-between px-4">
           {PRIMARY_NAV.map((item) => {
             if (item.id === 'home') return null;
             if (!item.children) {

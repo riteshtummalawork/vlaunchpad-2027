@@ -28,14 +28,10 @@ export function HeroSection() {
       />
 
       <div className="container-editorial h-full flex flex-col justify-between py-6 md:py-10">
-        <div className="self-start inline-flex flex-wrap items-center gap-x-5 gap-y-2 bg-transparent">
-          <img src="/assets/logos/vsb-hero-logo.png" alt="VIT-AP School of Business (VSB)" width={122} height={36} className="h-6 sm:h-8 w-auto" />
-          <img src="/assets/logos/iiec-hero-logo.png" alt="IIEC, Innovation, Incubation and Entrepreneurship Cell" width={107} height={40} className="h-6 sm:h-8 w-auto" />
-          <img src="/assets/logos/vtbif-hero-logo.png" alt="V-TBIF" width={64} height={48} className="h-7 sm:h-9 w-auto" />
-          <span className="text-sm font-medium text-[var(--on-dark)]">
-            {EVENT_CONFIG.editionLabel}, {EVENT_CONFIG.organisers.host}
-          </span>
-        </div>
+        {/* Host logos removed in pass 5; kept in src/data/hostLogos.ts (DESIGN.md §5.3). */}
+        <p className="self-start text-sm font-medium text-[var(--on-dark)]">
+          {EVENT_CONFIG.editionLabel}, {EVENT_CONFIG.organisers.host}
+        </p>
 
         <div className="flex flex-col gap-6">
           <motion.h1

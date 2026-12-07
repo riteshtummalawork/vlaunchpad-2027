@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SiteLayout } from '@/components/layout/SiteLayout';
 import { AuthProvider } from '@/contexts/AuthContext';
+import { DemoAuthProvider } from '@/contexts/DemoAuthContext';
 
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
@@ -23,6 +24,8 @@ const PortalPage = lazy(() => import('@/pages/PortalPage'));
 const AdminPage = lazy(() => import('@/pages/AdminPage'));
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
+const SignInPage = lazy(() => import('@/pages/SignInPage'));
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
 
 function RouteLoadingFallback() {
   return (
@@ -38,6 +41,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <DemoAuthProvider>
         <SiteLayout>
           <Suspense fallback={<RouteLoadingFallback />}>
             <Routes>
@@ -60,10 +64,13 @@ export default function App() {
               <Route path="/portal" element={<PortalPage />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/sign-in" element={<SignInPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </SiteLayout>
+        </DemoAuthProvider>
       </AuthProvider>
     </BrowserRouter>
   );

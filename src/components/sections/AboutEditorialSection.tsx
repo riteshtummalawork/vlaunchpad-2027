@@ -1,13 +1,17 @@
 import { Link } from 'react-router-dom';
 import { EVENT_CONFIG } from '@/data/event';
+import { COMPETITION_TRACKS } from '@/data/competition';
 
-/* DESIGN.md §5.6: three figures picked from the stats data; the rest lives on /about and /previous-editions. */
-const FIGURE_IDS = ['editions-completed', 'edition5-registrations', 'edition6-prize'];
+/* DESIGN.md §5.6: official figures only (no "proposed" values). Two from the stats data, one counted from the tracks. */
+const FIGURE_IDS = ['editions-completed', 'edition5-registrations'];
 
 export function AboutEditorialSection() {
-  const figures = FIGURE_IDS.map((id) => EVENT_CONFIG.stats.find((s) => s.id === id)).filter(
-    (s): s is NonNullable<typeof s> => Boolean(s),
-  );
+  const figures = [
+    ...FIGURE_IDS.map((id) => EVENT_CONFIG.stats.find((s) => s.id === id))
+      .filter((s): s is NonNullable<typeof s> => Boolean(s))
+      .map((s) => ({ id: s.id, value: s.value === null ? s.displayFallback : `${s.value}${s.suffix ?? ''}`, label: s.label })),
+    { id: 'tracks', value: String(COMPETITION_TRACKS.length), label: 'Venture Tracks (2027)' },
+  ];
 
   return (
     <section aria-labelledby="about-heading" className="panel">
@@ -24,7 +28,7 @@ export function AboutEditorialSection() {
           {figures.map((stat) => (
             <div key={stat.id} className="pt-6 sm:pt-8 pb-2 sm:pr-8 sm:[&:not(:first-child)]:pl-8 sm:[&:not(:first-child)]:border-l border-[var(--rule)]">
               <dd className="m-0 tabular font-semibold leading-none tracking-[-0.03em]" style={{ fontSize: 'clamp(2.25rem, 4vw, 3.25rem)' }}>
-                {stat.value === null ? stat.displayFallback : `${stat.value}${stat.suffix ?? ''}`}
+                {stat.value}
               </dd>
               <dt className="mt-3 text-[15px] text-[var(--muted)]">{stat.label}</dt>
             </div>

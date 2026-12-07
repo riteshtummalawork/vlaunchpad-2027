@@ -123,6 +123,8 @@ Existing hex values only. Use token names; never hard-code hex in components (of
   - 2026-12-07 (pass 4, owner asked to declutter): five items only: **About▾** (About V-LaunchPad, Organisers, FAQs, Contact), **Competition▾** (tracks, eligibility, prizes, team portal, verification desk), **Schedule**, **Speakers**, **Editions**. Portal, Sponsors, Team, Contact, Mentors and Gallery left the top bar; Sponsors, Team, Mentors and Gallery are reached from the footer, Portal and Contact from the dropdowns.
   - 2026-12-07 (pass 4): the bar uses the full width: V-LaunchPad logo at the left, the five items spread evenly (`flex-1 justify-evenly`) across the middle, the VIT-AP logo and Register together at the right. Link text 15px. The mobile drawer reads the same list.
   - 2026-12-07 (pass 5, owner: "break the justification", chose edge to edge): the five items use `justify-between`: the first starts 24px after the V-LaunchPad logo and the last ends 24px before the VIT-AP logo.
+  - 2026-12-08 (pass 6, owner: "edge to edge still not followed", confirmed full screen width): the bar no longer sits in the 1240px column. It runs the full screen width, 40px from each edge at ≥ 1280px (`--gutter` below). The links keep `justify-between` with 48px clear of both logos.
+  - 2026-12-08 (pass 6, owner: "separate the jointness between VIT-AP University and Register Now"): the right cluster is the VIT-AP logo, a 1px × 32px `--rule-strong` divider, a **Sign in** text link (15px, ink; **Dashboard** when signed in) and Register, with 32px gaps. The mobile drawer shows Sign in / Dashboard as a ghost button above Register.
 
 ### 5.2 Buttons and links
 - `.btn` is 48px tall, 6px radius, 600 weight, padding 0 22px, `white-space: nowrap`.
@@ -154,7 +156,7 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 - A tag on a card is a small `.chip`: 13px, 6px radius, 1px outline, sentence case.
 
 ### 5.6 Figures (stats, countdown)
-- **About figures (pass 4):** one row of three figures under the About title, spread across the full width with 1px `--rule` dividers: editions completed, 2026 teams, 2027 prize pool (picked by id from `EVENT_CONFIG.stats`). `clamp(36px, 4vw, 52px)`, tabular, label 15px muted. The charcoal stats band is retired from the homepage. The countdown has its own band (§5.10).
+- **About figures (pass 4, official-only since pass 6):** one row of three figures under the About title, spread across the full width with 1px `--rule` dividers: **5** editions completed, **600+** 5th-edition teams (both from `EVENT_CONFIG.stats`) and **5** venture tracks (counted from `COMPETITION_TRACKS`). Only official figures on the homepage: anything marked proposed or subject to confirmation (such as the prize pool) stays on its inner page. `clamp(36px, 4vw, 52px)`, tabular, label 15px muted. The countdown has its own band (§5.10).
 
 ### 5.7 Lists (type-led, replaces card grids)
 - **Editions (pass 4):** one strip of six years across the full width (3×2 on phones), 2022 → 2027: the year (22px, tabular) and the edition label (13px, muted); 2027 in crimson as "upcoming". Titles live on `/previous-editions`.
@@ -199,7 +201,12 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
 - **Radii:** cards and panels use `rounded-[var(--radius-md)]` (6px); no `rounded-xl/2xl/3xl`.
 - No ALL-CAPS labels; nothing larger than the h1 except the homepage hero.
 - Register, Portal and Admin: class names only; handlers and data flow are off limits (§0.5).
-- Known follow-up: many inner-page cards still have a 1px border (§4 says cards have none) and some use crimson code labels ("TRK-01", "Phase 01"); both are left for a later pass with the owner.
+- **Status (pass 6):** done for every page: header, padding, weights, arrows, radii, casing. Still open: many inner-page cards keep a 1px border (§4 says cards have none) and some use crimson code labels ("TRK-01", "Phase 01"); left for a pass with the owner.
+
+### 5.13 Sign in (demo, pass 6)
+- **Placeholder auth.** At the owner's request sign-in uses two hardcoded demo accounts in `src/config/demoAuth.ts` (participant and organiser). They ship in the client bundle and are readable by anyone: never put a real password there, and replace them with the Supabase sign-in (already wired in `AuthPanel.tsx`) before launch. The Supabase `AuthProvider` is untouched; the demo uses its own `DemoAuthProvider` (`src/contexts/DemoAuthContext.tsx`) with the session in `localStorage` (`vlp-demo-session`).
+- **`/sign-in`:** `PageHeader` ("Sign in"), then one form at most 420px wide: Email and Password labels above 48px inputs, a primary "Sign in" button. Error under the form, in crimson, announced (`role="alert"`): "That email and password don't match a team account. Check both and try again." Inputs get `aria-invalid` and `aria-describedby`. The demo accounts are listed under the form **only in development** (`import.meta.env.DEV`). Signed-in visitors go straight to the dashboard.
+- **`/dashboard`:** signed-out visitors go to `/sign-in`. `PageHeader` "Welcome, {name}" with role and team. Two ruled rows (next stage, summit date and venue) from the data files, then text links (pitch deck upload, schedule; organisers also get the verification desk), then a ghost "Sign out" button that returns home.
 
 ## 6. Images
 
@@ -271,6 +278,7 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
 | 3 | Flush sections, modest VIT-AP-style sizes, flip countdown, speaker photo cards, gallery carousel and viewer (homepage, Track A) | Done 2026-12-07 |
 | 4 | Declutter: homepage 11 → 9 sections, About + figures, journey timeline, why-participate icon grid, editions strip, gallery marquee, five-item full-width nav | Done 2026-12-07 |
 | 5 | Nav edge to edge, hero logos removed (kept in data), expand-in-place details, inner pages in line | Done 2026-12-07 |
+| 6 | Official-only figures, full-width nav, VIT-AP and Register separated, demo sign-in and dashboard | Done 2026-12-08 |
 | 3b | Inner pages: remaining card borders and code labels | Open (see §5.12) |
 | 4 | YC-inspired structure (edition outcomes, participant quotes, jury grid) | Parked; needs the owner's OK |
 
@@ -304,3 +312,7 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
   - Hero host logos removed; kept in `src/data/hostLogos.ts` (§5.3).
   - Journey and why-participate expand in place on hover, focus or tap, with the interaction rules (§5.7, §8).
   - Inner pages: new `PageHeader`, section padding on `--section-y`, weights capped at 600–700, appended arrows removed, card radii 6px, one ALL-CAPS label and two oversized headings fixed (§5.12).
+- **2026-12-08, pass 6** (owner: figures "need to be official"; "separate the jointness between VIT-AP University and Register Now"; "edge to edge still not followed"; "begin working on sign in, hardcode creds for now"):
+  - About figures: prize pool replaced by the venture-track count; official-only rule (§5.6).
+  - Nav runs the full screen width; divider and Sign in / Dashboard link between the VIT-AP logo and Register (§5.1).
+  - Demo sign-in and dashboard with placeholder credentials and their rules (§5.13). Inner-page status updated (§5.12).

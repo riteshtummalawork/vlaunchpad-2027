@@ -3,8 +3,10 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { PRIMARY_NAV, type NavItem } from '@/data/navigation';
 import { RegistrationButton } from '@/components/ui/RegistrationButton';
+import { useDemoAuth } from '@/contexts/DemoAuthContext';
 
 export function Navbar() {
+  const { account } = useDemoAuth();
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -94,7 +96,8 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className="container-editorial h-[77px] flex items-center justify-between gap-2">
+      {/* DESIGN.md §5.1 (pass 6): the bar runs the full screen width, 40px from each edge on desktop. */}
+      <div className="w-full px-[var(--gutter)] xl:px-10 h-[77px] flex items-center justify-between gap-2">
         <NavLink
           to="/"
           aria-label="V-LaunchPad 2027 Home"
@@ -109,7 +112,7 @@ export function Navbar() {
           />
         </NavLink>
         {/* DESIGN.md §5.1 (pass 4): five items run edge to edge between the two logos (justify-between). */}
-        <nav aria-label="Primary Navigation" className="hidden xl:flex flex-1 items-center justify-between px-4">
+        <nav aria-label="Primary Navigation" className="hidden xl:flex flex-1 items-center justify-between px-10">
           {PRIMARY_NAV.map((item) => {
             if (item.id === 'home') return null;
             if (!item.children) {
@@ -196,7 +199,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden xl:flex items-center gap-5 shrink-0">
+        <div className="hidden xl:flex items-center gap-8 shrink-0">
           <a
             href="https://vitap.ac.in"
             target="_blank"
@@ -212,6 +215,14 @@ export function Navbar() {
               className="h-8 w-auto object-contain"
             />
           </a>
+          {/* The university and the action read as two things (pass 6). */}
+          <span aria-hidden="true" className="h-8 w-px bg-[var(--rule-strong)]" />
+          <NavLink
+            to={account ? '/dashboard' : '/sign-in'}
+            className="touch-target inline-flex items-center text-[15px] font-medium text-[var(--ink)] hover:underline underline-offset-4"
+          >
+            {account ? 'Dashboard' : 'Sign in'}
+          </NavLink>
           <RegistrationButton size="sm" compact />
         </div>
         <NavLink
@@ -324,7 +335,14 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="container-editorial py-6 border-t border-[var(--border-light)]">
+          <div className="container-editorial py-6 border-t border-[var(--border-light)] flex flex-col gap-3">
+            <NavLink
+              to={account ? '/dashboard' : '/sign-in'}
+              onClick={() => setMobileOpen(false)}
+              className="btn btn-ghost w-full"
+            >
+              {account ? 'Dashboard' : 'Sign in'}
+            </NavLink>
             <RegistrationButton size="lg" className="w-full" />
           </div>
         </div>

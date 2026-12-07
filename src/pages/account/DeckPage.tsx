@@ -6,13 +6,15 @@ import { AccountHeading } from '@/components/account/AccountLayout';
 import { useDemoAuth } from '@/contexts/DemoAuthContext';
 import { formatBytes, useDemoDeck } from '@/hooks/useDemoDeck';
 import { validateDeckFile } from '@/services/launchpadDb';
-import { PITCH_DECK_DEADLINE } from '@/data/demoTeam';
+import { DEMO_TEAM_ID, PITCH_DECK_DEADLINE } from '@/data/demoTeam';
+import { useDemoRegistrations } from '@/hooks/useDemoRegistrations';
 
 /** DESIGN.md §5.14: upload, replace or remove the team's pitch deck (demo keeps only the file details). */
 export default function AccountDeckPage() {
   usePageMeta({ title: 'Pitch deck', description: 'Upload your team’s pitch deck.', path: '/dashboard/deck' });
   const { account } = useDemoAuth();
   const { deck, save, remove } = useDemoDeck();
+  const checked = useDemoRegistrations().rows.find((r) => r.id === DEMO_TEAM_ID)?.pitch_deck_verified ?? false;
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
@@ -60,7 +62,7 @@ export default function AccountDeckPage() {
             <p className="text-[15px] font-semibold break-all">{deck.name}</p>
             <p className="text-sm text-[var(--muted)]">
               {formatBytes(deck.size)}, uploaded{' '}
-              {new Date(deck.uploadedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}. Waiting for review.
+              {new Date(deck.uploadedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}. {checked ? 'Checked by the organising team.' : 'Waiting for review.'}
             </p>
           </div>
           <div className="flex gap-3">

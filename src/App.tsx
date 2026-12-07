@@ -29,6 +29,7 @@ const SignInPage = lazy(() => import('@/pages/SignInPage'));
 const OverviewPage = lazy(() => import('@/pages/account/OverviewPage'));
 const AccountTeamPage = lazy(() => import('@/pages/account/TeamPage'));
 const AccountDeckPage = lazy(() => import('@/pages/account/DeckPage'));
+const DeskPage = lazy(() => import('@/pages/account/DeskPage'));
 
 function RouteLoadingFallback() {
   return (
@@ -72,6 +73,7 @@ export default function App() {
                 <Route index element={<OverviewPage />} />
                 <Route path="team" element={<AccountTeamPage />} />
                 <Route path="deck" element={<AccountDeckPage />} />
+                <Route path="desk" element={<DeskPage />} />
               </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

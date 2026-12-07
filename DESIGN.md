@@ -214,8 +214,15 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
 - **Overview (`/dashboard`):** one stone panel with the single next action (upload the deck, or "Pitch deck received" once it's in), then ruled rows: application status (`VERIFICATION_LABELS`), shortlist progress (the three `SHORTLIST_LABELS` stages as a numbered list, since it is a real sequence: done = ink check, current = crimson, later = outlined) and the summit date and venue. Then text links to the schedule and FAQs.
 - **Team & venture (`/dashboard/team`):** read-only. Members as ruled rows (name, role and year, email), then the venture as label/value rows (track, category, venture, problem, solution). Changes go through the Contact page.
 - **Pitch deck (`/dashboard/deck`):** empty state is a dashed panel with "Choose file". Once uploaded: file icon, name, size, upload time, "Waiting for review", with Replace and Remove. Files are checked with `validateDeckFile()` from `launchpadDb.ts`, and its message shows in crimson (`role="alert"`). The deadline is January 23, 2027, from the journey data.
-- **Organiser:** Overview (summit, button to the verification desk) and a "Verification desk" menu link; team pages redirect to Overview.
-- **Demo data:** `src/data/demoTeam.ts` holds a made-up registration shaped like a real `registrations` row (every value says "Demo"), and `useDemoDeck` keeps only the deck's name, size and time in this browser. To go live, swap these for `getMyRegistration()` and `uploadTeamPitchDeck()`; the layouts need no change.
+- **Organiser:** Overview (a stone panel with the count of registrations to review and decks waiting, and a button to the desk, then the summit) and the Verification desk (§5.15); team pages redirect to Overview.
+- **Demo data:** `src/data/demoTeam.ts` holds made-up registrations (the team account's is id 1) shaped like a real `registrations` row (every value says "Demo"), and `useDemoDeck` keeps only the deck's name, size and time in this browser. To go live, swap these for `getMyRegistration()` and `uploadTeamPitchDeck()`; the layouts need no change.
+
+### 5.15 Verification desk in the signed-in area (pass 8)
+- **Where:** `/dashboard/desk`, organisers only (others go to Overview), in the side menu as "Verification desk". The live `/admin` desk is untouched (Supabase reviewer sign-in, backend rules) and stays at its own address until the demo is swapped for real data.
+- **Filters:** a row of status pills with counts (All, To review, Verified, Changes requested, Not eligible), 40px tall, full radius, ink when on (`aria-pressed`). Then a search field (team, code, venture, lead), a track menu and an "Export CSV" ghost button. A status line reads "Showing n of N teams." and announces saves.
+- **List:** one ruled row per team (name, code, track, category; status with a dot: outlined = to review, ink = verified, crimson = changes requested, muted = not eligible; a chevron). The row expands in place to its review panel, the same pattern as §5.7. Empty result: "No teams match these filters." with Clear filters.
+- **Review panel:** stone fill, two columns at ≥ 1024px. Left: venture, institution, lead, team size, problem, pitch deck, last reviewed. Right: Application (four radios), Pitch deck checked (disabled with no deck), Shortlist and Finale fee menus stacked, Note to the team, "Save decision". Choosing the finale shortlist with no fee shows "Finale teams owe the finale fee, so saving sets it to due." and saving applies it, as `reviewRegistrationAsAdmin()` does.
+- **Closed loop:** decisions on Demo Team show on the team's own pages: application status, the note under it, the current shortlist step ("Not Advanced" replaces the steps), and "Checked by the organising team" on the deck. Demo decisions live in this browser (`useDemoRegistrations`, key `vlp-demo-reviews`).
 
 ## 6. Images
 
@@ -289,6 +296,7 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
 | 5 | Nav edge to edge, hero logos removed (kept in data), expand-in-place details, inner pages in line | Done 2026-12-07 |
 | 6 | Official-only figures, full-width nav, VIT-AP and Register separated, demo sign-in and dashboard | Done 2026-12-08 |
 | 7 | Signed-in area: side menu, Overview, Team & venture, Pitch deck (demo data) | Done 2026-12-08 |
+| 8 | Verification desk inside the signed-in area (demo data, closed loop to the team pages) | Done 2026-12-08 |
 | 3b | Inner pages: remaining card borders and code labels | Open (see §5.12) |
 | 4 | YC-inspired structure (edition outcomes, participant quotes, jury grid) | Parked; needs the owner's OK |
 
@@ -327,3 +335,4 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
   - Nav runs the full screen width; divider and Sign in / Dashboard link between the VIT-AP logo and Register (§5.1).
   - Demo sign-in and dashboard with placeholder credentials and their rules (§5.13). Inner-page status updated (§5.12).
 - **2026-12-08, pass 7** (owner: "lets begin working on the signed in pages"; chose Overview, Team & venture and Pitch deck with a side menu): signed-in area with guarded nested routes, demo registration and deck, organiser view (§5.14). `/dashboard` placeholder from pass 6 replaced (§5.13).
+- **2026-12-08, pass 8** (owner: "verification desk could come into this layout too. work on that"): organiser desk at `/dashboard/desk` with filters, search, CSV export and expand-in-place review; organiser overview counts; team pages reflect decisions (§5.14, §5.15). `/admin` unchanged.

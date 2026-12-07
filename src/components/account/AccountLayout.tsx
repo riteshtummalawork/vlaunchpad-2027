@@ -21,7 +21,10 @@ export function AccountLayout() {
         { to: '/dashboard/team', label: 'Team & venture' },
         { to: '/dashboard/deck', label: 'Pitch deck' },
       ]
-    : [{ to: '/dashboard', label: 'Overview', end: true }];
+    : [
+        { to: '/dashboard', label: 'Overview', end: true },
+        { to: '/dashboard/desk', label: 'Verification desk' },
+      ];
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `shrink-0 inline-flex items-center min-h-[44px] px-3 rounded-[var(--radius-md)] text-[15px] transition-colors ${
@@ -49,13 +52,6 @@ export function AccountLayout() {
                   </NavLink>
                 </li>
               ))}
-              {!isTeam && (
-                <li>
-                  <NavLink to="/admin" className={linkClass}>
-                    Verification desk
-                  </NavLink>
-                </li>
-              )}
             </ul>
           </nav>
           <button

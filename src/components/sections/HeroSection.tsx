@@ -8,7 +8,7 @@ export function HeroSection() {
   const reducedMotion = useReducedMotionPreference();
 
   return (
-    <section className="panel relative isolate h-[82svh] min-h-[560px] md:h-[min(88svh,860px)] text-[var(--on-dark)]">
+    <section className="relative isolate h-[78svh] min-h-[540px] md:h-[min(82svh,780px)] text-[var(--on-dark)]">
       <picture className="absolute inset-0 -z-10">
         <source srcSet="/assets/graphics/vitap-campus.webp" type="image/webp" />
         <img
@@ -27,7 +27,7 @@ export function HeroSection() {
         style={{ background: 'linear-gradient(to top, rgba(22,25,31,0.92) 0%, rgba(22,25,31,0.55) 38%, rgba(22,25,31,0) 68%)' }}
       />
 
-      <div className="h-full flex flex-col justify-between p-4 sm:p-6 md:p-10">
+      <div className="container-editorial h-full flex flex-col justify-between py-6 md:py-10">
         <div className="self-start inline-flex flex-wrap items-center gap-x-5 gap-y-2 bg-transparent">
           <img src="/assets/logos/vsb-hero-logo.png" alt="VIT-AP School of Business (VSB)" width={122} height={36} className="h-6 sm:h-8 w-auto" />
           <img src="/assets/logos/iiec-hero-logo.png" alt="IIEC, Innovation, Incubation and Entrepreneurship Cell" width={107} height={40} className="h-6 sm:h-8 w-auto" />

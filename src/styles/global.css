@@ -6,11 +6,11 @@
 @theme {
   --radius-xs: 4px;
   --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 24px;
-  --radius-3xl: 24px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
   --shadow-2xs: 0 0 #0000;
   --shadow-xs: 0 0 #0000;
   --shadow-sm: 0 0 #0000;
@@ -34,7 +34,7 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     overflow-x: clip;
-    background-color: var(--sand);
+    background-color: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
   }
@@ -43,7 +43,7 @@
     margin: 0;
     min-height: 100dvh;
     overflow-x: clip;
-    background-color: var(--sand);
+    background-color: var(--paper);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
@@ -124,33 +124,36 @@
 .display {
   font-size: var(--text-hero);
   font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.92;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
 }
 .h2 {
   font-size: var(--text-h2);
   font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
 }
+/* Retired in pass 3: kept as an alias of .h2 so older markup doesn't break (DESIGN.md §3). */
 .poster {
-  font-size: var(--text-poster);
+  font-size: var(--text-h2);
   font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 0.9;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 .list-line {
   font-size: var(--text-list);
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
 }
 .h3 {
   font-size: var(--text-h3);
   font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 .lead {
   font-size: var(--text-body-lg);
@@ -169,22 +172,25 @@
   padding-block: clamp(56px, 7vw, 104px);
 }
 
-/* Panels: rounded sections inset on the sand page (DESIGN.md §4). */
+/* Sections: flush, full width, alternating paper/white with a hairline between (DESIGN.md §4). */
 .panel-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--frame);
-  padding: var(--frame);
 }
 .panel {
-  border-radius: var(--radius-panel);
+  border-radius: 0;
   background: var(--paper);
   color: var(--ink);
-  overflow: hidden;
+  border-top: 1px solid var(--rule);
 }
-.panel-dark {
+.panel:nth-child(even) {
+  background: var(--white);
+}
+.panel-dark,
+.panel.panel-dark {
   background: var(--charcoal);
   color: var(--on-dark);
+  border-top-color: var(--charcoal);
 }
 /* Shares the header's content edge: same max width and gutter as .container-editorial (DESIGN.md §4). */
 .panel-inner {
@@ -192,7 +198,7 @@
   max-width: var(--container-max);
   margin-inline: auto;
   padding-inline: var(--gutter);
-  padding-block: clamp(40px, 6vw, 96px);
+  padding-block: var(--section-y);
 }
 
 .card {

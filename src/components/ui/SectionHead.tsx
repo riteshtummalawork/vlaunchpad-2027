@@ -11,33 +11,21 @@ interface SectionHeadProps {
 }
 
 /**
- * DESIGN.md §5.4: poster-scale heading across the full width.
- * With an intro: one row under the heading, intro left and action pushed right.
- * Without an intro: the action sits at the right end of the heading's last line.
+ * DESIGN.md §5.4: title (h2 scale) with its intro under it on the left; actions on the right,
+ * aligned to the bottom of that block. On phones: title, intro, then actions.
  */
 export function SectionHead({ title, intro, actions, id, dark = false }: SectionHeadProps) {
-  const heading = (
-    <h2 id={id} className="poster max-w-[16ch]">
-      {title}
-    </h2>
-  );
-
-  if (!intro) {
-    return (
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-10 md:pb-14">
-        {heading}
-        {actions && <div className="flex flex-wrap gap-3 shrink-0 md:pb-2">{actions}</div>}
-      </div>
-    );
-  }
-
   return (
-    <div className="flex flex-col gap-6 md:gap-8 pb-10 md:pb-14">
-      {heading}
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
-        <div className={`max-w-[46ch] ${dark ? 'text-[var(--on-dark-muted)]' : 'text-[var(--muted)]'}`}>{intro}</div>
-        {actions && <div className="flex flex-wrap gap-3 shrink-0">{actions}</div>}
+    <div className="pb-8 md:pb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 sm:gap-8">
+      <div>
+        <h2 id={id} className="h2 max-w-[24ch]">
+          {title}
+        </h2>
+        {intro && (
+          <div className={`mt-4 max-w-[60ch] ${dark ? 'text-[var(--on-dark-muted)]' : 'text-[var(--muted)]'}`}>{intro}</div>
+        )}
       </div>
+      {actions && <div className="flex flex-wrap gap-3 shrink-0">{actions}</div>}
     </div>
   );
 }

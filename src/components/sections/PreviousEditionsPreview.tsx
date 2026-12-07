@@ -24,9 +24,9 @@ export function PreviousEditionsPreview() {
             <li key={row.key} className="border-b border-[var(--rule)]">
               <Link
                 to={row.upcoming ? '/previous-editions#edition-2027' : '/previous-editions'}
-                className="grid grid-cols-[6rem_1fr] sm:grid-cols-[12rem_1fr_auto] items-baseline gap-x-6 gap-y-1 py-5 sm:py-6 hover:bg-[var(--stone)] rounded-[var(--radius-md)] px-2 -mx-2 transition-colors duration-150"
+                className="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[7rem_1fr_auto] items-baseline gap-x-6 gap-y-1 py-4 sm:py-5 hover:bg-[var(--stone)] rounded-[var(--radius-md)] px-2 -mx-2 transition-colors duration-150"
               >
-                <span className={`tabular font-semibold tracking-[-0.03em] text-4xl sm:text-6xl leading-none ${row.upcoming ? 'text-[var(--accent)]' : ''}`}>
+                <span className={`tabular font-semibold tracking-[-0.03em] text-2xl sm:text-3xl leading-none ${row.upcoming ? 'text-[var(--accent)]' : ''}`}>
                   {row.year}
                 </span>
                 <span className="list-line">{row.title}</span>

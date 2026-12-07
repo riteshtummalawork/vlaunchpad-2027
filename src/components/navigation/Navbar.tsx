@@ -67,8 +67,8 @@ export function Navbar() {
     <>
       <header
         ref={navRef}
-        className={`fixed top-0 inset-x-0 z-50 flex flex-col bg-[var(--sand)] border-b transition-colors duration-200 ${
-          scrolled ? 'border-[var(--rule-strong)]' : 'border-transparent'
+        className={`fixed top-0 inset-x-0 z-50 flex flex-col bg-[var(--paper)] border-b transition-colors duration-200 ${
+          scrolled ? 'border-[var(--rule-strong)]' : 'border-[var(--rule)]'
         }`}
       >
       <div
@@ -94,8 +94,8 @@ export function Navbar() {
         </div>
       </div>
 
-      <div className="w-full max-w-[1380px] mx-auto px-[var(--gutter)] h-[77px] flex items-center justify-between gap-2 2xl:gap-4">
-        <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-0 2xl:gap-0.5 shrink-0">
+      <div className="container-editorial h-[77px] flex items-center justify-between gap-2">
+        <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-0 shrink-0">
           {PRIMARY_NAV.map((item) => {
             if (item.id === 'home') {
               return (
@@ -103,14 +103,14 @@ export function Navbar() {
                   key={item.id}
                   to={item.to || '/'}
                   aria-label="V-LaunchPad 2027 Home"
-                  className="touch-target inline-flex items-center pr-2 2xl:pr-3 mr-1 rounded-md transition-opacity hover:opacity-85 shrink-0"
+                  className="touch-target inline-flex items-center pr-2 mr-1 rounded-md transition-opacity hover:opacity-85 shrink-0"
                 >
                   <img
                     src="/assets/logos/vlaunchpad-nav-logo.png"
                     alt="V-LaunchPad 2027"
                     width={88}
                     height={45}
-                    className="h-10 2xl:h-11 w-auto object-contain"
+                    className="h-10 w-auto object-contain"
                   />
                 </NavLink>
               );
@@ -121,7 +121,7 @@ export function Navbar() {
                   key={item.id}
                   to={item.to || '/'}
                   className={({ isActive }) =>
-                    `touch-target inline-flex items-center px-2 2xl:px-3 py-2.5 text-[14px] 2xl:text-[15px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                    `touch-target inline-flex items-center px-2 py-2.5 text-[14px] font-medium rounded-md transition-colors whitespace-nowrap ${
                       isActive
                         ? 'text-[var(--brand-accent)] bg-[var(--brand-accent-soft)] font-semibold'
                         : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
@@ -149,7 +149,7 @@ export function Navbar() {
                   aria-haspopup="menu"
                   aria-controls={`dropdown-${item.id}`}
                   onClick={() => setOpenDropdown((cur) => (cur === item.id ? null : item.id))}
-                  className={`touch-target inline-flex items-center gap-1 2xl:gap-1.5 px-2 2xl:px-3 py-2.5 text-[14px] 2xl:text-[15px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                  className={`touch-target inline-flex items-center gap-1 px-2 py-2.5 text-[14px] font-medium rounded-md transition-colors whitespace-nowrap ${
                     active || isOpen
                       ? 'text-[var(--brand-accent)] bg-[var(--brand-accent-soft)] font-semibold'
                       : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
@@ -157,7 +157,7 @@ export function Navbar() {
                 >
                   <span>{item.label}</span>
                   <ChevronDown
-                    className={`w-3.5 2xl:w-4 h-3.5 2xl:h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
                     aria-hidden="true"
                   />
                 </button>
@@ -199,7 +199,7 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden xl:flex flex-1 items-center justify-center px-2 2xl:px-4 shrink-0">
+        <div className="hidden xl:flex flex-1 items-center justify-center px-2 shrink-0">
           <a
             href="https://vitap.ac.in"
             target="_blank"
@@ -212,7 +212,7 @@ export function Navbar() {
               alt="VIT-AP University"
               width={154}
               height={42}
-              className="h-9 2xl:h-10 w-auto object-contain"
+              className="h-8 w-auto object-contain"
             />
           </a>
         </div>

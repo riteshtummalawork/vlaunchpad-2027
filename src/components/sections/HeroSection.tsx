@@ -10,6 +10,7 @@ import {
 } from 'framer-motion';
 import { EVENT_CONFIG } from '@/data/event';
 import { LINKS_CONFIG } from '@/data/links';
+import { COMPETITION_TRACKS } from '@/data/competition';
 import { HOST_LOGOS } from '@/data/hostLogos';
 import { HERO_IMAGES, type HeroImage } from '@/data/heroImages';
 import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
@@ -118,12 +119,10 @@ function RollingColumn({
 function ButtonCard({
   to,
   title,
-  detail,
   tone,
 }: {
   to: string;
   title: string;
-  detail: string;
   tone: 'crimson' | 'light';
 }) {
   const toneClass =
@@ -136,9 +135,6 @@ function ButtonCard({
       className={`block rounded-[var(--radius-md)] px-5 py-4 sm:px-6 sm:py-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--white)] ${toneClass}`}
     >
       <span className="block text-lg font-semibold leading-tight">{title}</span>
-      <span className={`mt-1 block text-sm ${tone === 'crimson' ? 'text-white/80' : 'text-[var(--muted)]'}`}>
-        {detail}
-      </span>
     </Link>
   );
 }
@@ -199,21 +195,20 @@ export function HeroSection() {
           >
             <span className="whitespace-nowrap">V-LaunchPad</span> 2027
           </motion.h1>
-          <p className="lead max-w-[44ch] text-[var(--on-dark)]">
-            {EVENT_CONFIG.tagline}. {dates}, {EVENT_CONFIG.venue.name}.
+          <p className="lead max-w-[40ch] text-[var(--on-dark)]">
+            Pitch your venture in one of {COMPETITION_TRACKS.length} tracks at VIT-AP University,{' '}
+            {EVENT_CONFIG.venue.city}. <span className="whitespace-nowrap">{dates}.</span>
           </p>
           <div className="grid gap-3 sm:grid-cols-2 sm:max-w-[620px]">
             <ButtonCard
               to="/register"
               tone="crimson"
               title={isOpen ? ctaLabel : closedLabel}
-              detail="Enter your team for the 2027 edition"
             />
             <ButtonCard
               to="/about"
               tone="light"
               title="Explore V-LaunchPad"
-              detail="Tracks, schedule, prizes and past editions"
             />
           </div>
         </div>

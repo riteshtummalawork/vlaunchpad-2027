@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { EVENT_CONFIG } from '@/data/event';
 import { FOOTER_COLUMNS } from '@/data/navigation';
 import { LINKS_CONFIG } from '@/data/links';
@@ -35,23 +36,6 @@ export function Footer() {
               <p className="mt-3 text-sm leading-relaxed text-[var(--on-dark-muted)] max-w-[30ch]">
                 {EVENT_CONFIG.subtitle}
               </p>
-              {channels.length > 0 && (
-                <ul className="mt-5 flex flex-wrap gap-2.5 list-none p-0 m-0">
-                  {channels.map((channel) => (
-                    <li key={channel.id}>
-                      <a
-                        href={channel.safeUrl!}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center min-h-[36px] px-3 rounded-[var(--radius-sm)] border border-[var(--border-footer)] text-xs font-medium text-[var(--on-dark-muted)] hover:text-[var(--on-dark)] hover:border-[var(--on-dark-muted)] transition-colors"
-                      >
-                        {channel.label}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </div>
 
             {FOOTER_COLUMNS.map((col) => (
@@ -98,7 +82,21 @@ export function Footer() {
           <p>
             © {EVENT_CONFIG.year} V-LaunchPad, {EVENT_CONFIG.organisers.host}
           </p>
-          <div className="flex items-center gap-6">
+          {/* The site links sit here, clear of the watermark behind the columns (owner, 2026-12-08). */}
+          <div className="flex flex-wrap items-center gap-x-6">
+            {channels.map((channel) => (
+              <a
+                key={channel.id}
+                href={channel.safeUrl!}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 min-h-[44px] hover:text-[var(--on-dark)]"
+              >
+                {channel.label}
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
             <Link to="/privacy" className="inline-flex items-center min-h-[44px] hover:text-[var(--on-dark)]">
               Privacy policy
             </Link>

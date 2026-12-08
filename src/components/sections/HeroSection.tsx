@@ -1,6 +1,14 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import {
+  animate,
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useScroll,
+  useVelocity,
+  type MotionValue,
+} from 'framer-motion';
 import { EVENT_CONFIG } from '@/data/event';
 import { LINKS_CONFIG } from '@/data/links';
 import { HOST_LOGOS } from '@/data/hostLogos';
@@ -8,21 +16,34 @@ import { HERO_IMAGES, type HeroImage } from '@/data/heroImages';
 import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
 
 /**
- * DESIGN.md §5.3 (2026-12-08 rework, owner's sketch): nine photos roll in three columns behind
- * the white title; the host logos stand in a white column on the right; two button cards.
- * The columns loop on their own (alternating up and down, different speeds) and also drift at
- * different rates as the page scrolls, after vs-goods.store. Reduced motion: a still 3×3 grid.
+ * DESIGN.md §5.3 (2026-12-08 rework, owner's sketch): nine photos in a 3×3 field behind the
+ * white title; host logos in a white column on the right; two button cards.
+ * Motion, after vs-goods.store:
+ * - On load the three columns race upward like film through a gate, then ease to a cruise.
+ * - While cruising, the columns roll in alternating directions.
+ * - Scrolling the page pushes each column along its own direction (so neighbours shear apart),
+ *   and fast scrolling briefly speeds the roll up.
+ * Reduced motion: a still 3×3 grid.
  */
 
-const COLUMNS: { images: HeroImage[]; direction: 1 | -1; seconds: number; drift: number }[] = [
-  { images: HERO_IMAGES.slice(0, 3), direction: -1, seconds: 34, drift: -90 },
-  { images: HERO_IMAGES.slice(3, 6), direction: 1, seconds: 42, drift: -40 },
-  { images: HERO_IMAGES.slice(6, 9), direction: -1, seconds: 38, drift: -140 },
+/** Gap between tiles and around the field, in px. Tiles are sized so three fill the height. */
+const GAP = 10;
+
+const COLUMNS: { images: HeroImage[]; direction: 1 | -1; speed: number }[] = [
+  { images: HERO_IMAGES.slice(0, 3), direction: -1, speed: 26 },
+  { images: HERO_IMAGES.slice(3, 6), direction: 1, speed: 20 },
+  { images: HERO_IMAGES.slice(6, 9), direction: -1, speed: 32 },
 ];
+
+/** How far the page scroll moves the columns (px of column travel per px scrolled). */
+const SCROLL_PUSH = 0.55;
 
 function Tile({ image }: { image: HeroImage }) {
   return (
-    <div className="aspect-[3/5] sm:aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-md)] bg-[var(--charcoal)]">
+    <div
+      className="w-full shrink-0 overflow-hidden rounded-[var(--radius-md)] bg-[var(--charcoal)]"
+      style={{ height: `calc((100cqh - ${GAP * 4}px) / 3)` }}
+    >
       <img
         src={image.src}
         alt=""
@@ -35,32 +56,70 @@ function Tile({ image }: { image: HeroImage }) {
   );
 }
 
+function wrap(value: number, length: number) {
+  if (length <= 0) return 0;
+  return -(((-value % length) + length) % length);
+}
+
 function RollingColumn({
   column,
-  progress,
+  index,
+  scrollY,
+  scrollVelocity,
 }: {
   column: (typeof COLUMNS)[number];
-  progress: MotionValue<number>;
+  index: number;
+  scrollY: MotionValue<number>;
+  scrollVelocity: MotionValue<number>;
 }) {
-  const drift = useTransform(progress, [0, 1], [0, column.drift]);
-  // Two copies of the column, so moving by exactly half its height loops without a seam.
-  const loop = [...column.images, ...column.images];
-  const from = column.direction === -1 ? '0%' : '-50%';
-  const to = column.direction === -1 ? '-50%' : '0%';
+  const copyRef = useRef<HTMLDivElement>(null);
+  const copyHeight = useRef(0);
+  const travel = useRef(0);
+  const intro = useMotionValue(0);
+  const y = useMotionValue(0);
+
+  useEffect(() => {
+    const el = copyRef.current;
+    if (!el) return;
+    const measure = () => {
+      copyHeight.current = el.offsetHeight;
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    // Film-tape entrance: start two and a half reels below and spin up into place.
+    intro.set(el.offsetHeight * 2.5 + index * el.offsetHeight * 0.4);
+    const controls = animate(intro, 0, { duration: 1.6 + index * 0.15, ease: [0.16, 1, 0.3, 1] });
+    return () => {
+      ro.disconnect();
+      controls.stop();
+    };
+  }, [index, intro]);
+
+  useAnimationFrame((_, delta) => {
+    const boost = Math.min(Math.abs(scrollVelocity.get()) * 0.08, 400);
+    travel.current += column.direction * (column.speed + boost) * (delta / 1000);
+    const pushed = travel.current + column.direction * scrollY.get() * SCROLL_PUSH;
+    // Wrapped into one copy's height; the track holds three copies, so the field never shows a seam.
+    y.set(wrap(pushed + intro.get(), copyHeight.current));
+  });
+
+  const copy = (key: string, ref?: React.Ref<HTMLDivElement>) => (
+    <div key={key} ref={ref} className="flex flex-col" style={{ gap: GAP, paddingBottom: GAP }}>
+      {column.images.map((image) => (
+        <Tile key={`${key}-${image.id}`} image={image} />
+      ))}
+    </div>
+  );
 
   return (
-    <motion.div style={{ y: drift }} className="h-full">
-      <motion.div
-        initial={{ y: from }}
-        animate={{ y: to }}
-        transition={{ duration: column.seconds, ease: 'linear', repeat: Infinity }}
-        className="flex flex-col gap-2 sm:gap-3 pb-2 sm:pb-3"
-      >
-        {loop.map((image, i) => (
-          <Tile key={`${image.id}-${i}`} image={image} />
-        ))}
+    <div className="h-full overflow-hidden">
+      <motion.div style={{ y }} className="will-change-transform">
+        {copy('a', copyRef)}
+        {copy('b')}
+        {copy('c')}
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -95,7 +154,8 @@ function ButtonCard({
 export function HeroSection() {
   const reducedMotion = useReducedMotionPreference();
   const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
 
   const { isOpen, ctaLabel, closedLabel } = LINKS_CONFIG.registration;
   const dates = EVENT_CONFIG.eventDateDisplay.replace(/\s*\(.*\)$/, '');
@@ -106,17 +166,29 @@ export function HeroSection() {
       className="relative isolate grid bg-[var(--charcoal)] text-[var(--on-dark)] lg:grid-cols-[1fr_minmax(220px,22%)]"
     >
       <div className="relative isolate h-[78svh] min-h-[560px] overflow-hidden lg:h-[min(86svh,820px)]">
-        {/* Rolling photo field */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 grid grid-cols-3 gap-2 p-2 sm:gap-3 sm:p-3">
+        {/* Rolling photo field: 3×3 at rest, three tiles per column fill the height. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 grid grid-cols-3"
+          style={{ containerType: 'size', gap: GAP, padding: `${GAP}px ${GAP}px 0` }}
+        >
           {reducedMotion
             ? COLUMNS.map((column, c) => (
-                <div key={c} className="flex flex-col gap-2 sm:gap-3">
+                <div key={c} className="flex flex-col" style={{ gap: GAP }}>
                   {column.images.map((image) => (
                     <Tile key={image.id} image={image} />
                   ))}
                 </div>
               ))
-            : COLUMNS.map((column, c) => <RollingColumn key={c} column={column} progress={scrollYProgress} />)}
+            : COLUMNS.map((column, c) => (
+                <RollingColumn
+                  key={c}
+                  column={column}
+                  index={c}
+                  scrollY={scrollY}
+                  scrollVelocity={scrollVelocity}
+                />
+              ))}
         </div>
         {/* A flat dim plus the one allowed bottom fade, so white text reads on any photo. */}
         <div

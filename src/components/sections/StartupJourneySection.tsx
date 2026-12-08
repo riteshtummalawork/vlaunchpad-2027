@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, animate, motion, useMotionValue, type AnimationPlaybackControls } from 'framer-motion';
 import { Flag } from 'lucide-react';
 import { STARTUP_JOURNEY } from '@/data/competition';
 import { SectionHead } from '@/components/ui/SectionHead';
@@ -105,6 +105,11 @@ function DesktopJourney() {
   // Mirror of `selected` that is current inside event handlers.
   const selectedRef = useRef<number | null>(null);
   const moveId = useRef(0);
+  // The streak is driven imperatively so every move restarts it cleanly.
+  const streakScale = useMotionValue(0);
+  const streakOpacity = useMotionValue(0);
+  const streakRuns = useRef<AnimationPlaybackControls[]>([]);
+  useEffect(() => () => streakRuns.current.forEach((c) => c.stop()), []);
 
   const select = (idx: number) => {
     window.clearTimeout(hoverTimer.current);
@@ -116,6 +121,16 @@ function DesktopJourney() {
     if (current !== null) {
       moveId.current += 1;
       setMove({ from: current, to: idx, id: moveId.current });
+      if (!reducedMotion) {
+        const rush = rushSeconds(Math.abs(idx - current));
+        streakRuns.current.forEach((c) => c.stop());
+        streakScale.set(0);
+        streakOpacity.set(1);
+        streakRuns.current = [
+          animate(streakScale, 1, { duration: rush, ease: RUSH_EASE }),
+          animate(streakOpacity, 0, { duration: 0.45, ease: 'easeOut', delay: rush }),
+        ];
+      }
     }
     setSelected(idx);
   };
@@ -159,20 +174,14 @@ function DesktopJourney() {
         {/* The red rush: covers only the stretch being travelled, runs to the new stage, then fades. */}
         {move && !reducedMotion && (
           <motion.span
-            key={move.id}
             aria-hidden="true"
             className="absolute top-[12px] h-[3px] rounded-full bg-[var(--accent)]"
             style={{
               left: `calc(13px + ${Math.min(move.from, move.to)} * ((100% - 120px) / 6 + 24px))`,
               width: `calc(${Math.abs(move.to - move.from)} * ((100% - 120px) / 6 + 24px))`,
               transformOrigin: move.to > move.from ? 'left center' : 'right center',
-            }}
-            initial={{ scaleX: 0, opacity: 1 }}
-            animate={{ scaleX: [0, 1, 1], opacity: [1, 1, 0] }}
-            transition={{
-              duration: rushSeconds(Math.abs(move.to - move.from)) + 0.45,
-              times: [0, rushSeconds(Math.abs(move.to - move.from)) / (rushSeconds(Math.abs(move.to - move.from)) + 0.45), 1],
-              ease: [RUSH_EASE, 'easeOut'],
+              scaleX: streakScale,
+              opacity: streakOpacity,
             }}
           />
         )}

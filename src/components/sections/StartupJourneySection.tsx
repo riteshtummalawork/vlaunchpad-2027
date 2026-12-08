@@ -26,7 +26,7 @@ const HOVER_INTENT_MS = 90;
 const LEAVE_GRACE_MS = 140;
 /** The streak's travel: quick start, hard brake, longer for longer jumps. */
 const RUSH_EASE: [number, number, number, number] = [0.7, 0, 0.15, 1];
-const rushSeconds = (steps: number) => Math.min(0.32 + 0.12 * steps, 0.9);
+const rushSeconds = (steps: number) => Math.min(0.14 + 0.05 * steps, 0.32);
 
 /** Height of an element (callback ref), kept current with ResizeObserver. */
 function useMeasuredHeight<T extends HTMLElement>() {
@@ -76,7 +76,7 @@ function StageDot({
             reducedMotion
               ? { duration: 0 }
               : selected
-                ? { duration: 0.32, ease: [0.3, 0.9, 0.3, 1], delay: fillDelay }
+                ? { duration: 0.16, ease: [0.3, 0.9, 0.3, 1], delay: fillDelay }
                 : { duration: 0.2, ease: EASE }
           }
         />
@@ -201,7 +201,12 @@ function DesktopJourney() {
               tabIndex={isSelected || (selected === null && idx === 0) ? 0 : -1}
               onMouseEnter={() => {
                 window.clearTimeout(hoverTimer.current);
-                hoverTimer.current = window.setTimeout(() => select(idx), selected === null ? HOVER_INTENT_MS : 40);
+                if (selected === null) {
+                  hoverTimer.current = window.setTimeout(() => select(idx), HOVER_INTENT_MS);
+                } else {
+                  // Already open: switch at once.
+                  select(idx);
+                }
               }}
               onFocus={(event) => {
                 if (event.currentTarget.matches(':focus-visible')) select(idx);
@@ -214,7 +219,7 @@ function DesktopJourney() {
                 step={item.step}
                 selected={isSelected}
                 reducedMotion={reducedMotion}
-                fillDelay={jump === 0 ? 0 : rushSeconds(jump) * 0.8}
+                fillDelay={jump === 0 ? 0 : rushSeconds(jump) * 0.6}
               />
               <span className="block pr-2">
                 <span
@@ -243,7 +248,7 @@ function DesktopJourney() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: contentHeight === 'auto' ? 'auto' : contentHeight + 10, opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: EASE }}
+            transition={{ duration: 0.22, ease: EASE }}
             className="overflow-hidden"
             onMouseEnter={() => window.clearTimeout(hoverTimer.current)}
           >
@@ -262,14 +267,14 @@ function DesktopJourney() {
                   key={stage.step}
                   custom={direction}
                   variants={{
-                    enter: (dir: number) => ({ opacity: 0, x: dir * 24 }),
+                    enter: (dir: number) => ({ opacity: 0, x: dir * 10 }),
                     center: { opacity: 1, x: 0 },
-                    exit: (dir: number) => ({ opacity: 0, x: dir * -24 }),
+                    exit: (dir: number) => ({ opacity: 0, x: dir * -10 }),
                   }}
                   initial="enter"
                   animate="center"
                   exit="exit"
-                  transition={{ duration: 0.3, ease: EASE }}
+                  transition={{ duration: 0.14, ease: EASE }}
                   className="grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 p-8 xl:p-10"
                 >
                   <div>

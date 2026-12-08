@@ -755,7 +755,7 @@ export default function RegisterPage() {
                 Round 1 Online Screening
               </h3>
               <p className="text-sm text-[var(--text-dark-muted)] leading-relaxed">
-                Wadhwani-trained VIT-AP faculty evaluate submitted decks to shortlist Top 80 ventures for Round 2 mentorship and pitching.
+                VIT-AP entrepreneurship faculty evaluate submitted decks to shortlist Top 80 ventures for Round 2 mentorship and pitching.
               </p>
             </div>
             <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-white)] p-6">

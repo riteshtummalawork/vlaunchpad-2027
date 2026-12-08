@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { EVENT_CONFIG } from '@/data/event';
 import { COMPETITION_TRACKS } from '@/data/competition';
+import { CountUp } from '@/components/ui/CountUp';
 
 /* DESIGN.md §5.6: official figures only (no "proposed" values). Two from the stats data, one counted from the tracks. */
 const FIGURE_IDS = ['editions-completed', 'edition5-registrations'];
@@ -28,7 +29,7 @@ export function AboutEditorialSection() {
           {figures.map((stat) => (
             <div key={stat.id} className="pt-6 sm:pt-8 pb-2 sm:pr-8 sm:[&:not(:first-child)]:pl-8 sm:[&:not(:first-child)]:border-l border-[var(--rule)]">
               <dd className="m-0 tabular font-semibold leading-none tracking-[-0.03em]" style={{ fontSize: 'clamp(2.25rem, 4vw, 3.25rem)' }}>
-                {stat.value}
+                <CountUp value={stat.value} />
               </dd>
               <dt className="mt-3 text-[15px] text-[var(--muted)]">{stat.label}</dt>
             </div>

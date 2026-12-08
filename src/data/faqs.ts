@@ -51,7 +51,7 @@ export const FAQS_CONFIG: {
       category: 'Competition & Tracks',
       question: 'How does shortlisting and Finale evaluation work?',
       answer:
-        'Round 1 shortlisting (Top 80 teams) is conducted by entrepreneurship faculty trained by the Wadhwani Foundation. Virtual final shortlisting by external jury across the 5 tracks selects Top 40 Ideation teams (8 per track) and 20 Start-up Pitching & Expo teams. On March 18, prototypes are showcased in SAC Building while jury pitches run in IIEC and AB1 Board Room.',
+        'Round 1 shortlisting (Top 80 teams) is conducted by VIT-AP entrepreneurship faculty. Virtual final shortlisting by external jury across the 5 tracks selects Top 40 Ideation teams (8 per track) and 20 Start-up Pitching & Expo teams. On March 18, prototypes are showcased in SAC Building while jury pitches run in IIEC and AB1 Board Room.',
     },
     {
       id: 'faq-prizes',

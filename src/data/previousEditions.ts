@@ -146,7 +146,7 @@ export const SIXTH_EDITION_HIGHLIGHT: EditionRecord = {
     'A two-day national flagship edition featuring VC-led master classes (Jan 16 & Feb 13), Top 40 Ideation finalists, 20 Start-up Pitching teams, 30 industry stalls, and Rs. 2,55,000 in proposed prize money.',
   highlights: [
     'Five themes with 30 specialized sub-themes covering Social Impact, HealthTech, AgriTech, Deep Tech, and Consumer Tech.',
-    'Zero initial registration fee; Top 80 screened by Wadhwani-trained faculty ahead of Top 40 Ideation & 20 Startup final selection.',
+    'Zero initial registration fee; Top 80 screened by VIT-AP entrepreneurship faculty ahead of Top 40 Ideation & 20 Startup final selection.',
     'Bus / 3-Tier AC train travel reimbursement and hostel stay for outstation finale participants.',
   ],
   verifiedStats: [

@@ -53,11 +53,11 @@ export const STARTUP_JOURNEY: JourneyStage[] = [
   {
     step: 3,
     code: 'STAGE 03',
-    title: 'First Shortlisting (Wadhwani Faculty)',
+    title: 'First Shortlisting',
     phase: 'VALIDATE',
     dateStatus: 'February 6, 2027',
     summary:
-      'First round of internal screening conducted by entrepreneurship faculty trained by Wadhwani Foundation; a total of 80 teams advance to Round 2.',
+      'First round of internal screening conducted by VIT-AP entrepreneurship faculty; a total of 80 teams advance to Round 2.',
     deliverable: 'Top 80 Round-2 Shortlist',
   },
   {
@@ -194,7 +194,7 @@ export const ELIGIBILITY_CONFIG: EligibilityConfig = {
   ],
   guidelines: [
     'Initial registration and project proposal submissions carry no registration fee.',
-    'Round 1 (80 teams) is screened internally by entrepreneurship faculty trained by the Wadhwani Foundation.',
+    'Round 1 (80 teams) is screened internally by VIT-AP entrepreneurship faculty.',
     'Final virtual shortlisting on February 20, 2027 selects 40 Ideation finalists (8 per track) and 20 Start-up Pitching & Expo teams.',
     'Shortlisted Finale teams pay the applicable category fee (Ideation: Rs. 1,000 + GST; Prototype Display + Competition: Rs. 2,000 + GST).',
     'External Finale teams receive bus or 3-Tier AC train travel reimbursement and University hostel accommodation; local Vijayawada/Guntur/Tenali finalists may use university buses.',

@@ -194,7 +194,7 @@ export const EVENT_CONFIG: EventConfig = {
       title: 'Two-Tier National Shortlisting',
       status: 'Confirmed Format',
       description:
-        'Round 1 screening by Wadhwani Foundation-trained entrepreneurship faculty (top 80 teams) followed by virtual external jury selection across 5 tracks (8 ideation teams per track).',
+        'Round 1 screening by VIT-AP entrepreneurship faculty (top 80 teams) followed by virtual external jury selection across 5 tracks (8 ideation teams per track).',
     },
   ],
 };

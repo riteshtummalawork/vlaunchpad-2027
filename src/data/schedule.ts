@@ -59,7 +59,7 @@ export const SCHEDULE_CONFIG = {
       title: 'First Shortlisting of Entries',
       dateLabel: 'February 6, 2027',
       status: 'Upcoming',
-      description: 'Round 1 internal evaluation by Wadhwani Foundation-trained entrepreneurship faculty; 80 teams advance.',
+      description: 'Round 1 internal evaluation by VIT-AP entrepreneurship faculty; 80 teams advance.',
     },
     {
       id: 'ms-mc2',

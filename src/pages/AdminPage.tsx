@@ -308,7 +308,7 @@ export default function AdminPage() {
                   </li>
                   <li>
                     <span className="font-semibold text-[var(--text-dark)]">3. Round 1 &amp; Finale Progression:</span>{' '}
-                    Advance Wadhwani faculty shortlists (Top 80) to Grand Finale teams and confirm Finale payment UTR references.
+                    Advance faculty shortlists (Top 80) to Grand Finale teams and confirm Finale payment UTR references.
                   </li>
                 </ul>
               </div>

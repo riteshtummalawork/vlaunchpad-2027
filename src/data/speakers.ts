@@ -75,7 +75,7 @@ export const MENTORS_CONFIG: {
 } = {
   isAnnounced: true,
   announcementNote:
-    'Participants receive guidance through two VC Master Classes (January 16 & February 13, 2027), internal entrepreneurship faculty trained by Wadhwani Foundation, and our Advisory Board network.',
+    'Participants receive guidance through two VC Master Classes (January 16 & February 13, 2027), VIT-AP entrepreneurship faculty, and our Advisory Board network.',
   mentorshipTracks: [
     {
       id: 'mt-vc-1',
@@ -83,9 +83,9 @@ export const MENTORS_CONFIG: {
       focus: 'Open to all registered participants: converting innovative business ideas into fundable startups.',
     },
     {
-      id: 'mt-wadhwani',
+      id: 'mt-round1',
       title: 'Round 1 Scrutiny & Clinics',
-      focus: 'Screening and feedback led by entrepreneurship faculty trained by the Wadhwani Foundation.',
+      focus: 'Screening and feedback led by VIT-AP entrepreneurship faculty.',
     },
     {
       id: 'mt-vc-2',

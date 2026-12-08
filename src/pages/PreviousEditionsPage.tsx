@@ -64,18 +64,14 @@ export default function PreviousEditionsPage() {
             className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-7 sm:p-10 grid gap-10 lg:grid-cols-12"
           >
             <div className="lg:col-span-7 space-y-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
-                  {current.editionLabel}
-                </span>
-                <span className="text-xs text-[var(--text-dark-muted)]">
-                  {current.dateDisplay}, {current.venue}
-                </span>
+              <div>
+                <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[var(--text-dark)]">
+                  {current.title}
+                </h2>
+                <p className="text-sm text-[var(--text-dark-muted)] mt-2">
+                  {current.editionLabel}, {current.dateDisplay}, {current.venue}
+                </p>
               </div>
-
-              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[var(--text-dark)]">
-                {current.title}
-              </h2>
 
               <p className="text-[var(--text-dark-muted)] text-base sm:text-lg leading-relaxed">
                 {current.description}
@@ -171,9 +167,6 @@ export default function PreviousEditionsPage() {
         <div className="container-editorial">
           <div className="rounded-[var(--radius-md)] border border-[var(--border-light-strong)] bg-[var(--bg-white)] p-8 sm:p-12 grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-5">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[var(--brand-accent-soft)] border border-[var(--brand-accent)]/30 text-xs font-semibold text-[var(--brand-accent)]">
-                Next Chapter (2027)
-              </span>
               <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[var(--text-dark)]">
                 {SIXTH_EDITION_HIGHLIGHT.title}
               </h2>

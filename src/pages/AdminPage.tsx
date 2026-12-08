@@ -18,7 +18,7 @@ import {
   VerificationBadge,
 } from '@/components/portal/StatusBadges';
 import { useAuth } from '@/contexts/AuthContext';
-import { COMPETITION_TRACKS } from '@/data/competition';
+import { REGISTRATION_TRACK_OPTIONS } from '@/data/competition';
 import type {
   AuditLogRow,
   FinaleFeeStatus,
@@ -483,9 +483,9 @@ export default function AdminPage() {
                   className="rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] px-2.5 py-2 text-xs"
                 >
                   <option value="ALL">All Tracks</option>
-                  {COMPETITION_TRACKS.map((t) => (
+                  {REGISTRATION_TRACK_OPTIONS.map((t) => (
                     <option key={t.code} value={t.code}>
-                      {t.code}
+                      {t.code === 'OTHER' ? 'Other' : t.code}
                     </option>
                   ))}
                 </select>

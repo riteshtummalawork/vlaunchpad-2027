@@ -7,7 +7,7 @@ Changes to this file need the project owner's explicit OK and a dated entry in t
 
 **Direction: calm, flush, photo-led** (pass 3, 2026-12-07). Layout and sizes follow the VIT-AP University site (localhost:3000, source `/Users/anshulshah/vitap`): full-width sections that sit flush against each other, alternating paper and white with a 1px rule between them, modest headings (30–44px), small radii, crisp photos with no text over them. From [vs-goods.store](https://vs-goods.store) we keep only the tight grotesk typeface and the full-bleed photo hero. Colours stay the site's own (§2).
 
-**Signature: one moving element.** The page is quiet and even; the countdown band is the only thing that moves on its own (rolling digits on the one crimson band). Everything else moves only when someone acts: the gallery expanding, a photo opening. **Big fonts and big sizes are off the table** (owner, 2026-12-07): no heading above 44px except the hero (72px max).
+**Signature: one moving element.** The page is quiet and even; two things move on their own: the hero's rolling photo columns (§5.3, owner 2026-12-08) and the countdown band's rolling digits. Everything else moves only when someone acts: the gallery expanding, a photo opening. **Big fonts and big sizes are off the table** (owner, 2026-12-07): no heading above 44px except the hero (72px max).
 
 The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philosophy: one accent, no decorative gradients or glass, sentence case, one orchestrated motion moment, reduced motion respected.
 
@@ -31,10 +31,10 @@ The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philoso
 - pop-ups, sticky promo bars, cookie-style overlays as decoration
 - hairline-ruled "spreadsheet" grids and heavy black borders (the brutalist pass is retired)
 - serif display faces; monospace for data (use tabular figures)
-- ALL-CAPS eyebrow labels above headings; accenting one word of a headline
+- eyebrow labels of any case above or beside headings (status tags, numbering, kickers; owner, 2026-12-08: put real details such as a role or team code under the heading in muted text instead); accenting one word of a headline
 - `01 / 02 / 03` numbering on non-sequences
 - hover lift or scale on cards, nudging arrows, pulsing dots, scroll-triggered fades
-- new marquees, except the original header ticker (§5.1) and the gallery's photo marquee (§5.11)
+- new marquees, except the original header ticker (§5.1), the hero's rolling photo columns (§5.3) and the gallery's photo marquee (§5.11)
 - carousel arrow or dot buttons; a carousel moves by itself and offers only a pause toggle
 - summaries, descriptions or second buttons in homepage sections (pass 4)
 - card grids on the homepage where a type list would do (titles, names, partners); see §5.7
@@ -125,6 +125,7 @@ Existing hex values only. Use token names; never hard-code hex in components (of
   - 2026-12-07 (pass 5, owner: "break the justification", chose edge to edge): the five items use `justify-between`: the first starts 24px after the V-LaunchPad logo and the last ends 24px before the VIT-AP logo.
   - 2026-12-08 (pass 6, owner: "edge to edge still not followed", confirmed full screen width): the bar no longer sits in the 1240px column. It runs the full screen width, 40px from each edge at ≥ 1280px (`--gutter` below). The links keep `justify-between` with 48px clear of both logos.
   - 2026-12-08 (pass 6, owner: "separate the jointness between VIT-AP University and Register Now"): the right cluster is the VIT-AP logo, a 1px × 32px `--rule-strong` divider, a **Sign in** text link (15px, ink; **Dashboard** when signed in) and Register, with 32px gaps. The mobile drawer shows Sign in / Dashboard as a ghost button above Register.
+  - 2026-12-08 (owner: "revamp the navbar and work on animations when switching pages"): motion only, layout unchanged. On desktop a `--stone` pill follows the pointer between the five items, and the active item loses its soft crimson fill for a 2px crimson underline; both glide between items (shared `layoutId`, spring). Dropdowns fade and drop 6px (200ms, `--ease`) with their links staggered, keep one soft shadow (§1), and show a 2px ink edge on the hovered link. The mobile drawer slides in from the right (250ms) with its rows staggered, groups open by height (250ms) and the chevrons rotate. No header shadow, no blur.
 
 ### 5.2 Buttons and links
 - `.btn` is 48px tall, 6px radius, 600 weight, padding 0 22px, `white-space: nowrap`.
@@ -136,10 +137,14 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 - No appended arrows; the external-link icon in the Register button is allowed because it signals a new tab.
 
 ### 5.3 Hero
-- Flush and full bleed, square edges, with the campus photo filling it; a bottom fade to `--charcoal` for legibility.
-- Top-left: the edition label only ("6th Edition, VIT-AP University", 14px, white). **The host logos (VSB, IIEC, V-TBIF) were removed in pass 5** at the owner's request and are kept, unchanged, in `src/data/hostLogos.ts` (`HOST_LOGOS`) for a future placement; the files stay in `public/assets/logos/`.
-- Bottom-left: the event name at hero size (72px max) in white, one line of supporting text, Register (`.btn-primary`) and Explore (`.btn-light`).
-- Height: `min(82svh, 780px)` desktop, `78svh` phone.
+**Rework, 2026-12-08 (owner's sketch, motion after vs-goods.store).** `HeroSection.tsx`.
+- Two parts on `--charcoal`: a photo field (left, about 78% on desktop) and a white host column (right, `minmax(220px, 22%)`).
+- **Photo field:** nine photos (`src/data/heroImages.ts`; placeholders are crops of the campus photo until the real ones arrive) in a 3×3 field: three columns, each tile sized so exactly three fill the height (`calc((100cqh − 40px) / 3)`), 6px radius, 10px charcoal gaps. **On load** the columns race upward like film through a gate and settle into the aligned grid (1.6–1.9s, staggered). **At rest** the grid is still and aligned. **Only when scrolling down** the columns roll, tied to the scroll position: left and right up (1.1 and 1.4px per px scrolled), middle down (0.9px); back at the top the grid is aligned again. A flat charcoal dim plus the bottom fade keeps the white text legible.
+- **On the photos, bottom-left:** the event name at hero size (72px max) in white, one line of supporting text ("Pitch your venture in one of 5 tracks at VIT-AP University, Amaravati. March 18–19, 2027.", track count from `COMPETITION_TRACKS`, city and dates from `EVENT_CONFIG`), then two **button cards** side by side (stacked on phones), title only: crimson "Register Now" (label from `LINKS_CONFIG.registration`) and white "Explore V-LaunchPad". 6px radius, 18px semibold, 64px tall. **Hover/focus** (generated with AnimatedWebs, ported): a deeper fill sweeps in from the left, the title rolls up to a second line ("Start your application" / "See tracks and prizes"), and an arrow eases in at the right; 350ms, no lift, scale or glow. Reduced motion: the line swaps without sliding.
+- **Host column:** the three host logos (`HOST_LOGOS`: VSB, IIEC, V-TBIF) stacked in equal rows on `--white` with 1px `--rule` between them; on phones they become a row of three under the photos. The logos are crimson, so they never sit on a photo.
+- Top-left: nothing (edition label removed 2026-12-08 with all eyebrows).
+- Height: `min(86svh, 820px)` desktop, `78svh` (min 560px) phone.
+- **Reduced motion:** the columns stand still as a 3×3 grid.
 - The one load moment: the headline fades in (400ms).
 
 ### 5.4 Section heading pattern (`SectionHead.tsx`)
@@ -159,10 +164,16 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 - **About figures (pass 4, official-only since pass 6):** one row of three figures under the About title, spread across the full width with 1px `--rule` dividers: **5** editions completed, **600+** 5th-edition teams (both from `EVENT_CONFIG.stats`) and **5** venture tracks (counted from `COMPETITION_TRACKS`). Only official figures on the homepage: anything marked proposed or subject to confirmation (such as the prize pool) stays on its inner page. `clamp(36px, 4vw, 52px)`, tabular, label 15px muted. The countdown has its own band (§5.10).
 
 ### 5.7 Lists (type-led, replaces card grids)
-- **Editions (pass 4):** one strip of six years across the full width (3×2 on phones), 2022 → 2027: the year (22px, tabular) and the edition label (13px, muted); 2027 in crimson as "upcoming". Titles live on `/previous-editions`.
+- **Editions (pass 4):** one strip of six years across the full width (3×2 on phones), 2022 → 2027: the year (22px, tabular) and the edition label (13px, muted); 2027 in crimson as "upcoming". Titles live on `/previous-editions`. 2026-12-08 (owner: "why 6 editions of founders? senseless"): heading is **"V-LaunchPad since 2022"**.
 - **Why participate (pass 4, details added in pass 5):** an icon grid, three columns × two rows (two on tablets, one on phones). Each item: a 20px lucide icon in a 40px `--stone` square, then the title (17px, 600). **Hovering, keyboard-focusing or tapping an item expands it in place**: its background turns `--stone`, the icon square turns ink, and its `description` (15px, muted) and `status` (13px) open under the title; its row grows and the rows below shift down.
 - **Journey (pass 4, details added in pass 5):** a timeline across the full width: six numbered 27px ink dots on a 1px `--rule-strong` line, each with the stage title (17px, 600) and its date (13px, muted). One text link to `/competition`. **Hovering, keyboard-focusing or tapping a stage expands it in place**: on desktop its column grows (`flex-grow` 1 → 2.6) and the others narrow; on phones it grows downward. The open stage's dot turns crimson and its `summary` (15px, muted) and `deliverable` (13px) appear.
 - **Expand-in-place rules (both lists):** one item open at a time; each item is a `<button>` with `aria-expanded` and `aria-controls`; pointer hover and keyboard focus (`:focus-visible` only) open it, a click or tap toggles it, leaving the list closes it. The detail uses the `grid-template-rows: 0fr → 1fr` technique with opacity, 300ms `--ease`; `motion-reduce:transition-none` makes it instant. Data comes from `src/data/competition.ts` and `src/data/event.ts`; no new copy.
+- **2026-12-08 motion rework (owner: "make switching and hovering polished, smooth and clean"):** nothing changes size on hover any more.
+  - *Journey, desktop:* six equal columns; the stages are tabs (`role="tab"`, arrow keys, Home/End). **Details show only on hover** (owner, 2026-12-08): at rest there is no panel. Hovering a stage (after a 90ms pause, so a sweep across doesn't flicker), keyboard-focusing or clicking it moves a 2px ink ring onto its dot (shared `layoutId`, spring), turns the dot crimson, and eases a `--stone` detail panel open under the timeline (350ms, `--ease`). Moving to another stage slides the panel's content 24px in the direction of travel while its height eases to fit; a notch on the panel follows the stage. The timeline and panel are one hover area, so the pointer can move onto the panel; leaving both (140ms grace) or tabbing out eases the panel shut. This replaces the `flex-grow` widening.
+  - *Journey, red rush (owner, 2026-12-08):* on desktop, moving from one stage to another sends a 3px crimson streak along only that stretch of the line (quick start, hard brake, 0.44–0.9s by distance); once it lands it fades back to the line's usual colour (450ms), so red shows only during the move, never while resting on a stage. The new stage's dot fills crimson from the bottom up as the streak lands (320ms) and stays crimson while open; on phones the dot fill plays on tap. Reduced motion: no streak, the dot changes at once.
+  - *Journey, phones:* an accordion; a tap opens one stage at a time (height 300ms), all closed at first.
+  - *Why participate:* **opens itself in turn** (owner, 2026-12-08): while the section is at least 35% on screen, the items open one after another every 2s (height 400ms, `--ease`), looping; a 2px ink line under the open item fills over the 2s to show when the next one opens. **Hovering an item opens it** after a slight 120ms delay and holds the cycle; **moving the pointer off the list closes the open item**, and the cycle carries on with the next one 2s later. Keyboard focus inside the list also holds it. With reduced motion there is no cycle. A soft `--stone` highlight slides between items on hover (shared `layoutId`); a click, tap or Enter also opens an item, and a `+` beside the title turns into `×`. The owner removed the Pause / Play toggle (2026-12-08); hover and focus still hold the cycle. Heading: **"What V-LaunchPad gives you"** (owner chose it, 2026-12-08; was "Built for serious student founders"). This is the page's third ambient motion (§8).
+  - Reduced motion: `MotionConfig reducedMotion="user"` (SiteLayout) drops the slides and springs; content still swaps.
 - **Ideate / Validate / Launch:** removed from the homepage in pass 4 (the hero's tagline already says it).
 - **Partners:** a slim panel with a `.lead` label "Partners", the action on the right, and a row of logos (40px tall) or names (20px, 600) with the category muted under each. No cards.
 
@@ -177,6 +188,7 @@ Structure taken from the reference; information cut to what a visitor needs:
 3. A bottom line: copyright on the left; Privacy policy and Contact organisers on the right.
 - Removed from the footer: the unit chips.
 - Pass 4: Sponsors & Partners and Organising Team (with Mentors and Gallery) are reached from the footer's link columns now that they've left the top bar. The footer's current layout is the owner's own edit; leave it alone unless asked.
+- 2026-12-08 (owner asked): the watermark stays behind the columns as before. The "Official Portal" and "VIT-AP University" links left the brand column, where the watermark's strokes cut through them, and now sit in the bottom line before Privacy policy as plain text links with a small `ArrowUpRight` (they open a new tab).
 
 ### 5.10 Countdown (`CountdownBand.tsx`, `ui/FlipDigit.tsx`)
 - A full-width crimson band (`--accent`, `--text-on-accent` text): the screen's one accent block and the page's one ambient motion.
@@ -246,9 +258,11 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
 - One orchestrated moment: the hero headline fade (400ms, `--ease`).
 - Hover: image scale 1.03 inside its frame; buttons change colour (150ms).
 - Allowed: dropdowns, drawer, tabs, accordion (≤ 250ms), page change (150ms opacity), the original header ticker.
+- 2026-12-08 (owner asked): **page change** is now exit-then-enter: the old page fades out (150ms), the window jumps to the top, the new page fades in and rises 8px (300ms, `--ease`). Moves inside `/dashboard` keep its side menu still. A 2px **ink** line sweeps across the top of the screen on each route change (600ms; ink, not crimson, for the accent budget; not on first load). `MotionConfig reducedMotion="user"` drops every transform with reduced motion, leaving short fades. Files: `src/App.tsx` (`AnimatedRoutes`), `SiteLayout.tsx`, `animations/RouteProgressBar.tsx`, `navigation/Navbar.tsx`.
 - Pass 3 additions: the countdown's rolling digits (§5.10) and the viewer opening from its thumbnail (answers a click, §5.11).
 - Pass 4: the gallery marquee is the second ambient motion; it pauses on hover, focus, the toggle and an open viewer, and is off with reduced motion (§5.11).
 - Pass 5: expand-in-place details on the journey and why-participate lists (answer hover, focus or tap; 300ms; instant with reduced motion, §5.7).
+- 2026-12-08 (owner asked): the why-participate list opens its items in turn every 2s while on screen; third ambient motion, held by hover or focus, off with reduced motion (§5.7).
 - `RevealText`, `MagneticButton` and `AnimatedCounter` render static.
 - `@media (prefers-reduced-motion: reduce)` turns everything off, including the ticker.
 

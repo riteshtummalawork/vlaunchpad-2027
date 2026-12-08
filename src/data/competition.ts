@@ -170,6 +170,16 @@ export const COMPETITION_TRACKS: CompetitionTrack[] = [
   },
 ];
 
+/**
+ * Choices for the track field on the registration and team-edit forms: the five
+ * official tracks plus "Other" for ventures that fit none of them. "Other" is not
+ * a track of its own, so it stays out of COMPETITION_TRACKS (counts, track pages).
+ */
+export const REGISTRATION_TRACK_OPTIONS: { code: string; label: string }[] = [
+  ...COMPETITION_TRACKS.map((track) => ({ code: track.code, label: `${track.code}: ${track.name}` })),
+  { code: 'OTHER', label: 'Other' },
+];
+
 export const ELIGIBILITY_CONFIG: EligibilityConfig = {
   isConfirmed: true,
   teamSizeDisplay: 'Up to 5 members per team (open to students across India)',

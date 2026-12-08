@@ -41,18 +41,15 @@ export default function AboutPage() {
 
             <div className="pt-4 grid gap-4 sm:grid-cols-3 border-t border-[var(--border-light)]">
               <div>
-                <div className="font-mono-tech text-xs text-[var(--brand-accent)]">Phase 01</div>
-                <div className="font-display font-bold text-xl text-[var(--text-dark)] mt-1">Ideate</div>
+                <div className="font-display font-bold text-xl text-[var(--text-dark)]">Ideate</div>
                 <p className="text-sm mt-1">Sharpen problem discovery and value propositions.</p>
               </div>
               <div>
-                <div className="font-mono-tech text-xs text-[var(--brand-gold)]">Phase 02</div>
-                <div className="font-display font-bold text-xl text-[var(--text-dark)] mt-1">Validate</div>
+                <div className="font-display font-bold text-xl text-[var(--text-dark)]">Validate</div>
                 <p className="text-sm mt-1">Test unit economics with mentors and practitioners.</p>
               </div>
               <div>
-                <div className="font-mono-tech text-xs text-[var(--text-dark)]">Phase 03</div>
-                <div className="font-display font-bold text-xl text-[var(--text-dark)] mt-1">Launch</div>
+                <div className="font-display font-bold text-xl text-[var(--text-dark)]">Launch</div>
                 <p className="text-sm mt-1">Pitch prototypes live before national jury and investors.</p>
               </div>
             </div>

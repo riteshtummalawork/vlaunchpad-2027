@@ -14,7 +14,7 @@ export function PreviousEditionsPreview() {
       <div className="panel-inner">
         <SectionHead
           id="editions-heading"
-          title="Six editions of founders"
+          title="V-LaunchPad since 2022"
           actions={
             <Link to="/previous-editions" className="text-link inline-flex items-center min-h-[44px]">
               Past editions

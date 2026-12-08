@@ -170,12 +170,12 @@ export default function GalleryPage() {
                       </span>
                     </div>
                     <div className="p-3.5">
-                      <div className="text-[11px] text-[var(--brand-accent)] font-medium truncate">
-                        {item.edition}, {item.category}
-                      </div>
-                      <h2 className="font-display font-bold text-sm text-[var(--text-dark)] mt-1 truncate">
+                      <h2 className="font-display font-bold text-sm text-[var(--text-dark)] truncate">
                         {item.title}
                       </h2>
+                      <p className="text-[11px] text-[var(--text-dark-muted)] mt-0.5 truncate">
+                        {item.edition}, {item.category}
+                      </p>
                       <p className="text-[11px] text-[var(--text-dark-muted)] mt-1 leading-snug line-clamp-2">
                         {item.caption}
                       </p>

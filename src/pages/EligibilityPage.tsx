@@ -55,15 +55,12 @@ export default function EligibilityPage() {
                 Evaluation Pillars
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
-                {ELIGIBILITY_CONFIG.evaluationCriteria.map((crit, idx) => (
+                {ELIGIBILITY_CONFIG.evaluationCriteria.map((crit) => (
                   <div
                     key={crit.title}
                     className="p-5 rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)]"
                   >
-                    <span className="font-mono-tech text-xs text-[var(--brand-accent)]">
-                      Criterion 0{idx + 1}
-                    </span>
-                    <h3 className="font-display font-bold text-lg text-[var(--text-dark)] mt-1">
+                    <h3 className="font-display font-bold text-lg text-[var(--text-dark)]">
                       {crit.title}
                     </h3>
                     <p className="text-sm text-[var(--text-dark-muted)] mt-2">{crit.description}</p>

@@ -1,12 +1,9 @@
-import { useState } from 'react';
 import { Users } from 'lucide-react';
-import { TEAM_CONFIG, type TeamCategoryId } from '@/data/team';
+import { TEAM_CONFIG } from '@/data/team';
 import { usePageMeta } from '@/utils/seo';
 import { PageHeader } from '@/components/ui/PageHeader';
 
 export default function TeamPage() {
-  const [selectedCategory, setSelectedCategory] = useState<'all' | TeamCategoryId>('all');
-
   usePageMeta({
     title: 'Organising Team',
     description:
@@ -14,48 +11,17 @@ export default function TeamPage() {
     path: '/team',
   });
 
-  const visibleCategories = TEAM_CONFIG.categories.filter((c) =>
-    selectedCategory === 'all' ? c.confirmed : c.id === selectedCategory
-  );
+  const visibleCategories = TEAM_CONFIG.categories.filter((c) => c.confirmed);
 
   return (
     <>
       <PageHeader
         title="Organising Team"
-        subtitle={TEAM_CONFIG.announcementNote}
         breadcrumbLabel="Organising Team"
       />
 
       <section className="surface-paper py-[var(--section-y)]">
         <div className="container-editorial space-y-12">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter team categories">
-            <button
-              type="button"
-              onClick={() => setSelectedCategory('all')}
-              className={`touch-target px-4 py-2 rounded-full text-xs font-medium transition-colors ${
-                selectedCategory === 'all'
-                  ? 'bg-[var(--text-dark)] text-[var(--text-on-accent)]'
-                  : 'bg-[var(--bg-white)] border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
-              }`}
-            >
-              Confirmed Units
-            </button>
-            {TEAM_CONFIG.categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`touch-target px-4 py-2 rounded-full text-xs font-medium transition-colors ${
-                  selectedCategory === cat.id
-                    ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]'
-                    : 'bg-[var(--bg-white)] border border-[var(--border-light)] text-[var(--text-dark)] hover:border-[var(--text-dark)]'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
           <div className="space-y-14">
             {visibleCategories.map((cat) => (
               <div key={cat.id} className="space-y-6">
@@ -64,11 +30,7 @@ export default function TeamPage() {
                     <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text-dark)]">
                       {cat.label}
                     </h2>
-                    <p className="text-sm text-[var(--text-dark-muted)] mt-1">{cat.description}</p>
                   </div>
-                  <span className="text-xs font-medium text-[var(--brand-accent)]">
-                    {cat.confirmed ? 'Active Structure' : 'Roster To Be Announced'}
-                  </span>
                 </div>
 
                 {cat.members.length === 0 ? (
@@ -83,9 +45,9 @@ export default function TeamPage() {
                     {cat.members.map((member) => (
                       <article
                         key={member.id}
-                        className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-6 flex items-center gap-4"
+                        className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-5 flex items-center gap-5"
                       >
-                        <div className="w-16 h-16 rounded-[var(--radius-md)] bg-[var(--bg-stone)] border border-[var(--border-light)] flex items-center justify-center shrink-0 overflow-hidden">
+                        <div className="w-28 aspect-[4/5] rounded-[var(--radius-md)] bg-[var(--bg-stone)] border border-[var(--border-light)] flex items-center justify-center shrink-0 overflow-hidden">
                           {member.photoSrc ? (
                             <img
                               src={member.photoSrc}
@@ -93,7 +55,7 @@ export default function TeamPage() {
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <Users className="w-6 h-6 text-[var(--text-dark-muted)]" aria-hidden="true" />
+                            <Users className="w-9 h-9 text-[var(--text-dark-muted)]" aria-hidden="true" />
                           )}
                         </div>
                         <div>

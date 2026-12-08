@@ -60,12 +60,10 @@ export default function MentorsPage() {
                   </div>
                 )}
                 <div>
-                  <div className="text-xs font-semibold text-[var(--brand-accent)]">
-                    {mentor.domain}
-                  </div>
-                  <h3 className="font-display font-bold text-xl text-[var(--text-dark)] mt-1">
+                  <h3 className="font-display font-bold text-xl text-[var(--text-dark)]">
                     {mentor.name}
                   </h3>
+                  <p className="text-xs text-[var(--text-dark-muted)] mt-0.5">{mentor.domain}</p>
                   <p className="text-sm font-medium text-[var(--text-dark)] mt-1">{mentor.designation}</p>
                   <p className="text-xs text-[var(--text-dark-muted)]">{mentor.organisation}</p>
                   <p className="text-sm text-[var(--text-dark-muted)] mt-3">{mentor.bio}</p>

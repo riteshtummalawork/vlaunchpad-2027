@@ -45,9 +45,6 @@ export default function SpeakersPage() {
                 </button>
               ))}
             </div>
-            <span className="text-xs font-medium text-[var(--brand-accent)]">
-              {SPEAKERS_AND_JURY.isAnnounced ? 'Confirmed Lineup' : 'Lineup Announcement Upcoming'}
-            </span>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,12 +65,10 @@ export default function SpeakersPage() {
                     </div>
                   )}
                   <div>
-                    <div className="text-xs font-semibold text-[var(--brand-accent)]">
-                      {person.roleType}
-                    </div>
-                    <h2 className="font-display font-bold text-xl text-[var(--text-dark)] mt-1">
+                    <h2 className="font-display font-bold text-xl text-[var(--text-dark)]">
                       {person.name}
                     </h2>
+                    <p className="text-xs text-[var(--text-dark-muted)] mt-0.5">{person.roleType}</p>
                     <p className="text-sm font-medium text-[var(--text-dark)] mt-1">{person.designation}</p>
                     <p className="text-xs text-[var(--text-dark-muted)]">{person.organisation}</p>
                     <p className="text-sm text-[var(--text-dark-muted)] mt-3 leading-relaxed">

@@ -1,7 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CheckCircle2,
   FileUp,
   Plus,
   ShieldCheck,
@@ -10,7 +9,7 @@ import {
 import { PageHeader } from '@/components/ui/PageHeader';
 import { AuthPanel } from '@/components/portal/AuthPanel';
 import { useAuth } from '@/contexts/AuthContext';
-import { COMPETITION_TRACKS } from '@/data/competition';
+import { REGISTRATION_TRACK_OPTIONS } from '@/data/competition';
 import type {
   ParticipationCategory,
   PortalMetricsRow,
@@ -286,10 +285,6 @@ export default function RegisterPage() {
                 <div className="rounded-lg border border-[var(--brand-accent-border)] bg-[var(--bg-card)] p-6 sm:p-8 space-y-5">
                   <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div>
-                      <div className="inline-flex items-center gap-2 text-xs font-mono-tech text-[var(--brand-accent)] font-semibold mb-2">
-                        <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                        <span>REGISTRATION RECORD ACTIVE</span>
-                      </div>
                       <h2 className="text-2xl font-bold text-[var(--text-dark)]">
                         {activeReg.team_name} ({activeReg.team_code})
                       </h2>
@@ -378,9 +373,9 @@ export default function RegisterPage() {
                         onChange={(e) => setTrackCode(e.target.value as TrackCode)}
                         className="w-full rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] px-3 py-2.5 text-sm"
                       >
-                        {COMPETITION_TRACKS.map((track) => (
+                        {REGISTRATION_TRACK_OPTIONS.map((track) => (
                           <option key={track.code} value={track.code}>
-                            {track.code}: {track.name}
+                            {track.label}
                           </option>
                         ))}
                       </select>
@@ -748,9 +743,6 @@ export default function RegisterPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-white)] p-6">
-              <div className="font-mono-tech text-xs text-[var(--brand-accent)] font-semibold mb-2">
-                STAGE 01
-              </div>
               <h3 className="text-lg font-bold text-[var(--text-dark)] mb-2">
                 Profile &amp; Deck Verification
               </h3>
@@ -759,9 +751,6 @@ export default function RegisterPage() {
               </p>
             </div>
             <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-white)] p-6">
-              <div className="font-mono-tech text-xs text-[var(--brand-accent)] font-semibold mb-2">
-                STAGE 02
-              </div>
               <h3 className="text-lg font-bold text-[var(--text-dark)] mb-2">
                 Round 1 Online Screening
               </h3>
@@ -770,9 +759,6 @@ export default function RegisterPage() {
               </p>
             </div>
             <div className="rounded-lg border border-[var(--border-light)] bg-[var(--bg-white)] p-6">
-              <div className="font-mono-tech text-xs text-[var(--brand-accent)] font-semibold mb-2">
-                STAGE 03
-              </div>
               <h3 className="text-lg font-bold text-[var(--text-dark)] mb-2">
                 Grand Finale at VIT-AP
               </h3>

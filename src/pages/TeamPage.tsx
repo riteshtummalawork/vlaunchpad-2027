@@ -26,7 +26,7 @@ export default function TeamPage() {
         breadcrumbLabel="Organising Team"
       />
 
-      <section className="surface-paper py-16 md:py-24">
+      <section className="surface-paper py-[var(--section-y)]">
         <div className="container-editorial space-y-12">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter team categories">
             <button
@@ -61,7 +61,7 @@ export default function TeamPage() {
               <div key={cat.id} className="space-y-6">
                 <div className="border-b border-[var(--border-light)] pb-4 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
                   <div>
-                    <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-dark)]">
+                    <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text-dark)]">
                       {cat.label}
                     </h2>
                     <p className="text-sm text-[var(--text-dark-muted)] mt-1">{cat.description}</p>
@@ -72,7 +72,7 @@ export default function TeamPage() {
                 </div>
 
                 {cat.members.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-[var(--border-light-strong)] bg-[var(--bg-white)] p-7 flex items-center gap-4 text-[var(--text-dark-muted)]">
+                  <div className="rounded-[var(--radius-md)] border border-dashed border-[var(--border-light-strong)] bg-[var(--bg-white)] p-7 flex items-center gap-4 text-[var(--text-dark-muted)]">
                     <Users className="w-6 h-6 text-[var(--brand-accent)] shrink-0" aria-hidden="true" />
                     <p className="text-sm">
                       Confirmed {cat.label.toLowerCase()} members and portraits for the 2027 edition will be published here once officially appointed.
@@ -83,9 +83,9 @@ export default function TeamPage() {
                     {cat.members.map((member) => (
                       <article
                         key={member.id}
-                        className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 flex items-center gap-4"
+                        className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-6 flex items-center gap-4"
                       >
-                        <div className="w-16 h-16 rounded-xl bg-[var(--bg-stone)] border border-[var(--border-light)] flex items-center justify-center shrink-0 overflow-hidden">
+                        <div className="w-16 h-16 rounded-[var(--radius-md)] bg-[var(--bg-stone)] border border-[var(--border-light)] flex items-center justify-center shrink-0 overflow-hidden">
                           {member.photoSrc ? (
                             <img
                               src={member.photoSrc}

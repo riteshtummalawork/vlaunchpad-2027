@@ -24,7 +24,7 @@ export default function MentorsPage() {
           {MENTORS_CONFIG.mentorshipTracks.map((track, idx) => (
             <div
               key={track.id}
-              className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 space-y-2.5"
+              className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-6 space-y-2.5"
             >
               <div className="flex items-center gap-2 text-xs font-semibold text-[var(--brand-gold)]">
                 <Compass className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />
@@ -39,7 +39,7 @@ export default function MentorsPage() {
 
       <section className="surface-stone py-20 md:py-24">
         <div className="container-editorial space-y-8">
-          <h2 className="font-display font-extrabold text-3xl text-[var(--text-dark)]">
+          <h2 className="font-display font-semibold text-3xl text-[var(--text-dark)]">
             2027 Mentor Cohort
           </h2>
 
@@ -47,10 +47,10 @@ export default function MentorsPage() {
             {MENTORS_CONFIG.mentors.map((mentor) => (
               <article
                 key={mentor.id}
-                className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 space-y-4"
+                className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-6 space-y-4"
               >
                 {mentor.photoSrc ? (
-                  <div className="aspect-[16/10] rounded-xl overflow-hidden">
+                  <div className="aspect-[16/10] rounded-[var(--radius-md)] overflow-hidden">
                     <img src={mentor.photoSrc} alt={mentor.name} className="w-full h-full object-cover" />
                   </div>
                 ) : (

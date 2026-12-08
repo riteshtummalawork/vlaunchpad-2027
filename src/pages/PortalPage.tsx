@@ -874,7 +874,7 @@ export default function PortalPage() {
                             className="rounded border border-[var(--border-light)] bg-[var(--bg-white)] p-3 text-xs space-y-1"
                           >
                             <div className="flex items-center justify-between gap-2 font-mono-tech text-[var(--text-dark-muted)]">
-                              <span className="uppercase font-semibold text-[var(--brand-accent)]">
+                              <span className="font-semibold text-[var(--brand-accent)]">
                                 {log.action.replace(/_/g, ' ')}
                               </span>
                               <span>{new Date(log.created_at).toLocaleString()}</span>

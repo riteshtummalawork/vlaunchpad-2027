@@ -1,6 +1,27 @@
-/* Hallmark · v2.0.0 | genre:editorial | theme:institutional-daylight | critique:daylight-paper-hairline-system */
+/* V-LaunchPad 2027 · soft grotesk. See DESIGN.md. */
 @import "tailwindcss";
 @import "./tokens.css";
+
+/* Radius scale and no shadows on cards (DESIGN.md §4). */
+@theme {
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 12px;
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-xl: 0 18px 44px rgba(20, 22, 26, 0.14);
+  --shadow-2xl: 0 18px 44px rgba(20, 22, 26, 0.14);
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
 
 @layer base {
   *,
@@ -13,8 +34,8 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     overflow-x: clip;
-    background-color: var(--bg-paper);
-    color: var(--text-dark);
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
   }
 
@@ -22,11 +43,11 @@
     margin: 0;
     min-height: 100dvh;
     overflow-x: clip;
-    background-color: var(--bg-paper);
-    color: var(--text-dark);
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
-    line-height: 1.6;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     padding-left: env(safe-area-inset-left);
@@ -38,11 +59,15 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-style: normal;
+    font-weight: 600;
     text-wrap: balance;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
     margin: 0;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   img,
@@ -65,11 +90,6 @@
     font: inherit;
   }
 
-  button:active,
-  a:active {
-    opacity: 0.9;
-  }
-
   button:disabled,
   input:disabled,
   select:disabled,
@@ -79,12 +99,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-accent);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 }
 
+@layer components {
 .font-display {
   font-family: var(--font-display);
 }
@@ -94,10 +115,52 @@
   font-style: normal;
 }
 
-.font-mono-tech {
-  font-family: var(--font-mono);
+.font-mono-tech,
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
+/* Type helpers */
+.display {
+  font-size: var(--text-hero);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.h2 {
+  font-size: var(--text-h2);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+/* Retired in pass 3: kept as an alias of .h2 so older markup doesn't break (DESIGN.md §3). */
+.poster {
+  font-size: var(--text-h2);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.list-line {
+  font-size: var(--text-list);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.h3 {
+  font-size: var(--text-h3);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.lead {
+  font-size: var(--text-body-lg);
+  line-height: 1.45;
+}
+
+/* Layout */
 .container-editorial {
   width: 100%;
   max-width: var(--container-max);
@@ -106,37 +169,181 @@
 }
 
 .section-pad {
-  padding-block: 3.5rem;
+  padding-block: clamp(56px, 7vw, 104px);
 }
 
-@media (min-width: 768px) {
-  .section-pad {
-    padding-block: 5rem;
+/* Sections: flush, full width, alternating paper/white with a hairline between (DESIGN.md §4). */
+.panel-stack {
+  display: flex;
+  flex-direction: column;
+}
+.panel {
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+}
+.panel:nth-child(even) {
+  background: var(--white);
+}
+.panel-dark,
+.panel.panel-dark {
+  background: var(--charcoal);
+  color: var(--on-dark);
+  border-top-color: var(--charcoal);
+}
+/* Shares the header's content edge: same max width and gutter as .container-editorial (DESIGN.md §4). */
+.panel-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-block: var(--section-y);
+}
+
+.card {
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+.card-stone {
+  background: var(--stone);
+}
+
+/* Media frame: rounded, image zooms slightly on hover of a linked parent. */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--stone);
+}
+.media img,
+.media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms var(--ease);
+}
+a:hover .media img,
+.media-link:hover .media img {
+  transform: scale(1.03);
+}
+
+/* Gallery marquee (DESIGN.md §5.11): two copies of the row slide left forever;
+   hover, keyboard focus, the Pause toggle and an open viewer all stop it. */
+.gallery-marquee {
+  overflow: hidden;
+}
+.gallery-marquee-track {
+  animation: gallery-marquee 45s linear infinite;
+}
+.gallery-marquee:hover .gallery-marquee-track,
+.gallery-marquee:focus-within .gallery-marquee-track,
+.gallery-marquee[data-paused] .gallery-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes gallery-marquee {
+  to {
+    transform: translateX(calc(-50% - 0.375rem));
+  }
+}
+@media (min-width: 640px) {
+  @keyframes gallery-marquee {
+    to {
+      transform: translateX(calc(-50% - 0.5rem));
+    }
   }
 }
 
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Buttons (DESIGN.md §5.2) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+.btn-primary:hover {
+  background: var(--accent-deep);
+}
+.btn-dark {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+.btn-dark:hover {
+  background: #2a2d33;
+}
+.btn-light {
+  background: var(--white);
+  color: var(--ink);
+}
+.btn-light:hover {
+  background: var(--stone);
+}
+.btn-ghost {
+  background: transparent;
+  color: inherit;
+  border-color: var(--rule-strong);
+}
+.btn-ghost:hover {
+  border-color: currentColor;
+}
+
+.text-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+/* Legacy surfaces (inner pages) */
 .surface-paper,
 .surface-obsidian,
 .surface-ivory {
-  background-color: var(--bg-paper);
-  color: var(--text-dark);
+  background-color: var(--paper);
+  color: var(--ink);
 }
 
 .surface-stone,
 .surface-charcoal,
 .surface-ivory-warm {
-  background-color: var(--bg-stone);
-  color: var(--text-dark);
+  background-color: var(--stone);
+  color: var(--ink);
 }
 
 .surface-white {
-  background-color: var(--bg-white);
-  color: var(--text-dark);
+  background-color: var(--white);
+  color: var(--ink);
 }
 
 .surface-slate {
-  background-color: var(--bg-slate-footer);
-  color: var(--text-footer);
+  background-color: var(--charcoal);
+  color: var(--on-dark);
 }
 
 .touch-target {
@@ -150,11 +357,11 @@
   left: 16px;
   z-index: 1000;
   padding: 12px 16px;
-  background: var(--brand-accent);
+  background: var(--accent);
   color: var(--text-on-accent);
   font-weight: 600;
-  border-radius: var(--radius-sm);
-  transition: top var(--duration-fast) ease;
+  border-radius: var(--radius-md);
+  transition: top var(--duration-fast) var(--ease);
 }
 
 .skip-link:focus {
@@ -168,46 +375,24 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-
-@keyframes gallery-marquee-left {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
 }
 
-@keyframes gallery-marquee-right {
+/* Original header ticker (grandfathered, DESIGN.md §5.1) */
+@keyframes header-ticker {
   0% {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-header-ticker {
-  animation: gallery-marquee-left 28s linear infinite;
+  animation: header-ticker 28s linear infinite;
 }
 
 .header-ticker-group:hover .animate-header-ticker,
 .header-ticker-group:focus-within .animate-header-ticker {
-  animation-play-state: paused;
-}
-
-.animate-gallery-left {
-  animation: gallery-marquee-left 34s linear infinite;
-}
-
-.animate-gallery-right {
-  animation: gallery-marquee-right 38s linear infinite;
-}
-
-.gallery-stream-group:hover .animate-gallery-left,
-.gallery-stream-group:hover .animate-gallery-right,
-.gallery-stream-group:focus-within .animate-gallery-left,
-.gallery-stream-group:focus-within .animate-gallery-right {
   animation-play-state: paused;
 }
 

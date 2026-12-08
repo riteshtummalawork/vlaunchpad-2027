@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { COMPETITION_TRACKS, STARTUP_JOURNEY } from '@/data/competition';
 import { usePageMeta } from '@/utils/seo';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -27,7 +26,7 @@ export default function CompetitionPage() {
 
       <section className="surface-paper py-20 md:py-24 border-b border-[var(--border-light)]">
         <div className="container-editorial space-y-10">
-          <h2 className="font-display font-extrabold text-3xl text-[var(--text-dark)]">
+          <h2 className="font-display font-semibold text-3xl text-[var(--text-dark)]">
             Five Core Venture Tracks
           </h2>
 
@@ -40,7 +39,7 @@ export default function CompetitionPage() {
                     key={track.id}
                     type="button"
                     onClick={() => setSelectedTrackId(track.id)}
-                    className={`touch-target text-left px-5 py-4 rounded-xl border transition-colors flex items-center justify-between gap-3 ${
+                    className={`touch-target text-left px-5 py-4 rounded-[var(--radius-md)] border transition-colors flex items-center justify-between gap-3 ${
                       active
                         ? 'bg-[var(--text-dark)] text-[var(--text-on-accent)] border-[var(--text-dark)]'
                         : 'bg-[var(--bg-white)] text-[var(--text-dark)] border-[var(--border-light)] hover:border-[var(--border-light-strong)]'
@@ -58,21 +57,17 @@ export default function CompetitionPage() {
                         {track.name}
                       </div>
                     </div>
-                    <ArrowRight
-                      className={`w-4 h-4 shrink-0 ${active ? 'text-[var(--text-on-accent)]' : 'opacity-40'}`}
-                      aria-hidden="true"
-                    />
                   </button>
                 );
               })}
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl bg-[var(--bg-white)] text-[var(--text-dark)] p-7 sm:p-10 border border-[var(--border-light)] flex flex-col justify-between">
+            <div className="lg:col-span-7 rounded-[var(--radius-md)] bg-[var(--bg-white)] text-[var(--text-dark)] p-7 sm:p-10 border border-[var(--border-light)] flex flex-col justify-between">
               <div className="space-y-5">
                 <span className="text-xs font-semibold text-[var(--brand-accent)]">
                   {activeTrack.code} Track Specification
                 </span>
-                <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-[var(--text-dark)]">
+                <h3 className="font-display font-semibold text-2xl sm:text-4xl text-[var(--text-dark)]">
                   {activeTrack.name}
                 </h3>
                 <p className="text-[var(--text-dark-muted)] text-base sm:text-lg leading-relaxed">
@@ -102,7 +97,6 @@ export default function CompetitionPage() {
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--brand-accent)] hover:underline"
                 >
                   <span>Review Eligibility &amp; Judging Rubric</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <RegistrationButton size="sm" />
               </div>
@@ -113,11 +107,11 @@ export default function CompetitionPage() {
 
       <section className="surface-stone py-20 md:py-24">
         <div className="container-editorial space-y-8">
-          <h2 className="font-display font-extrabold text-3xl text-[var(--text-dark)]">
+          <h2 className="font-display font-semibold text-3xl text-[var(--text-dark)]">
             Six-Stage Evaluation Pipeline
           </h2>
 
-          <div className="divide-y divide-[var(--border-light)] border-t border-b border-[var(--border-light)] bg-[var(--bg-white)] rounded-xl px-6">
+          <div className="divide-y divide-[var(--border-light)] border-t border-b border-[var(--border-light)] bg-[var(--bg-white)] rounded-[var(--radius-md)] px-6">
             {STARTUP_JOURNEY.map((stage) => (
               <div
                 key={stage.step}

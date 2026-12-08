@@ -24,7 +24,7 @@ export default function EligibilityPage() {
         <div className="container-editorial grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-12">
             <div className="space-y-4">
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-dark)]">
+              <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text-dark)]">
                 Who Can Apply
               </h2>
               <ul className="space-y-3 list-none p-0 m-0">
@@ -38,7 +38,7 @@ export default function EligibilityPage() {
             </div>
 
             <div className="space-y-4 pt-8 border-t border-[var(--border-light)]">
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-dark)]">
+              <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text-dark)]">
                 General Competition Guidelines
               </h2>
               <ol className="space-y-3 pl-5 text-[var(--text-dark-muted)]">
@@ -51,14 +51,14 @@ export default function EligibilityPage() {
             </div>
 
             <div className="space-y-5 pt-8 border-t border-[var(--border-light)]">
-              <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-dark)]">
+              <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text-dark)]">
                 Evaluation Pillars
               </h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 {ELIGIBILITY_CONFIG.evaluationCriteria.map((crit, idx) => (
                   <div
                     key={crit.title}
-                    className="p-5 rounded-xl border border-[var(--border-light)] bg-[var(--bg-white)]"
+                    className="p-5 rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)]"
                   >
                     <span className="font-mono-tech text-xs text-[var(--brand-accent)]">
                       Criterion 0{idx + 1}
@@ -74,7 +74,7 @@ export default function EligibilityPage() {
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28 rounded-2xl bg-[var(--bg-white)] text-[var(--text-dark)] p-7 sm:p-8 border border-[var(--border-light)] space-y-6">
+            <div className="lg:sticky lg:top-28 rounded-[var(--radius-md)] bg-[var(--bg-white)] text-[var(--text-dark)] p-7 sm:p-8 border border-[var(--border-light)] space-y-6">
               <div className="flex items-center gap-2.5 text-[var(--brand-gold)] text-sm font-semibold">
                 <FileText className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />
                 <span>2027 Key Parameters</span>

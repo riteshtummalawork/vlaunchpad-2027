@@ -54,11 +54,11 @@ export default function SpeakersPage() {
             {filtered.map((person) => (
               <article
                 key={person.id}
-                className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 flex flex-col justify-between"
+                className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-6 flex flex-col justify-between"
               >
                 <div>
                   {person.photoSrc ? (
-                    <div className="aspect-[16/10] rounded-xl overflow-hidden mb-5">
+                    <div className="aspect-[16/10] rounded-[var(--radius-md)] overflow-hidden mb-5">
                       <img src={person.photoSrc} alt={person.name} className="w-full h-full object-cover" />
                     </div>
                   ) : (

@@ -1,117 +1,82 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { STARTUP_JOURNEY } from '@/data/competition';
-import { RevealText } from '@/components/animations/RevealText';
+import { SectionHead } from '@/components/ui/SectionHead';
 
+/**
+ * DESIGN.md §5.7: six stages on one timeline. Hovering, focusing or tapping a stage
+ * expands it in place (wider on desktop, taller on phones) to show its details.
+ */
 export function StartupJourneySection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const current = STARTUP_JOURNEY[activeIndex];
+  const [active, setActive] = useState<number | null>(null);
 
   return (
-    <section className="surface-stone py-20 md:py-24 border-b border-[var(--border-light)]">
-      <div className="container-editorial space-y-10">
-        <RevealText>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2
-              className="font-display font-extrabold text-[var(--text-dark)]"
-              style={{ fontSize: 'var(--text-h2)' }}
-            >
-              The Six-Stage Startup Journey
-            </h2>
-            <Link
-              to="/competition"
-              className="touch-target inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-dark)] hover:text-[var(--brand-accent)] transition-colors"
-            >
-              <span>Explore Competition &amp; Tracks</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+    <section className="panel" aria-labelledby="journey-heading">
+      <div className="panel-inner">
+        <SectionHead
+          id="journey-heading"
+          title="The six-stage startup journey"
+          actions={
+            <Link to="/competition" className="text-link inline-flex items-center min-h-[44px]">
+              Competition and tracks
             </Link>
-          </div>
-        </RevealText>
-
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5 space-y-2.5" role="tablist" aria-label="Startup Journey Stages">
-            {STARTUP_JOURNEY.map((stage, idx) => {
-              const selected = idx === activeIndex;
-              return (
+          }
+        />
+        <ol
+          className="relative list-none p-0 m-0 flex flex-col lg:flex-row gap-y-5 lg:gap-x-6"
+          onMouseLeave={() => setActive(null)}
+        >
+          {/* The line the dots sit on: horizontal on desktop, vertical on phones. */}
+          <span aria-hidden="true" className="absolute bg-[var(--rule-strong)] left-[13px] top-2 bottom-2 w-px lg:left-0 lg:right-0 lg:top-[13px] lg:bottom-auto lg:w-auto lg:h-px" />
+          {STARTUP_JOURNEY.map((stage, idx) => {
+            const open = active === idx;
+            return (
+              <li
+                key={stage.step}
+                onMouseEnter={() => setActive(idx)}
+                style={{ '--grow': open ? 2.6 : 1 } as CSSProperties}
+                className="relative min-w-0 lg:[flex:var(--grow)_1_0%] transition-[flex-grow] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none"
+              >
                 <button
-                  key={stage.step}
                   type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`touch-target w-full text-left px-4 py-3.5 rounded-xl border transition-colors flex items-center justify-between gap-4 ${
-                    selected
-                      ? 'bg-[var(--text-dark)] text-[var(--text-on-accent)] border-[var(--text-dark)]'
-                      : 'bg-[var(--bg-white)] text-[var(--text-dark)] border-[var(--border-light)] hover:border-[var(--border-light-strong)]'
-                  }`}
+                  aria-expanded={open}
+                  aria-controls={`stage-detail-${stage.step}`}
+                  onFocus={(event) => {
+                    /* Keyboard focus opens; a tap's focus is handled by onClick so it doesn't open then close. */
+                    if (event.currentTarget.matches(':focus-visible')) setActive(idx);
+                  }}
+                  onClick={() => setActive(open ? null : idx)}
+                  className="w-full text-left flex lg:flex-col gap-4 lg:gap-5 rounded-[var(--radius-sm)]"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <span
-                      className={`font-mono-tech text-xs px-2 py-1 rounded ${
-                        selected
-                          ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]'
-                          : 'bg-[var(--bg-stone)] text-[var(--text-dark-muted)]'
-                      }`}
-                    >
-                      0{stage.step}
-                    </span>
-                    <span className="font-display font-bold text-base">{stage.title}</span>
-                  </div>
                   <span
-                    className={`text-xs font-medium ${
-                      selected ? 'text-[var(--text-footer-muted)]' : 'text-[var(--text-dark-muted)]'
+                    className={`relative z-10 shrink-0 w-[27px] h-[27px] rounded-full text-[13px] font-semibold tabular flex items-center justify-center text-[var(--on-dark)] transition-colors duration-200 ${
+                      open ? 'bg-[var(--accent)]' : 'bg-[var(--ink)]'
                     }`}
                   >
-                    {stage.phase}
+                    {stage.step}
+                  </span>
+                  <span className="block">
+                    <span className="block text-[17px] font-semibold leading-snug tracking-[-0.01em]">{stage.title}</span>
+                    <span className="block mt-1 text-[length:var(--text-caption)] text-[var(--muted)] tabular">{stage.dateStatus}</span>
                   </span>
                 </button>
-              );
-            })}
-          </div>
-
-          <div
-            role="tabpanel"
-            className="lg:col-span-7 rounded-2xl bg-[var(--bg-white)] text-[var(--text-dark)] p-7 sm:p-10 flex flex-col justify-between border border-[var(--border-light)]"
-          >
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-light)] pb-4">
-                <span className="text-xs font-semibold text-[var(--brand-accent)]">
-                  {current.code} ({current.phase})
-                </span>
-                <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--bg-stone)] text-[var(--text-dark)]">
-                  {current.dateStatus}
-                </span>
-              </div>
-
-              <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-[var(--text-dark)]">
-                {current.title}
-              </h3>
-
-              <p className="text-[var(--text-dark-muted)] text-base sm:text-lg leading-relaxed">
-                {current.summary}
-              </p>
-            </div>
-
-            <div className="mt-10 pt-6 border-t border-[var(--border-light)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <div className="text-xs text-[var(--text-dark-muted)]">
-                  Stage Output
+                <div
+                  id={`stage-detail-${stage.step}`}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none ${
+                    open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="pt-3 pl-[43px] lg:pl-0 max-w-[42ch]">
+                      <p className="text-[15px] leading-relaxed text-[var(--muted)]">{stage.summary}</p>
+                      <p className="mt-2 text-[length:var(--text-caption)] font-medium text-[var(--ink)]">{stage.deliverable}</p>
+                    </div>
+                  </div>
                 </div>
-                <div className="text-sm font-semibold text-[var(--text-dark)] mt-1">
-                  {current.deliverable}
-                </div>
-              </div>
-              <Link
-                to="/eligibility"
-                className="touch-target inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand-accent)] hover:underline"
-              >
-                <span>Check Eligibility &amp; Rules</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

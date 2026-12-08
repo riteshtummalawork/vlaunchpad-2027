@@ -23,26 +23,17 @@ export function RegistrationButton({
   const safeUrl = getSafeExternalUrl(url);
   const label = isOpen ? ctaLabel : compact ? 'Opening Soon' : closedLabel;
 
-  const sizeClasses =
-    size === 'sm'
-      ? 'px-4 py-2.5 text-sm'
-      : size === 'lg'
-        ? 'px-7 py-4 text-base'
-        : 'px-5 py-3 text-sm';
+  const sizeClasses = size === 'sm' ? 'min-h-[44px] px-4 text-sm' : size === 'lg' ? 'px-7 text-base' : '';
 
   const variantClasses =
-    variant === 'primary'
-      ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)] hover:bg-[var(--brand-accent-hover)] border border-transparent'
-      : variant === 'outline-dark'
-        ? 'bg-transparent text-[var(--text-dark)] border border-[var(--border-light-strong)] hover:border-[var(--text-dark)]'
-        : 'bg-[var(--bg-white)] text-[var(--text-dark)] border border-[var(--border-light-strong)] hover:bg-[var(--bg-stone)]';
+    variant === 'primary' ? 'btn-primary' : variant === 'outline-dark' ? 'btn-ghost' : 'btn-light';
 
-  const isFullWidth = className.includes('w-full');
-  const sharedClass = `touch-target inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-tight whitespace-nowrap transition-colors duration-200 ${sizeClasses} ${variantClasses} ${className}`;
+  const sharedClass = `btn ${variantClasses} ${sizeClasses} whitespace-nowrap ${className}`;
+  const wrapperWidth = className.includes('sm:w-auto') ? 'w-full sm:w-auto' : className.includes('w-full') ? 'w-full' : '';
 
   if (!forcePageLink && isOpen && safeUrl) {
     return (
-      <MagneticButton className={isFullWidth ? 'w-full' : ''}>
+      <MagneticButton className={wrapperWidth}>
         <a
           href={safeUrl}
           target="_blank"
@@ -51,16 +42,16 @@ export function RegistrationButton({
         >
           <span>{label}</span>
           <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span className="sr-only">(opens in a new tab)</span>
         </a>
       </MagneticButton>
     );
   }
 
   return (
-    <MagneticButton className={isFullWidth ? 'w-full' : ''}>
+    <MagneticButton className={wrapperWidth}>
       <Link to="/register" className={sharedClass}>
-        <span>{label}</span>
-        <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+        {label}
       </Link>
     </MagneticButton>
   );

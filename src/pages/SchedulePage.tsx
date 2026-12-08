@@ -25,7 +25,7 @@ export default function SchedulePage() {
 
       <section className="surface-paper py-20 md:py-24 border-b border-[var(--border-light)]">
         <div className="container-editorial space-y-10">
-          <h2 className="font-display font-extrabold text-3xl text-[var(--text-dark)]">
+          <h2 className="font-display font-semibold text-3xl text-[var(--text-dark)]">
             2027 Competition Milestones
           </h2>
 
@@ -33,7 +33,7 @@ export default function SchedulePage() {
             {SCHEDULE_CONFIG.milestones.map((ms) => (
               <article
                 key={ms.id}
-                className="relative rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-6 sm:p-7"
+                className="relative rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-6 sm:p-7"
               >
                 <span
                   aria-hidden="true"
@@ -62,7 +62,7 @@ export default function SchedulePage() {
       <section className="surface-stone py-20 md:py-24">
         <div className="container-editorial space-y-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <h2 className="font-display font-extrabold text-3xl text-[var(--text-dark)]">
+            <h2 className="font-display font-semibold text-3xl text-[var(--text-dark)]">
               Grand Finale Day Structure
             </h2>
             <div className="inline-flex items-center gap-2 text-xs text-[var(--text-dark-muted)]">
@@ -71,7 +71,7 @@ export default function SchedulePage() {
             </div>
           </div>
 
-          <div className="divide-y divide-[var(--border-light)] border-t border-b border-[var(--border-light)] bg-[var(--bg-white)] rounded-xl px-6">
+          <div className="divide-y divide-[var(--border-light)] border-t border-b border-[var(--border-light)] bg-[var(--bg-white)] rounded-[var(--radius-md)] px-6">
             {SCHEDULE_CONFIG.summitDayAgenda.map((item) => (
               <div key={item.id} className="py-6 grid gap-4 md:grid-cols-12 md:items-center">
                 <div className="md:col-span-3 flex items-center gap-2 text-xs font-medium text-[var(--brand-gold)]">

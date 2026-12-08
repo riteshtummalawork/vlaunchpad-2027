@@ -1,147 +1,39 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowDown, ArrowRight } from 'lucide-react';
 import { EVENT_CONFIG } from '@/data/event';
-import { RevealText } from '@/components/animations/RevealText';
-import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
+import { COMPETITION_TRACKS } from '@/data/competition';
 
-const EASE_OUT = [0.16, 1, 0.3, 1] as const;
-
-const PILLARS = [
-  { code: '01', name: 'Ideate' },
-  { code: '02', name: 'Validate' },
-  { code: '03', name: 'Launch' },
-];
-
-function ChevronBackdrop() {
-  // Uniform desktop chevron geometry inside 220x110 horizontal band with non-scaling stroke
-  return (
-    <svg
-      viewBox="0 0 220 110"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      className="hidden md:block absolute inset-0 w-full h-full pointer-events-none"
-    >
-      <polygon
-        points="2,2 194,2 218,55 194,108 2,108 24,55"
-        fill="var(--bg-white)"
-        stroke="var(--brand-accent)"
-        strokeOpacity="0.65"
-        strokeWidth="2"
-        strokeLinejoin="round"
-        vectorEffect="non-scaling-stroke"
-        className="transition-[stroke-opacity,fill] duration-200 group-hover:[stroke-opacity:1]"
-      />
-    </svg>
-  );
-}
+/* DESIGN.md §5.6: official figures only (no "proposed" values). Two from the stats data, one counted from the tracks. */
+const FIGURE_IDS = ['editions-completed', 'edition5-registrations'];
 
 export function AboutEditorialSection() {
-  const reducedMotion = useReducedMotionPreference();
+  const figures = [
+    ...FIGURE_IDS.map((id) => EVENT_CONFIG.stats.find((s) => s.id === id))
+      .filter((s): s is NonNullable<typeof s> => Boolean(s))
+      .map((s) => ({ id: s.id, value: s.value === null ? s.displayFallback : `${s.value}${s.suffix ?? ''}`, label: s.label })),
+    { id: 'tracks', value: String(COMPETITION_TRACKS.length), label: 'Venture Tracks (2027)' },
+  ];
 
   return (
-    <section
-      aria-label="About V-LaunchPad"
-      className="surface-white py-20 md:py-24 border-b border-[var(--border-light)]"
-    >
-      <div className="container-editorial">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5 space-y-5">
-            <RevealText>
-              <h2
-                className="font-display font-extrabold text-[var(--text-dark)]"
-                style={{ fontSize: 'var(--text-h2)' }}
-              >
-                Where campus ideas meet venture discipline
-              </h2>
-            </RevealText>
-            <RevealText delay={0.08}>
-              <p className="text-[var(--text-dark-muted)] leading-relaxed">
-                {EVENT_CONFIG.description}
-              </p>
-              <div className="pt-4 flex flex-wrap gap-3">
-                <Link
-                  to="/about"
-                  className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[var(--text-dark)] text-[var(--text-on-accent)] text-sm font-semibold hover:bg-[var(--brand-accent)] transition-colors"
-                >
-                  <span>Read Full Overview</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/organisers"
-                  className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-light-strong)] text-[var(--text-dark)] text-sm font-semibold hover:bg-[var(--bg-stone)] transition-colors"
-                >
-                  <span>Meet the Organisers</span>
-                </Link>
-              </div>
-            </RevealText>
-          </div>
-
-          <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-paper)] p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[var(--border-light)]">
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-[var(--text-dark)]">
-                  Three-Stage Venture Trajectory
-                </h3>
-                <span className="text-xs font-medium text-[var(--text-dark-muted)]">
-                  VSB, IIEC, V-TBIF at VIT-AP
-                </span>
-              </div>
-
-              <div className="pt-6 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-1.5 items-stretch">
-                {PILLARS.map((pillar, idx) => (
-                  <div key={pillar.code} className="flex flex-col">
-                    <motion.div
-                      initial={reducedMotion ? false : { opacity: 0, x: -10 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.35, delay: idx * 0.08, ease: EASE_OUT }}
-                      className="group relative flex-1 rounded-xl md:rounded-none border md:border-0 border-[var(--brand-accent)]/45 bg-[var(--bg-white)] md:bg-transparent px-5 py-4 md:pl-9 md:pr-8 md:py-6 flex flex-col justify-center transition-transform duration-200 hover:-translate-y-0.5"
-                    >
-                      <ChevronBackdrop />
-
-                      <div className="relative z-10 flex md:flex-col items-center md:items-start justify-center gap-2.5 md:gap-1">
-                        <span className="font-mono-tech text-xs font-semibold text-[var(--brand-accent)]">
-                          {pillar.code}
-                        </span>
-                        <h4 className="font-display font-bold text-lg sm:text-xl text-[var(--text-dark)]">
-                          {pillar.name}
-                        </h4>
-                      </div>
-                    </motion.div>
-
-                    {idx < PILLARS.length - 1 && (
-                      <div aria-hidden="true" className="flex md:hidden justify-center pt-2">
-                        <span className="w-7 h-7 rounded-full border border-[var(--brand-accent)]/45 bg-[var(--bg-white)] flex items-center justify-center text-[var(--brand-accent)]">
-                          <ArrowDown className="w-3.5 h-3.5" />
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 pt-2 border-t border-[var(--border-light)]">
-              <div className="space-y-2 pt-4">
-                <h3 className="font-display font-bold text-lg text-[var(--text-dark)]">
-                  {EVENT_CONFIG.organisers.primaryUnit}
-                </h3>
-                <p className="text-sm text-[var(--text-dark-muted)]">
-                  Driving business strategy, financial rigour, and national entrepreneurship leadership at VIT-AP University.
-                </p>
-              </div>
-              <div className="space-y-2 pt-4">
-                <h3 className="font-display font-bold text-lg text-[var(--text-dark)]">
-                  {EVENT_CONFIG.organisers.coHostUnit} &amp; V-TBIF
-                </h3>
-                <p className="text-sm text-[var(--text-dark-muted)]">
-                  Enabling prototype translation, patent awareness, and early-stage venture incubation.
-                </p>
-              </div>
-            </div>
-          </div>
+    <section aria-labelledby="about-heading" className="panel">
+      <div className="panel-inner">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-10 md:pb-12">
+          <h2 id="about-heading" className="h2 max-w-[24ch]">
+            Where campus ideas meet venture discipline
+          </h2>
+          <Link to="/about" className="text-link inline-flex items-center min-h-[44px] shrink-0">
+            About V-LaunchPad
+          </Link>
         </div>
+        <dl className="grid grid-cols-1 sm:grid-cols-3 border-t border-[var(--rule)] m-0">
+          {figures.map((stat) => (
+            <div key={stat.id} className="pt-6 sm:pt-8 pb-2 sm:pr-8 sm:[&:not(:first-child)]:pl-8 sm:[&:not(:first-child)]:border-l border-[var(--rule)]">
+              <dd className="m-0 tabular font-semibold leading-none tracking-[-0.03em]" style={{ fontSize: 'clamp(2.25rem, 4vw, 3.25rem)' }}>
+                {stat.value}
+              </dd>
+              <dt className="mt-3 text-[15px] text-[var(--muted)]">{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

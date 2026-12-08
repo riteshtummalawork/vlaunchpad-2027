@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { EVENT_CONFIG } from '@/data/event';
 import { usePageMeta } from '@/utils/seo';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -22,11 +21,11 @@ export default function AboutPage() {
         breadcrumbLabel="About V-LaunchPad"
       />
 
-      <section className="surface-paper py-20 md:py-28 border-b border-[var(--border-light)]">
+      <section className="surface-paper py-[var(--section-y)] border-b border-[var(--border-light)]">
         <div className="container-editorial grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-5">
             <RevealText>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--text-dark)]">
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[var(--text-dark)]">
                 Bridging university research and commercial ventures
               </h2>
             </RevealText>
@@ -61,7 +60,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="surface-stone py-16 md:py-24">
+      <section className="surface-stone py-[var(--section-y)]">
         <div className="container-editorial flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div className="space-y-2 max-w-xl">
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-dark)]">
@@ -77,7 +76,6 @@ export default function AboutPage() {
               className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[var(--text-dark)] text-sm font-semibold hover:bg-[var(--bg-paper)] transition-colors"
             >
               <span>Competition &amp; Tracks</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <RegistrationButton />
           </div>

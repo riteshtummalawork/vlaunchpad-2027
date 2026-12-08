@@ -1,159 +1,110 @@
-import { useEffect, useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, Images } from 'lucide-react';
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'framer-motion';
 import { EVENT_CONFIG } from '@/data/event';
 import { GALLERY_CONFIG, type GalleryItem } from '@/data/gallery';
-import { RevealText } from '@/components/animations/RevealText';
+import { SectionHead } from '@/components/ui/SectionHead';
+import { GalleryViewer } from '@/components/ui/GalleryViewer';
 import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
 
-gsap.registerPlugin(ScrollTrigger);
-
-function GalleryStreamCard({ item }: { item: GalleryItem }) {
-  return (
-    <Link
-      to="/gallery"
-      className="group shrink-0 w-[180px] sm:w-[205px] md:w-[220px] rounded-xl overflow-hidden border border-[var(--border-light)] bg-[var(--bg-white)] text-[var(--text-dark)] flex flex-col justify-between hover:border-[var(--brand-accent)] transition-colors"
-    >
-      <div className="aspect-[16/10] overflow-hidden flex items-center justify-center bg-[var(--bg-stone)]">
-        <img
-          src={item.src}
-          alt={item.title}
-          loading="eager"
-          decoding="async"
-          className="w-full h-full object-cover"
-        />
-      </div>
-      <div className="p-3 flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <span className="text-[11px] font-medium text-[var(--brand-accent)] block truncate">
-            {item.edition}, {item.category}
-          </span>
-          <h3 className="font-display font-bold text-xs sm:text-sm text-[var(--text-dark)] mt-0.5 truncate">
-            {item.title}
-          </h3>
-        </div>
-        <ArrowRight
-          className="w-3.5 h-3.5 text-[var(--text-dark-muted)] group-hover:text-[var(--text-dark)] shrink-0"
-          aria-hidden="true"
-        />
-      </div>
-    </Link>
-  );
-}
-
 /**
- * Dual-row kinetic gallery showcase: opposite-direction smooth stream combined with
- * GSAP ScrollTrigger horizontal parallax shift as the visitor scrolls past.
+ * DESIGN.md §5.11: an endless, self-moving row of photos. It pauses on hover, on keyboard
+ * focus, with the Pause toggle (WCAG 2.2.2) and while the viewer is open. Clicking a
+ * photo opens the full-screen viewer, growing out of its thumbnail. Reduced motion: a static grid.
  */
 export function GalleryPreviewSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const row1ParallaxRef = useRef<HTMLDivElement>(null);
-  const row2ParallaxRef = useRef<HTMLDivElement>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const reducedMotion = useReducedMotionPreference();
-
-  useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
-    const ctx = gsap.context(() => {
-      if (row1ParallaxRef.current) {
-        gsap.fromTo(
-          row1ParallaxRef.current,
-          { x: 24 },
-          {
-            x: -48,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.7,
-            },
-          }
-        );
-      }
-      if (row2ParallaxRef.current) {
-        gsap.fromTo(
-          row2ParallaxRef.current,
-          { x: -48 },
-          {
-            x: 24,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.7,
-            },
-          }
-        );
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
 
   if (!EVENT_CONFIG.visibility.showGallery) return null;
 
   const items = GALLERY_CONFIG.items;
-  const rowA = [...items, ...items];
-  const rowB = [...[...items].reverse(), ...[...items].reverse()];
+
+  const closeViewer = () => {
+    const index = openIndex;
+    setOpenIndex(null);
+    if (index !== null) requestAnimationFrame(() => triggerRefs.current[index]?.focus());
+  };
+
+  const photo = (item: GalleryItem, index: number, copy: boolean) => (
+    <li
+      key={`${copy ? 'copy' : 'main'}-${item.id}`}
+      aria-hidden={copy || undefined}
+      className={reducedMotion ? '' : 'shrink-0 w-[72vw] sm:w-[40vw] lg:w-[30vw] max-w-[460px]'}
+    >
+      <button
+        type="button"
+        tabIndex={copy ? -1 : undefined}
+        ref={copy ? undefined : (node) => {
+          triggerRefs.current[index] = node;
+        }}
+        onClick={() => setOpenIndex(index)}
+        aria-label={copy ? undefined : `Open photo ${index + 1}: ${item.title}, ${item.edition}`}
+        className="media-link block w-full text-left"
+      >
+        {!copy && openIndex === index ? (
+          <div className="aspect-[16/10] rounded-[var(--radius-md)] bg-[var(--stone)]" />
+        ) : (
+          <motion.div layoutId={copy ? undefined : `gallery-photo-${item.id}`} className="media aspect-[16/10]">
+            <img src={item.src} alt="" loading="lazy" decoding="async" />
+          </motion.div>
+        )}
+      </button>
+    </li>
+  );
+
+  const stopped = paused || openIndex !== null;
 
   return (
-    <section
-      ref={sectionRef}
-      className="surface-stone py-20 md:py-24 border-b border-[var(--border-light)] overflow-hidden"
-    >
-      <div className="container-editorial mb-10">
-        <RevealText>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h2
-              className="font-display font-extrabold text-[var(--text-dark)]"
-              style={{ fontSize: 'var(--text-h2)' }}
-            >
-              Inside The LaunchPad
-            </h2>
-            <Link
-              to="/gallery"
-              className="touch-target inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[var(--text-dark)] text-[var(--text-on-accent)] text-sm font-semibold hover:bg-[var(--brand-accent)] transition-colors shrink-0"
-            >
-              <Images className="w-4 h-4" aria-hidden="true" />
-              <span>Open Full Gallery</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </RevealText>
+    <section className="panel" aria-labelledby="gallery-heading">
+      <div className="panel-inner !pb-0">
+        <SectionHead
+          id="gallery-heading"
+          title="Inside the LaunchPad"
+          actions={
+            <div className="flex items-center gap-6">
+              {!reducedMotion && (
+                <button
+                  type="button"
+                  onClick={() => setPaused((value) => !value)}
+                  aria-pressed={paused}
+                  className="text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)] min-h-[44px] inline-flex items-center"
+                >
+                  {paused ? 'Play' : 'Pause'}
+                </button>
+              )}
+              <Link to="/gallery" className="text-link inline-flex items-center min-h-[44px]">
+                Open the gallery
+              </Link>
+            </div>
+          }
+        />
       </div>
 
-      <div className="gallery-stream-group space-y-5">
-        <div className="w-full overflow-hidden">
-          <div ref={row1ParallaxRef} className="w-max">
-            <div
-              className={`flex gap-5 px-4 ${
-                reducedMotion ? 'overflow-x-auto max-w-[100vw]' : 'animate-gallery-left'
-              }`}
-            >
-              {rowA.map((item, idx) => (
-                <GalleryStreamCard key={`row1-${item.id}-${idx}`} item={item} />
-              ))}
+      <MotionConfig reducedMotion="user" transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}>
+        <LayoutGroup>
+          {reducedMotion ? (
+            <ul className="container-editorial grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 list-none my-0 pb-[var(--section-y)]">
+              {items.map((item, index) => photo(item, index, false))}
+            </ul>
+          ) : (
+            <div className="gallery-marquee pb-[var(--section-y)]" data-paused={stopped || undefined}>
+              <ul className="gallery-marquee-track flex gap-3 sm:gap-4 list-none p-0 m-0 w-max">
+                {items.map((item, index) => photo(item, index, false))}
+                {items.map((item, index) => photo(item, index, true))}
+              </ul>
             </div>
-          </div>
-        </div>
+          )}
 
-        <div className="w-full overflow-hidden">
-          <div ref={row2ParallaxRef} className="w-max">
-            <div
-              className={`flex gap-5 px-4 ${
-                reducedMotion ? 'overflow-x-auto max-w-[100vw]' : 'animate-gallery-right'
-              }`}
-            >
-              {rowB.map((item, idx) => (
-                <GalleryStreamCard key={`row2-${item.id}-${idx}`} item={item} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+          <AnimatePresence>
+            {openIndex !== null && (
+              <GalleryViewer items={items} index={openIndex} onIndexChange={setOpenIndex} onClose={closeViewer} />
+            )}
+          </AnimatePresence>
+        </LayoutGroup>
+      </MotionConfig>
     </section>
   );
 }

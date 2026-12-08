@@ -1,87 +1,38 @@
+import { Link } from 'react-router-dom';
 import { EVENT_CONFIG } from '@/data/event';
-import { AnimatedCounter } from '@/components/animations/AnimatedCounter';
-import { RevealText } from '@/components/animations/RevealText';
 
 export function StatsSection() {
   const historical = EVENT_CONFIG.stats.filter((s) => s.scope === 'historical');
   const upcoming2027 = EVENT_CONFIG.stats.filter((s) => s.scope === 'edition-2027');
 
   return (
-    <section className="surface-paper py-20 md:py-24 border-b border-[var(--border-light)]">
-      <div className="container-editorial space-y-12">
-        <RevealText>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <h2
-              className="font-display font-extrabold text-[var(--text-dark)]"
-              style={{ fontSize: 'var(--text-h2)' }}
-            >
-              Historical Legacy and 2027 Status
-            </h2>
-            <p className="text-sm text-[var(--text-dark-muted)] max-w-md">
-              Verified outcomes from Editions 1 to 5 paired with confirmed targets and awards for V-LaunchPad 2027.
-            </p>
-          </div>
-        </RevealText>
-
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-[var(--brand-accent)]">
-              Editions 1 to 5 Track Record (2022 to 2026)
-            </span>
-            <span className="h-px flex-1 bg-[var(--border-light)]" aria-hidden="true" />
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {historical.map((stat) => (
-              <div
-                key={stat.id}
-                className="p-6 sm:p-7 rounded-xl border border-[var(--border-light)] bg-[var(--bg-white)] flex flex-col justify-between"
-              >
-                <div>
-                  <div className="font-display font-extrabold text-4xl sm:text-5xl text-[var(--text-dark)]">
-                    <AnimatedCounter
-                      value={stat.value}
-                      suffix={stat.suffix}
-                      fallbackText={stat.displayFallback}
-                    />
-                  </div>
-                  <div className="font-semibold text-base text-[var(--brand-accent)] mt-2">
-                    {stat.label}
-                  </div>
-                </div>
-                <p className="text-xs text-[var(--text-dark-muted)] mt-4 leading-relaxed">
-                  {stat.note}
-                </p>
-              </div>
-            ))}
-          </div>
+    <section className="panel panel-dark">
+      <div className="panel-inner">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 md:pb-12">
+          <h2 className="h2 text-[var(--on-dark)]">Five editions in</h2>
+          <Link to="/previous-editions" className="btn btn-light self-start sm:self-auto">
+            See past editions
+          </Link>
         </div>
+        <dl className="grid sm:grid-cols-3 gap-x-10 gap-y-8 m-0">
+          {historical.map((stat) => (
+            <div key={stat.id}>
+              <dd className="m-0 tabular font-semibold leading-none tracking-[-0.03em]" style={{ fontSize: 'clamp(2.5rem, 4.5vw, 3.5rem)' }}>
+                {stat.value === null ? stat.displayFallback : `${stat.value}${stat.suffix ?? ''}`}
+              </dd>
+              <dt className="mt-3 text-[var(--on-dark-muted)]">{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
 
-        <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold text-[var(--brand-gold)]">
-              6th Edition (2027) Confirmed Highlights
-            </span>
-            <span className="h-px flex-1 bg-[var(--border-light)]" aria-hidden="true" />
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {upcoming2027.map((stat) => (
-              <div
-                key={stat.id}
-                className="p-6 rounded-xl border border-[var(--brand-accent)]/30 bg-[var(--bg-stone)]"
-              >
-                <div className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-dark)]">
-                  {stat.displayFallback}
-                </div>
-                <div className="font-semibold text-sm text-[var(--brand-accent)] mt-1.5">
-                  {stat.label}
-                </div>
-                <p className="text-xs text-[var(--text-dark-muted)] mt-3 leading-relaxed">
-                  {stat.note}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <dl className="mt-10 pt-8 border-t border-[var(--border-footer)] grid sm:grid-cols-3 gap-x-10 gap-y-6 m-0">
+          {upcoming2027.map((stat) => (
+            <div key={stat.id}>
+              <dd className="m-0 h3 tabular">{stat.displayFallback}</dd>
+              <dt className="mt-1 text-sm text-[var(--on-dark-muted)]">{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -3,8 +3,10 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { PRIMARY_NAV, type NavItem } from '@/data/navigation';
 import { RegistrationButton } from '@/components/ui/RegistrationButton';
+import { useDemoAuth } from '@/contexts/DemoAuthContext';
 
 export function Navbar() {
+  const { account } = useDemoAuth();
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -67,10 +69,8 @@ export function Navbar() {
     <>
       <header
         ref={navRef}
-        className={`fixed top-0 inset-x-0 z-50 flex flex-col transition-colors duration-200 border-b ${
-          scrolled
-            ? 'bg-[var(--bg-white)] border-[var(--border-light-strong)]'
-            : 'bg-[var(--bg-white)]/95 backdrop-blur-sm border-[var(--border-light)]'
+        className={`fixed top-0 inset-x-0 z-50 flex flex-col bg-[var(--paper)] border-b transition-colors duration-200 ${
+          scrolled ? 'border-[var(--rule-strong)]' : 'border-[var(--rule)]'
         }`}
       >
       <div
@@ -89,41 +89,39 @@ export function Navbar() {
                 <span className="text-[var(--brand-accent)] font-bold mr-1.5">*</span>
                 V-Launchpad 2027 Co-hosted by VIT-AP School of Business (VSB), Innovation, Incubation and Entrepreneurship Cell (IIEC), and V-TBIF
                 <span className="text-[var(--brand-accent)] font-bold mx-2">*</span>
-                VIT-AP UNIVERSITY
+                VIT-AP University
               </span>
             </span>
           ))}
         </div>
       </div>
 
-      <div className="container-editorial h-[77px] flex items-center justify-between gap-2 2xl:gap-4">
-        <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0">
+      {/* DESIGN.md §5.1 (pass 6): the bar runs the full screen width, 40px from each edge on desktop. */}
+      <div className="w-full px-[var(--gutter)] xl:px-10 h-[77px] flex items-center justify-between gap-2">
+        <NavLink
+          to="/"
+          aria-label="V-LaunchPad 2027 Home"
+          className="hidden xl:inline-flex touch-target items-center rounded-md transition-opacity hover:opacity-85 shrink-0"
+        >
+          <img
+            src="/assets/logos/vlaunchpad-nav-logo.png"
+            alt="V-LaunchPad 2027"
+            width={88}
+            height={45}
+            className="h-10 w-auto object-contain"
+          />
+        </NavLink>
+        {/* DESIGN.md §5.1 (pass 4): five items run edge to edge between the two logos (justify-between). */}
+        <nav aria-label="Primary Navigation" className="hidden xl:flex flex-1 items-center justify-between px-10">
           {PRIMARY_NAV.map((item) => {
-            if (item.id === 'home') {
-              return (
-                <NavLink
-                  key={item.id}
-                  to={item.to || '/'}
-                  aria-label="V-LaunchPad 2027 Home"
-                  className="touch-target inline-flex items-center pr-2 2xl:pr-3 mr-1 rounded-md transition-opacity hover:opacity-85 shrink-0"
-                >
-                  <img
-                    src="/assets/logos/vlaunchpad-nav-logo.png"
-                    alt="V-LaunchPad 2027"
-                    width={88}
-                    height={45}
-                    className="h-10 2xl:h-11 w-auto object-contain"
-                  />
-                </NavLink>
-              );
-            }
+            if (item.id === 'home') return null;
             if (!item.children) {
               return (
                 <NavLink
                   key={item.id}
                   to={item.to || '/'}
                   className={({ isActive }) =>
-                    `touch-target inline-flex items-center px-2.5 2xl:px-3.5 py-2.5 text-[14.5px] 2xl:text-[15.5px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                    `touch-target inline-flex items-center px-3 py-2.5 text-[15px] font-medium rounded-md transition-colors whitespace-nowrap ${
                       isActive
                         ? 'text-[var(--brand-accent)] bg-[var(--brand-accent-soft)] font-semibold'
                         : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
@@ -151,7 +149,7 @@ export function Navbar() {
                   aria-haspopup="menu"
                   aria-controls={`dropdown-${item.id}`}
                   onClick={() => setOpenDropdown((cur) => (cur === item.id ? null : item.id))}
-                  className={`touch-target inline-flex items-center gap-1 2xl:gap-1.5 px-2.5 2xl:px-3.5 py-2.5 text-[14.5px] 2xl:text-[15.5px] font-medium rounded-md transition-colors whitespace-nowrap ${
+                  className={`touch-target inline-flex items-center gap-1 px-3 py-2.5 text-[15px] font-medium rounded-md transition-colors whitespace-nowrap ${
                     active || isOpen
                       ? 'text-[var(--brand-accent)] bg-[var(--brand-accent-soft)] font-semibold'
                       : 'text-[var(--text-dark-muted)] hover:text-[var(--text-dark)] hover:bg-[var(--bg-stone)]'
@@ -159,7 +157,7 @@ export function Navbar() {
                 >
                   <span>{item.label}</span>
                   <ChevronDown
-                    className={`w-3.5 2xl:w-4 h-3.5 2xl:h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
                     aria-hidden="true"
                   />
                 </button>
@@ -201,26 +199,31 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden xl:flex flex-1 items-center justify-center px-2 2xl:px-4 min-w-0">
+        <div className="hidden xl:flex items-center gap-8 shrink-0">
           <a
             href="https://vitap.ac.in"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="VIT-AP University Official Website"
-            className="touch-target inline-flex items-center justify-center max-w-full transition-opacity hover:opacity-85"
+            className="touch-target inline-flex items-center justify-center shrink-0 transition-opacity hover:opacity-85"
           >
             <img
               src="/assets/logos/vitap-nav-logo.png"
               alt="VIT-AP University"
               width={154}
               height={42}
-              className="h-9 2xl:h-11 w-full max-w-[140px] 2xl:max-w-[175px] object-contain"
+              className="h-8 w-auto object-contain"
             />
           </a>
-        </div>
-
-        <div className="hidden xl:block shrink-0">
-          <RegistrationButton size="md" compact />
+          {/* The university and the action read as two things (pass 6). */}
+          <span aria-hidden="true" className="h-8 w-px bg-[var(--rule-strong)]" />
+          <NavLink
+            to={account ? '/dashboard' : '/sign-in'}
+            className="touch-target inline-flex items-center text-[15px] font-medium text-[var(--ink)] hover:underline underline-offset-4"
+          >
+            {account ? 'Dashboard' : 'Sign in'}
+          </NavLink>
+          <RegistrationButton size="sm" compact />
         </div>
         <NavLink
           to="/"
@@ -332,7 +335,14 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="container-editorial py-6 border-t border-[var(--border-light)]">
+          <div className="container-editorial py-6 border-t border-[var(--border-light)] flex flex-col gap-3">
+            <NavLink
+              to={account ? '/dashboard' : '/sign-in'}
+              onClick={() => setMobileOpen(false)}
+              className="btn btn-ghost w-full"
+            >
+              {account ? 'Dashboard' : 'Sign in'}
+            </NavLink>
             <RegistrationButton size="lg" className="w-full" />
           </div>
         </div>

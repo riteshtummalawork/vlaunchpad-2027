@@ -63,17 +63,17 @@ export default function OrganisersPage() {
         breadcrumbLabel="Organisers"
       />
 
-      <section className="surface-paper py-20 md:py-28 border-b border-[var(--border-light)]">
+      <section className="surface-paper py-[var(--section-y)] border-b border-[var(--border-light)]">
         <div className="container-editorial space-y-8">
           {ORGANISER_UNITS.map((unit, idx) => {
             const Icon = unit.icon;
             return (
               <article
                 key={unit.id}
-                className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-7 sm:p-10 grid gap-8 lg:grid-cols-12 lg:items-center"
+                className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-7 sm:p-10 grid gap-8 lg:grid-cols-12 lg:items-center"
               >
                 <div className="lg:col-span-4 space-y-4">
-                  <div className="w-12 h-12 rounded-xl bg-[var(--brand-accent-soft)] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-[var(--radius-md)] bg-[var(--brand-accent-soft)] flex items-center justify-center">
                     <Icon className="w-6 h-6 text-[var(--brand-accent)]" aria-hidden="true" />
                   </div>
                   <div className="text-xs font-semibold text-[var(--brand-accent)]">
@@ -82,7 +82,7 @@ export default function OrganisersPage() {
                 </div>
 
                 <div className="lg:col-span-8 space-y-3">
-                  <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-dark)]">
+                  <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[var(--text-dark)]">
                     {unit.name}
                   </h2>
                   <p className="text-xs text-[var(--text-dark-muted)]">

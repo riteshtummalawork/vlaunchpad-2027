@@ -2,6 +2,8 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { SiteLayout } from '@/components/layout/SiteLayout';
 import { AuthProvider } from '@/contexts/AuthContext';
+import { DemoAuthProvider } from '@/contexts/DemoAuthContext';
+import { AccountLayout } from '@/components/account/AccountLayout';
 
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const AboutPage = lazy(() => import('@/pages/AboutPage'));
@@ -23,6 +25,11 @@ const PortalPage = lazy(() => import('@/pages/PortalPage'));
 const AdminPage = lazy(() => import('@/pages/AdminPage'));
 const PrivacyPage = lazy(() => import('@/pages/PrivacyPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
+const SignInPage = lazy(() => import('@/pages/SignInPage'));
+const OverviewPage = lazy(() => import('@/pages/account/OverviewPage'));
+const AccountTeamPage = lazy(() => import('@/pages/account/TeamPage'));
+const AccountDeckPage = lazy(() => import('@/pages/account/DeckPage'));
+const DeskPage = lazy(() => import('@/pages/account/DeskPage'));
 
 function RouteLoadingFallback() {
   return (
@@ -38,6 +45,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <DemoAuthProvider>
         <SiteLayout>
           <Suspense fallback={<RouteLoadingFallback />}>
             <Routes>
@@ -60,10 +68,18 @@ export default function App() {
               <Route path="/portal" element={<PortalPage />} />
               <Route path="/admin" element={<AdminPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/sign-in" element={<SignInPage />} />
+              <Route path="/dashboard" element={<AccountLayout />}>
+                <Route index element={<OverviewPage />} />
+                <Route path="team" element={<AccountTeamPage />} />
+                <Route path="deck" element={<AccountDeckPage />} />
+                <Route path="desk" element={<DeskPage />} />
+              </Route>
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </SiteLayout>
+        </DemoAuthProvider>
       </AuthProvider>
     </BrowserRouter>
   );

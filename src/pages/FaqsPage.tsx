@@ -32,7 +32,7 @@ export default function FaqsPage() {
         breadcrumbLabel="FAQs"
       />
 
-      <section className="surface-paper py-16 md:py-24">
+      <section className="surface-paper py-[var(--section-y)]">
         <div className="container-editorial max-w-4xl space-y-8">
           <div className="space-y-4">
             <div className="relative">
@@ -49,7 +49,7 @@ export default function FaqsPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search questions (e.g. tracks, fee, prototype, venue)..."
-                className="w-full min-h-[48px] pl-11 pr-4 rounded-xl border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[var(--text-dark)] placeholder:text-[var(--text-dark-muted)]"
+                className="w-full min-h-[48px] pl-11 pr-4 rounded-[var(--radius-md)] border border-[var(--border-light-strong)] bg-[var(--bg-white)] text-[var(--text-dark)] placeholder:text-[var(--text-dark-muted)]"
               />
             </div>
 
@@ -77,7 +77,7 @@ export default function FaqsPage() {
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] overflow-hidden"
+                  className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] overflow-hidden"
                 >
                   <h3>
                     <button

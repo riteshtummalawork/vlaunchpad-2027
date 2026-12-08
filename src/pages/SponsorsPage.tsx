@@ -34,7 +34,7 @@ export default function SponsorsPage() {
                 </div>
 
                 {matching.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-[var(--border-light-strong)] bg-[var(--bg-white)] p-6 text-sm text-[var(--text-dark-muted)]">
+                  <div className="rounded-[var(--radius-md)] border border-dashed border-[var(--border-light-strong)] bg-[var(--bg-white)] p-6 text-sm text-[var(--text-dark-muted)]">
                     {category} slots are open for the 2027 6th Edition (To Be Announced).
                   </div>
                 ) : (
@@ -44,7 +44,7 @@ export default function SponsorsPage() {
                       return (
                         <div
                           key={sponsor.id}
-                          className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-white)] p-7 flex flex-col justify-between min-h-[160px]"
+                          className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-7 flex flex-col justify-between min-h-[160px]"
                         >
                           <div className="min-h-[56px] flex items-center">
                             {sponsor.logoSrc ? (

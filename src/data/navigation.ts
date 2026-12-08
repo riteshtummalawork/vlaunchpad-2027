@@ -11,6 +11,7 @@ export interface NavItem {
   children?: NavChild[];
 }
 
+/** Pass 4 (DESIGN.md §5.1): five items. Sponsors, Team, Mentors and Gallery are reached from the footer (FOOTER_COLUMNS); Portal and Contact sit in the dropdowns. */
 export const PRIMARY_NAV: NavItem[] = [
   { id: 'home', label: 'Home', to: '/' },
   {
@@ -20,6 +21,7 @@ export const PRIMARY_NAV: NavItem[] = [
       { label: 'About V-LaunchPad', to: '/about', description: 'Vision, purpose & the 6th Edition' },
       { label: 'About the Organisers', to: '/organisers', description: 'VIT-AP University, VSB & IIEC' },
       { label: 'FAQs', to: '/faqs', description: 'Answers on format, tracks & logistics' },
+      { label: 'Contact', to: '/contact', description: 'Reach the organising desk' },
     ],
   },
   {
@@ -33,27 +35,9 @@ export const PRIMARY_NAV: NavItem[] = [
       { label: 'Verification Desk', to: '/admin', description: 'Organiser & Jury review console' },
     ],
   },
-  { id: 'portal', label: 'Portal', to: '/portal' },
   { id: 'schedule', label: 'Schedule', to: '/schedule' },
-  {
-    id: 'people',
-    label: 'Speakers',
-    children: [
-      { label: 'Speakers & Jury', to: '/speakers', description: 'Keynote leaders & pitch evaluators' },
-      { label: 'Mentors', to: '/mentors', description: 'Startup coaches & domain advisors' },
-    ],
-  },
-  {
-    id: 'legacy',
-    label: 'Previous Editions',
-    children: [
-      { label: 'Editions 1–5 Archive', to: '/previous-editions', description: '2022–2026 journey & 2027 chapter' },
-      { label: 'Gallery', to: '/gallery', description: 'Edition photos, moments & reels' },
-    ],
-  },
-  { id: 'sponsors', label: 'Sponsors', to: '/sponsors' },
-  { id: 'team', label: 'Team', to: '/team' },
-  { id: 'contact', label: 'Contact', to: '/contact' },
+  { id: 'speakers', label: 'Speakers', to: '/speakers' },
+  { id: 'editions', label: 'Editions', to: '/previous-editions' },
 ];
 
 export const FOOTER_COLUMNS = [

@@ -1,51 +1,76 @@
+import { useState } from 'react';
+import { BusFront, Gavel, ListChecks, Presentation, Store, Trophy, type LucideIcon } from 'lucide-react';
 import { EVENT_CONFIG } from '@/data/event';
-import { RevealText } from '@/components/animations/RevealText';
+import { SectionHead } from '@/components/ui/SectionHead';
+
+/* DESIGN.md §5.7: each benefit is an icon and a title; hovering, focusing or tapping it expands it in place. */
+const ICONS: Record<string, LucideIcon> = {
+  masterclasses: Presentation,
+  'investor-exposure': Gavel,
+  'prototype-stalls': Store,
+  'cash-prizes': Trophy,
+  'travel-hostel': BusFront,
+  'structured-shortlist': ListChecks,
+};
 
 export function WhyParticipateSection() {
-  return (
-    <section className="surface-white py-20 md:py-24 border-b border-[var(--border-light)]">
-      <div className="container-editorial">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start space-y-4">
-            <RevealText>
-              <h2
-                className="font-display font-extrabold text-[var(--text-dark)]"
-                style={{ fontSize: 'var(--text-h2)' }}
-              >
-                Built for serious student founders
-              </h2>
-              <p className="text-[var(--text-dark-muted)] text-sm sm:text-base leading-relaxed mt-4">
-                Every stage converts promising concepts into investor-ready ventures through mentorship, prototype rigour, and national visibility.
-              </p>
-            </RevealText>
-          </div>
+  const [active, setActive] = useState<string | null>(null);
 
-          <div className="lg:col-span-8 divide-y divide-[var(--border-light)] border-t border-b border-[var(--border-light)]">
-            {EVENT_CONFIG.whyParticipate.map((item) => (
-              <div
+  return (
+    <section className="panel" aria-labelledby="why-heading">
+      <div className="panel-inner">
+        <SectionHead id="why-heading" title="Built for serious student founders" />
+        <ul
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-2 items-start list-none p-0 my-0 -mx-3"
+          onMouseLeave={() => setActive(null)}
+        >
+          {EVENT_CONFIG.whyParticipate.map((item) => {
+            const Icon = ICONS[item.id] ?? ListChecks;
+            const open = active === item.id;
+            return (
+              <li
                 key={item.id}
-                className="py-7 grid gap-4 sm:grid-cols-12 sm:items-start"
+                onMouseEnter={() => setActive(item.id)}
+                className={`rounded-[var(--radius-sm)] transition-colors duration-200 motion-reduce:transition-none ${open ? 'bg-[var(--stone)]' : ''}`}
               >
-                <div className="sm:col-span-2 font-mono-tech text-sm font-semibold text-[var(--brand-accent)]">
-                  {item.index}
-                </div>
-                <div className="sm:col-span-10 space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-display font-bold text-xl text-[var(--text-dark)]">
-                      {item.title}
-                    </h3>
-                    <span className="text-xs px-2.5 py-1 rounded border border-[var(--border-light)] bg-[var(--bg-paper)] text-[var(--text-dark-muted)]">
-                      {item.status}
-                    </span>
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`why-detail-${item.id}`}
+                  onFocus={(event) => {
+                    /* Keyboard focus opens; a tap's focus is handled by onClick so it doesn't open then close. */
+                    if (event.currentTarget.matches(':focus-visible')) setActive(item.id);
+                  }}
+                  onClick={() => setActive(open ? null : item.id)}
+                  className="w-full text-left flex items-center gap-4 p-3 rounded-[var(--radius-sm)]"
+                >
+                  <span
+                    className={`shrink-0 w-10 h-10 rounded-[var(--radius-sm)] flex items-center justify-center transition-colors duration-200 ${
+                      open ? 'bg-[var(--ink)] text-[var(--on-dark)]' : 'bg-[var(--stone)] text-[var(--ink)]'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <Icon className="w-5 h-5" strokeWidth={1.75} />
+                  </span>
+                  <span className="text-[17px] font-semibold leading-snug tracking-[-0.01em]">{item.title}</span>
+                </button>
+                <div
+                  id={`why-detail-${item.id}`}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none ${
+                    open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-3 pb-4 pl-[68px]">
+                      <p className="text-[15px] leading-relaxed text-[var(--muted)]">{item.description}</p>
+                      <p className="mt-2 text-[length:var(--text-caption)] font-medium text-[var(--ink)]">{item.status}</p>
+                    </div>
                   </div>
-                  <p className="text-sm sm:text-base text-[var(--text-dark-muted)] leading-relaxed">
-                    {item.description}
-                  </p>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

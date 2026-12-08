@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import {
   animate,
   motion,
@@ -116,25 +117,57 @@ function RollingColumn({
   );
 }
 
+/**
+ * Hero button card. Hover/focus (generated with AnimatedWebs, ported): a deeper fill sweeps in from
+ * the left, the label rolls up to a second line that says what happens next, and an arrow eases in.
+ * No lift, scale or glow. Reduced motion: the line swaps with no slide or sweep.
+ */
 function ButtonCard({
   to,
   title,
+  hoverLine,
   tone,
 }: {
   to: string;
   title: string;
+  hoverLine: string;
   tone: 'crimson' | 'light';
 }) {
-  const toneClass =
-    tone === 'crimson'
-      ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)] hover:bg-[var(--brand-accent-hover)]'
-      : 'bg-[var(--white)] text-[var(--ink)] hover:bg-[var(--paper)]';
+  const crimson = tone === 'crimson';
+  const ease = 'duration-[350ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none';
+  const on = 'group-hover:translate-x-0 group-focus-visible:translate-x-0';
   return (
     <Link
       to={to}
-      className={`block rounded-[var(--radius-md)] px-5 py-4 sm:px-6 sm:py-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--white)] ${toneClass}`}
+      className={`group relative flex h-16 items-center overflow-hidden rounded-[var(--radius-md)] px-6 ring-1 ring-inset ring-transparent transition-shadow ${ease} hover:ring-current/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--white)] ${
+        crimson ? 'bg-[var(--brand-accent)] text-[var(--text-on-accent)]' : 'bg-[var(--white)] text-[var(--ink)]'
+      }`}
     >
-      <span className="block text-lg font-semibold leading-tight">{title}</span>
+      {/* Sweep */}
+      <span
+        aria-hidden="true"
+        className={`absolute inset-0 -translate-x-full transition-transform ${ease} ${on} ${
+          crimson ? 'bg-[var(--brand-accent-hover)]' : 'bg-[var(--bg-stone)]'
+        }`}
+      />
+      {/* Rolling label: the title, then the line under it slides up into view */}
+      <span className="relative block h-[1.4em] overflow-hidden pr-10 text-lg font-semibold leading-[1.4]">
+        <span
+          className={`block transition-transform ${ease} group-hover:-translate-y-full group-focus-visible:-translate-y-full`}
+        >
+          {title}
+        </span>
+        <span
+          aria-hidden="true"
+          className={`block transition-transform ${ease} group-hover:-translate-y-full group-focus-visible:-translate-y-full`}
+        >
+          {hoverLine}
+        </span>
+      </span>
+      <ArrowRight
+        aria-hidden="true"
+        className={`absolute right-5 h-5 w-5 -translate-x-3 opacity-0 transition-[transform,opacity] ${ease} ${on} group-hover:opacity-100 group-focus-visible:opacity-100`}
+      />
     </Link>
   );
 }
@@ -204,11 +237,13 @@ export function HeroSection() {
               to="/register"
               tone="crimson"
               title={isOpen ? ctaLabel : closedLabel}
+              hoverLine={isOpen ? 'Start your application' : 'See how registration works'}
             />
             <ButtonCard
               to="/about"
               tone="light"
               title="Explore V-LaunchPad"
+              hoverLine="See tracks and prizes"
             />
           </div>
         </div>

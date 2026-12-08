@@ -6,7 +6,6 @@ import {
   useAnimationFrame,
   useMotionValue,
   useScroll,
-  useVelocity,
   type MotionValue,
 } from 'framer-motion';
 import { EVENT_CONFIG } from '@/data/event';
@@ -19,24 +18,22 @@ import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
  * DESIGN.md §5.3 (2026-12-08 rework, owner's sketch): nine photos in a 3×3 field behind the
  * white title; host logos in a white column on the right; two button cards.
  * Motion, after vs-goods.store:
- * - On load the three columns race upward like film through a gate, then ease to a cruise.
- * - While cruising, the columns roll in alternating directions.
- * - Scrolling the page pushes each column along its own direction (so neighbours shear apart),
- *   and fast scrolling briefly speeds the roll up.
+ * - On load the three columns race upward like film through a gate and settle into a still 3×3 grid.
+ * - At rest the grid stays still. Scrolling down rolls the columns in alternating directions
+ *   (outer columns up, middle down), tied to the scroll position; scrolling back to the top
+ *   brings the grid back into line.
  * Reduced motion: a still 3×3 grid.
  */
 
 /** Gap between tiles and around the field, in px. Tiles are sized so three fill the height. */
 const GAP = 10;
 
-const COLUMNS: { images: HeroImage[]; direction: 1 | -1; speed: number }[] = [
-  { images: HERO_IMAGES.slice(0, 3), direction: -1, speed: 26 },
-  { images: HERO_IMAGES.slice(3, 6), direction: 1, speed: 20 },
-  { images: HERO_IMAGES.slice(6, 9), direction: -1, speed: 32 },
+/** `roll`: px of column travel per px scrolled down; the sign sets the direction. */
+const COLUMNS: { images: HeroImage[]; roll: number }[] = [
+  { images: HERO_IMAGES.slice(0, 3), roll: -1.1 },
+  { images: HERO_IMAGES.slice(3, 6), roll: 0.9 },
+  { images: HERO_IMAGES.slice(6, 9), roll: -1.4 },
 ];
-
-/** How far the page scroll moves the columns (px of column travel per px scrolled). */
-const SCROLL_PUSH = 0.55;
 
 function Tile({ image }: { image: HeroImage }) {
   return (
@@ -65,16 +62,13 @@ function RollingColumn({
   column,
   index,
   scrollY,
-  scrollVelocity,
 }: {
   column: (typeof COLUMNS)[number];
   index: number;
   scrollY: MotionValue<number>;
-  scrollVelocity: MotionValue<number>;
 }) {
   const copyRef = useRef<HTMLDivElement>(null);
   const copyHeight = useRef(0);
-  const travel = useRef(0);
   const intro = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -96,10 +90,8 @@ function RollingColumn({
     };
   }, [index, intro]);
 
-  useAnimationFrame((_, delta) => {
-    const boost = Math.min(Math.abs(scrollVelocity.get()) * 0.08, 400);
-    travel.current += column.direction * (column.speed + boost) * (delta / 1000);
-    const pushed = travel.current + column.direction * scrollY.get() * SCROLL_PUSH;
+  useAnimationFrame(() => {
+    const pushed = Math.max(0, scrollY.get()) * column.roll;
     // Wrapped into one copy's height; the track holds three copies, so the field never shows a seam.
     y.set(wrap(pushed + intro.get(), copyHeight.current));
   });
@@ -155,7 +147,6 @@ export function HeroSection() {
   const reducedMotion = useReducedMotionPreference();
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
 
   const { isOpen, ctaLabel, closedLabel } = LINKS_CONFIG.registration;
   const dates = EVENT_CONFIG.eventDateDisplay.replace(/\s*\(.*\)$/, '');
@@ -186,7 +177,6 @@ export function HeroSection() {
                   column={column}
                   index={c}
                   scrollY={scrollY}
-                  scrollVelocity={scrollVelocity}
                 />
               ))}
         </div>

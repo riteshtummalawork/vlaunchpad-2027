@@ -31,9 +31,6 @@ export default function TeamPage() {
                       {cat.label}
                     </h2>
                   </div>
-                  <span className="text-xs font-medium text-[var(--brand-accent)]">
-                    {cat.confirmed ? 'Active Structure' : 'Roster To Be Announced'}
-                  </span>
                 </div>
 
                 {cat.members.length === 0 ? (

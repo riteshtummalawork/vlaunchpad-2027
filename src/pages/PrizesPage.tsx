@@ -67,12 +67,10 @@ export default function PrizesPage() {
         <div className="container-editorial space-y-12">
           <div className="rounded-[var(--radius-md)] bg-[var(--bg-white)] text-[var(--text-dark)] p-8 sm:p-10 border border-[var(--border-light-strong)] flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-              <span className="text-xs font-semibold text-[var(--brand-accent)]">
-                2027 Proposed Total Cash Pool
-              </span>
-              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[var(--text-dark)] mt-2">
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl text-[var(--text-dark)]">
                 {EVENT_CONFIG.visibility.showPrizeAmounts ? 'Rs. 2,55,000 + Seed Grants' : 'To Be Announced'}
               </h2>
+              <p className="text-sm font-medium text-[var(--text-dark)] mt-1">2027 proposed total cash pool</p>
               <p className="text-sm text-[var(--text-dark-muted)] mt-2 max-w-2xl">
                 Rs. 1,95,000 proposed for Start-up Pitching and Rs. 60,000 for Ideation, plus V-Launch Internal Seed Grant Scheme access for top 10 internal teams.
               </p>
@@ -146,17 +144,15 @@ export default function PrizesPage() {
                   key={item.label}
                   className="rounded-[var(--radius-md)] border border-[var(--border-light)] bg-[var(--bg-white)] p-7 space-y-4"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="w-11 h-11 rounded-[var(--radius-md)] bg-[var(--brand-accent-soft)] flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-[var(--brand-accent)]" aria-hidden="true" />
-                    </div>
-                    <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--bg-stone)] text-[var(--text-dark)]">
-                      {item.status}
-                    </span>
+                  <div className="w-11 h-11 rounded-[var(--radius-md)] bg-[var(--brand-accent-soft)] flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-[var(--brand-accent)]" aria-hidden="true" />
                   </div>
-                  <h3 className="font-display font-bold text-2xl text-[var(--text-dark)]">
-                    {item.label}
-                  </h3>
+                  <div>
+                    <h3 className="font-display font-bold text-2xl text-[var(--text-dark)]">
+                      {item.label}
+                    </h3>
+                    <p className="text-xs text-[var(--text-dark-muted)] mt-1">{item.status}</p>
+                  </div>
                   <p className="text-[var(--text-dark-muted)] leading-relaxed">{item.detail}</p>
                 </article>
               );

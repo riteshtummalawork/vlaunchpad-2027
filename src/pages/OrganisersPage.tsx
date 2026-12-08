@@ -8,7 +8,6 @@ const ORGANISER_UNITS = [
   {
     id: 'vitap',
     icon: GraduationCap,
-    eyebrow: 'Host Institution',
     name: 'VIT-AP University',
     location: 'Amaravati, Andhra Pradesh',
     summary:
@@ -18,7 +17,6 @@ const ORGANISER_UNITS = [
   {
     id: 'vsb',
     icon: Building2,
-    eyebrow: 'Academic Host Unit',
     name: 'VIT-AP School of Business (VSB)',
     location: 'Management & Venture Leadership',
     summary:
@@ -28,7 +26,6 @@ const ORGANISER_UNITS = [
   {
     id: 'iiec',
     icon: Lightbulb,
-    eyebrow: 'Innovation & Entrepreneurship Co-Host',
     name: 'Innovation, Incubation and Entrepreneurship Cell (IIEC)',
     location: 'Prototype & Student Venture Ecosystem',
     summary:
@@ -38,7 +35,6 @@ const ORGANISER_UNITS = [
   {
     id: 'vtbif',
     icon: Building2,
-    eyebrow: 'Technology Business Incubator',
     name: 'VIT-AP Technology Business Incubation Foundation (V-TBIF)',
     location: 'Innovation, Incubation, Entrepreneurship',
     summary:
@@ -65,7 +61,7 @@ export default function OrganisersPage() {
 
       <section className="surface-paper py-[var(--section-y)] border-b border-[var(--border-light)]">
         <div className="container-editorial space-y-8">
-          {ORGANISER_UNITS.map((unit, idx) => {
+          {ORGANISER_UNITS.map((unit) => {
             const Icon = unit.icon;
             return (
               <article
@@ -75,9 +71,6 @@ export default function OrganisersPage() {
                 <div className="lg:col-span-4 space-y-4">
                   <div className="w-12 h-12 rounded-[var(--radius-md)] bg-[var(--brand-accent-soft)] flex items-center justify-center">
                     <Icon className="w-6 h-6 text-[var(--brand-accent)]" aria-hidden="true" />
-                  </div>
-                  <div className="text-xs font-semibold text-[var(--brand-accent)]">
-                    0{idx + 1} ({unit.eyebrow})
                   </div>
                 </div>
 

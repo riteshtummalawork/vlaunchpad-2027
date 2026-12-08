@@ -31,7 +31,7 @@ The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philoso
 - pop-ups, sticky promo bars, cookie-style overlays as decoration
 - hairline-ruled "spreadsheet" grids and heavy black borders (the brutalist pass is retired)
 - serif display faces; monospace for data (use tabular figures)
-- ALL-CAPS eyebrow labels above headings; accenting one word of a headline
+- eyebrow labels of any case above or beside headings (status tags, numbering, kickers; owner, 2026-12-08: put real details such as a role or team code under the heading in muted text instead); accenting one word of a headline
 - `01 / 02 / 03` numbering on non-sequences
 - hover lift or scale on cards, nudging arrows, pulsing dots, scroll-triggered fades
 - new marquees, except the original header ticker (§5.1) and the gallery's photo marquee (§5.11)
@@ -138,7 +138,7 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 
 ### 5.3 Hero
 - Flush and full bleed, square edges, with the campus photo filling it; a bottom fade to `--charcoal` for legibility.
-- Top-left: the edition label only ("6th Edition, VIT-AP University", 14px, white). **The host logos (VSB, IIEC, V-TBIF) were removed in pass 5** at the owner's request and are kept, unchanged, in `src/data/hostLogos.ts` (`HOST_LOGOS`) for a future placement; the files stay in `public/assets/logos/`.
+- Top-left: nothing. The edition label ("6th Edition, VIT-AP University") was removed on 2026-12-08 when the owner dropped every eyebrow label site-wide. **The host logos (VSB, IIEC, V-TBIF) were removed in pass 5** at the owner's request and are kept, unchanged, in `src/data/hostLogos.ts` (`HOST_LOGOS`) for a future placement; the files stay in `public/assets/logos/`.
 - Bottom-left: the event name at hero size (72px max) in white, one line of supporting text, Register (`.btn-primary`) and Explore (`.btn-light`).
 - Height: `min(82svh, 780px)` desktop, `78svh` phone.
 - The one load moment: the headline fades in (400ms).

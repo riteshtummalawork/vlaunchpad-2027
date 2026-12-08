@@ -307,12 +307,10 @@ export default function PortalPage() {
             <>
               <div className="rounded-lg border border-[var(--border-light-strong)] bg-[var(--bg-paper)] p-6 sm:p-8 flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <div className="font-mono-tech text-xs font-semibold text-[var(--brand-accent)]">
-                    {registration.team_code}
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-dark)] mt-1">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-dark)]">
                     {registration.team_name}
                   </h2>
+                  <p className="font-mono-tech text-xs text-[var(--text-dark-muted)] mt-1">{registration.team_code}</p>
                   <p className="text-sm text-[var(--text-dark-muted)] mt-1">
                     {registration.venture_title} ({registration.track_code}: {TRACK_LABELS[registration.track_code]})
                   </p>

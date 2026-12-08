@@ -27,11 +27,8 @@ export function HeroSection() {
         style={{ background: 'linear-gradient(to top, rgba(22,25,31,0.92) 0%, rgba(22,25,31,0.55) 38%, rgba(22,25,31,0) 68%)' }}
       />
 
-      <div className="container-editorial h-full flex flex-col justify-between py-6 md:py-10">
-        {/* Host logos removed in pass 5; kept in src/data/hostLogos.ts (DESIGN.md §5.3). */}
-        <p className="self-start text-sm font-medium text-[var(--on-dark)]">
-          {EVENT_CONFIG.editionLabel}, {EVENT_CONFIG.organisers.host}
-        </p>
+      <div className="container-editorial h-full flex flex-col justify-end py-6 md:py-10">
+        {/* Host logos removed in pass 5 (kept in src/data/hostLogos.ts); edition label removed 2026-12-08 (DESIGN.md §5.3). */}
 
         <div className="flex flex-col gap-6">
           <motion.h1

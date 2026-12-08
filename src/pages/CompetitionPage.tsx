@@ -64,9 +64,6 @@ export default function CompetitionPage() {
 
             <div className="lg:col-span-7 rounded-[var(--radius-md)] bg-[var(--bg-white)] text-[var(--text-dark)] p-7 sm:p-10 border border-[var(--border-light)] flex flex-col justify-between">
               <div className="space-y-5">
-                <span className="text-xs font-semibold text-[var(--brand-accent)]">
-                  {activeTrack.code} Track Specification
-                </span>
                 <h3 className="font-display font-semibold text-2xl sm:text-4xl text-[var(--text-dark)]">
                   {activeTrack.name}
                 </h3>

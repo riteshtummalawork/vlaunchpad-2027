@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react';
 
 interface PageHeaderProps {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   theme?: 'paper' | 'stone';
   breadcrumbLabel?: string;
   aside?: ReactNode;
@@ -42,7 +42,7 @@ export function PageHeader({ title, subtitle, theme = 'stone', breadcrumbLabel, 
             >
               {title}
             </h1>
-            <p className="mt-4 max-w-[60ch] lead text-[var(--muted)]">{subtitle}</p>
+            {subtitle && <p className="mt-4 max-w-[60ch] lead text-[var(--muted)]">{subtitle}</p>}
           </div>
           {aside && <div className="lg:col-span-4">{aside}</div>}
         </div>

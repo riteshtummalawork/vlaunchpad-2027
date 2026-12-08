@@ -14,10 +14,10 @@ import { useMediaQuery, useReducedMotionPreference } from '@/hooks/useMediaQuery
  * eases shut when the pointer leaves the timeline and panel. On phones the
  * stages are an accordion, all closed at first.
  *
- * Red rush (owner, 2026-12-08): on desktop a crimson streak runs along the line from stage 1 to
- * the open stage, racing forward (or pulling back) as the pointer moves between stages, and the
- * open stage's dot fills with crimson from the bottom as the streak arrives. Reduced motion: no
- * travel, the line and dot change at once.
+ * Red rush (owner, 2026-12-08): on desktop, moving from one stage to another sends a crimson streak
+ * along that stretch of the line; it fades back to the ink line once it arrives, so red only shows
+ * during the move. The new stage's dot fills with crimson from the bottom as the streak lands.
+ * Reduced motion: no streak, the dot changes at once.
  */
 
 const EASE: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
@@ -94,29 +94,45 @@ function DesktopJourney() {
   const [direction, setDirection] = useState(1);
   // How far the streak travels on the current move (stages), for timing the line and the dot fill.
   const [jump, setJump] = useState(1);
+  // The current move, so its streak can play once; `id` restarts it on every move.
+  const [move, setMove] = useState<{ from: number; to: number; id: number } | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const hoverTimer = useRef<number | undefined>(undefined);
   const [contentRef, contentHeight] = useMeasuredHeight<HTMLDivElement>();
 
   useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
 
+  // Mirror of `selected` that is current inside event handlers.
+  const selectedRef = useRef<number | null>(null);
+  const moveId = useRef(0);
+
   const select = (idx: number) => {
     window.clearTimeout(hoverTimer.current);
-    setSelected((current) => {
-      if (current !== null && idx !== current) setDirection(idx > current ? 1 : -1);
-      else if (current === null) setDirection(1);
-      setJump(Math.max(1, Math.abs(idx - (current ?? 0))));
-      return idx;
-    });
+    const current = selectedRef.current;
+    if (current === idx) return;
+    selectedRef.current = idx;
+    setDirection(current === null || idx > current ? 1 : -1);
+    setJump(current === null ? 0 : Math.abs(idx - current));
+    if (current !== null) {
+      moveId.current += 1;
+      setMove({ from: current, to: idx, id: moveId.current });
+    }
+    setSelected(idx);
   };
 
   const close = () => {
     window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = window.setTimeout(() => setSelected(null), LEAVE_GRACE_MS);
+    hoverTimer.current = window.setTimeout(() => {
+      selectedRef.current = null;
+      setSelected(null);
+    }, LEAVE_GRACE_MS);
   };
 
   const onBlur = (event: FocusEvent<HTMLDivElement>) => {
-    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSelected(null);
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      selectedRef.current = null;
+      setSelected(null);
+    }
   };
 
   const onKey = (event: KeyboardEvent<HTMLButtonElement>, idx: number) => {
@@ -140,15 +156,26 @@ function DesktopJourney() {
     <div onMouseLeave={close} onBlur={onBlur}>
       <div role="tablist" aria-label="Journey stages" className="relative grid grid-cols-6 gap-x-6">
         <span aria-hidden="true" className="absolute left-0 right-0 top-[13px] h-px bg-[var(--rule-strong)]" />
-        {/* The red rush: spans dot 1 to dot 6 and is scaled to reach the open stage. */}
-        <motion.span
-          aria-hidden="true"
-          className="absolute top-[12px] h-[3px] origin-left rounded-full bg-[var(--accent)]"
-          style={{ left: 13, width: `calc(5 * ((100% - 120px) / 6 + 24px))` }}
-          initial={false}
-          animate={{ scaleX: (selected ?? 0) / (STARTUP_JOURNEY.length - 1) }}
-          transition={reducedMotion ? { duration: 0 } : { duration: rushSeconds(jump), ease: RUSH_EASE }}
-        />
+        {/* The red rush: covers only the stretch being travelled, runs to the new stage, then fades. */}
+        {move && !reducedMotion && (
+          <motion.span
+            key={move.id}
+            aria-hidden="true"
+            className="absolute top-[12px] h-[3px] rounded-full bg-[var(--accent)]"
+            style={{
+              left: `calc(13px + ${Math.min(move.from, move.to)} * ((100% - 120px) / 6 + 24px))`,
+              width: `calc(${Math.abs(move.to - move.from)} * ((100% - 120px) / 6 + 24px))`,
+              transformOrigin: move.to > move.from ? 'left center' : 'right center',
+            }}
+            initial={{ scaleX: 0, opacity: 1 }}
+            animate={{ scaleX: [0, 1, 1], opacity: [1, 1, 0] }}
+            transition={{
+              duration: rushSeconds(Math.abs(move.to - move.from)) + 0.45,
+              times: [0, rushSeconds(Math.abs(move.to - move.from)) / (rushSeconds(Math.abs(move.to - move.from)) + 0.45), 1],
+              ease: [RUSH_EASE, 'easeOut'],
+            }}
+          />
+        )}
         {STARTUP_JOURNEY.map((item, idx) => {
           const isSelected = selected === idx;
           return (
@@ -178,7 +205,7 @@ function DesktopJourney() {
                 step={item.step}
                 selected={isSelected}
                 reducedMotion={reducedMotion}
-                fillDelay={idx === 0 ? 0 : rushSeconds(jump) * 0.8}
+                fillDelay={jump === 0 ? 0 : rushSeconds(jump) * 0.8}
               />
               <span className="block pr-2">
                 <span

@@ -7,7 +7,7 @@ Changes to this file need the project owner's explicit OK and a dated entry in t
 
 **Direction: calm, flush, photo-led** (pass 3, 2026-12-07). Layout and sizes follow the VIT-AP University site (localhost:3000, source `/Users/anshulshah/vitap`): full-width sections that sit flush against each other, alternating paper and white with a 1px rule between them, modest headings (30–44px), small radii, crisp photos with no text over them. From [vs-goods.store](https://vs-goods.store) we keep only the tight grotesk typeface and the full-bleed photo hero. Colours stay the site's own (§2).
 
-**Signature: one moving element.** The page is quiet and even; the countdown band is the only thing that moves on its own (rolling digits on the one crimson band). Everything else moves only when someone acts: the gallery expanding, a photo opening. **Big fonts and big sizes are off the table** (owner, 2026-12-07): no heading above 44px except the hero (72px max).
+**Signature: one moving element.** The page is quiet and even; two things move on their own: the hero's rolling photo columns (§5.3, owner 2026-12-08) and the countdown band's rolling digits. Everything else moves only when someone acts: the gallery expanding, a photo opening. **Big fonts and big sizes are off the table** (owner, 2026-12-07): no heading above 44px except the hero (72px max).
 
 The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philosophy: one accent, no decorative gradients or glass, sentence case, one orchestrated motion moment, reduced motion respected.
 
@@ -34,7 +34,7 @@ The VIT-AP spec (`/Users/anshulshah/vitap/DESIGN.md`) still supplies the philoso
 - eyebrow labels of any case above or beside headings (status tags, numbering, kickers; owner, 2026-12-08: put real details such as a role or team code under the heading in muted text instead); accenting one word of a headline
 - `01 / 02 / 03` numbering on non-sequences
 - hover lift or scale on cards, nudging arrows, pulsing dots, scroll-triggered fades
-- new marquees, except the original header ticker (§5.1) and the gallery's photo marquee (§5.11)
+- new marquees, except the original header ticker (§5.1), the hero's rolling photo columns (§5.3) and the gallery's photo marquee (§5.11)
 - carousel arrow or dot buttons; a carousel moves by itself and offers only a pause toggle
 - summaries, descriptions or second buttons in homepage sections (pass 4)
 - card grids on the homepage where a type list would do (titles, names, partners); see §5.7
@@ -137,10 +137,14 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 - No appended arrows; the external-link icon in the Register button is allowed because it signals a new tab.
 
 ### 5.3 Hero
-- Flush and full bleed, square edges, with the campus photo filling it; a bottom fade to `--charcoal` for legibility.
-- Top-left: nothing. The edition label ("6th Edition, VIT-AP University") was removed on 2026-12-08 when the owner dropped every eyebrow label site-wide. **The host logos (VSB, IIEC, V-TBIF) were removed in pass 5** at the owner's request and are kept, unchanged, in `src/data/hostLogos.ts` (`HOST_LOGOS`) for a future placement; the files stay in `public/assets/logos/`.
-- Bottom-left: the event name at hero size (72px max) in white, one line of supporting text, Register (`.btn-primary`) and Explore (`.btn-light`).
-- Height: `min(82svh, 780px)` desktop, `78svh` phone.
+**Rework, 2026-12-08 (owner's sketch, motion after vs-goods.store).** `HeroSection.tsx`.
+- Two parts on `--charcoal`: a photo field (left, about 78% on desktop) and a white host column (right, `minmax(220px, 22%)`).
+- **Photo field:** nine photos (`src/data/heroImages.ts`; placeholders are crops of the campus photo until the real ones arrive) in three columns of 4:5 tiles (3:5 on phones), 6px radius, 8–12px charcoal gaps. Each column loops vertically on its own (left and right up, middle down; 34s, 42s, 38s, linear) and drifts at a different rate as the page scrolls. A flat charcoal dim plus the bottom fade keeps the white text legible.
+- **On the photos, bottom-left:** the event name at hero size (72px max) in white, one line of supporting text, then two **button cards** side by side (stacked on phones): crimson "Register Now" (label from `LINKS_CONFIG.registration`) with "Enter your team for the 2027 edition", and white "Explore V-LaunchPad" with "Tracks, schedule, prizes and past editions". 6px radius, title 18px semibold, detail 14px.
+- **Host column:** the three host logos (`HOST_LOGOS`: VSB, IIEC, V-TBIF) stacked in equal rows on `--white` with 1px `--rule` between them; on phones they become a row of three under the photos. The logos are crimson, so they never sit on a photo.
+- Top-left: nothing (edition label removed 2026-12-08 with all eyebrows).
+- Height: `min(86svh, 820px)` desktop, `78svh` (min 560px) phone.
+- **Reduced motion:** the columns stand still as a 3×3 grid.
 - The one load moment: the headline fades in (400ms).
 
 ### 5.4 Section heading pattern (`SectionHead.tsx`)

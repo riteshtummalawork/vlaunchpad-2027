@@ -19,7 +19,7 @@ import {
   VerificationBadge,
 } from '@/components/portal/StatusBadges';
 import { useAuth } from '@/contexts/AuthContext';
-import { COMPETITION_TRACKS } from '@/data/competition';
+import { REGISTRATION_TRACK_OPTIONS } from '@/data/competition';
 import type {
   AuditLogRow,
   ParticipationCategory,
@@ -638,9 +638,9 @@ export default function PortalPage() {
                               onChange={(e) => setEditTrack(e.target.value as TrackCode)}
                               className="w-full rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] px-3 py-2 text-sm"
                             >
-                              {COMPETITION_TRACKS.map((track) => (
+                              {REGISTRATION_TRACK_OPTIONS.map((track) => (
                                 <option key={track.code} value={track.code}>
-                                  {track.code}: {track.name}
+                                  {track.label}
                                 </option>
                               ))}
                             </select>

@@ -6,7 +6,7 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[];
 
-export type TrackCode = 'TRK-01' | 'TRK-02' | 'TRK-03' | 'TRK-04' | 'TRK-05';
+export type TrackCode = 'TRK-01' | 'TRK-02' | 'TRK-03' | 'TRK-04' | 'TRK-05' | 'OTHER';
 export type ParticipationCategory = 'ideation' | 'startup_pitching' | 'industry_stall';
 export type VerificationStatus =
   | 'pending_verification'

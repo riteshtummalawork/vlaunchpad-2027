@@ -10,7 +10,7 @@ import {
 import { PageHeader } from '@/components/ui/PageHeader';
 import { AuthPanel } from '@/components/portal/AuthPanel';
 import { useAuth } from '@/contexts/AuthContext';
-import { COMPETITION_TRACKS } from '@/data/competition';
+import { REGISTRATION_TRACK_OPTIONS } from '@/data/competition';
 import type {
   ParticipationCategory,
   PortalMetricsRow,
@@ -378,9 +378,9 @@ export default function RegisterPage() {
                         onChange={(e) => setTrackCode(e.target.value as TrackCode)}
                         className="w-full rounded-md border border-[var(--border-light-strong)] bg-[var(--bg-white)] px-3 py-2.5 text-sm"
                       >
-                        {COMPETITION_TRACKS.map((track) => (
+                        {REGISTRATION_TRACK_OPTIONS.map((track) => (
                           <option key={track.code} value={track.code}>
-                            {track.code}: {track.name}
+                            {track.label}
                           </option>
                         ))}
                       </select>

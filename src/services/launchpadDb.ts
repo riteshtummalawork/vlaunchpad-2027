@@ -31,6 +31,7 @@ export const TRACK_LABELS: Record<TrackCode, string> = {
   'TRK-03': 'AgriTech & Food Security',
   'TRK-04': 'Industry 4.0 and Deep Tech',
   'TRK-05': 'Consumer Tech, Media & Services Economy',
+  OTHER: 'Other',
 };
 
 export const CATEGORY_LABELS: Record<ParticipationCategory, string> = {

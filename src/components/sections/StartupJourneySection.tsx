@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Flag } from 'lucide-react';
 import { STARTUP_JOURNEY } from '@/data/competition';
 import { SectionHead } from '@/components/ui/SectionHead';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { useMediaQuery, useReducedMotionPreference } from '@/hooks/useMediaQuery';
 
 /**
  * DESIGN.md §5.7: six stages on one timeline. Nothing on the timeline changes
@@ -13,12 +13,20 @@ import { useMediaQuery } from '@/hooks/useMediaQuery';
  * content in the direction of travel as the pointer moves between stages, and
  * eases shut when the pointer leaves the timeline and panel. On phones the
  * stages are an accordion, all closed at first.
+ *
+ * Red rush (owner, 2026-12-08): on desktop a crimson streak runs along the line from stage 1 to
+ * the open stage, racing forward (or pulling back) as the pointer moves between stages, and the
+ * open stage's dot fills with crimson from the bottom as the streak arrives. Reduced motion: no
+ * travel, the line and dot change at once.
  */
 
 const EASE: [number, number, number, number] = [0.2, 0.7, 0.2, 1];
 const SPRING = { type: 'spring', stiffness: 480, damping: 40, mass: 0.8 } as const;
 const HOVER_INTENT_MS = 90;
 const LEAVE_GRACE_MS = 140;
+/** The streak's travel: quick start, hard brake, longer for longer jumps. */
+const RUSH_EASE: [number, number, number, number] = [0.7, 0, 0.15, 1];
+const rushSeconds = (steps: number) => Math.min(0.32 + 0.12 * steps, 0.9);
 
 /** Height of an element (callback ref), kept current with ResizeObserver. */
 function useMeasuredHeight<T extends HTMLElement>() {
@@ -35,7 +43,18 @@ function useMeasuredHeight<T extends HTMLElement>() {
   return [ref, height] as const;
 }
 
-function StageDot({ step, selected }: { step: number; selected: boolean }) {
+function StageDot({
+  step,
+  selected,
+  fillDelay = 0,
+  reducedMotion = false,
+}: {
+  step: number;
+  selected: boolean;
+  /** Seconds to wait before the crimson fill covers the dot (the streak's travel time). */
+  fillDelay?: number;
+  reducedMotion?: boolean;
+}) {
   return (
     <span className="relative z-10 shrink-0 w-[27px] h-[27px]">
       {selected && (
@@ -46,20 +65,35 @@ function StageDot({ step, selected }: { step: number; selected: boolean }) {
           transition={SPRING}
         />
       )}
-      <span
-        className={`absolute inset-0 rounded-full text-[13px] font-semibold tabular flex items-center justify-center text-[var(--on-dark)] transition-[background-color,transform] duration-200 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none group-hover:scale-110 ${
-          selected ? 'bg-[var(--accent)]' : 'bg-[var(--ink)]'
-        }`}
-      >
-        {step}
+      <span className="absolute inset-0 overflow-hidden rounded-full bg-[var(--ink)] transition-transform duration-200 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none group-hover:scale-110">
+        {/* Crimson covers the dot from the bottom up once the streak reaches it. */}
+        <motion.span
+          aria-hidden="true"
+          className="absolute inset-0 bg-[var(--accent)]"
+          initial={false}
+          animate={{ clipPath: selected ? 'inset(0% 0 0 0)' : 'inset(100% 0 0 0)' }}
+          transition={
+            reducedMotion
+              ? { duration: 0 }
+              : selected
+                ? { duration: 0.32, ease: [0.3, 0.9, 0.3, 1], delay: fillDelay }
+                : { duration: 0.2, ease: EASE }
+          }
+        />
+        <span className="relative flex h-full w-full items-center justify-center text-[13px] font-semibold tabular text-[var(--on-dark)]">
+          {step}
+        </span>
       </span>
     </span>
   );
 }
 
 function DesktopJourney() {
+  const reducedMotion = useReducedMotionPreference();
   const [selected, setSelected] = useState<number | null>(null);
   const [direction, setDirection] = useState(1);
+  // How far the streak travels on the current move (stages), for timing the line and the dot fill.
+  const [jump, setJump] = useState(1);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const hoverTimer = useRef<number | undefined>(undefined);
   const [contentRef, contentHeight] = useMeasuredHeight<HTMLDivElement>();
@@ -71,6 +105,7 @@ function DesktopJourney() {
     setSelected((current) => {
       if (current !== null && idx !== current) setDirection(idx > current ? 1 : -1);
       else if (current === null) setDirection(1);
+      setJump(Math.max(1, Math.abs(idx - (current ?? 0))));
       return idx;
     });
   };
@@ -105,6 +140,15 @@ function DesktopJourney() {
     <div onMouseLeave={close} onBlur={onBlur}>
       <div role="tablist" aria-label="Journey stages" className="relative grid grid-cols-6 gap-x-6">
         <span aria-hidden="true" className="absolute left-0 right-0 top-[13px] h-px bg-[var(--rule-strong)]" />
+        {/* The red rush: spans dot 1 to dot 6 and is scaled to reach the open stage. */}
+        <motion.span
+          aria-hidden="true"
+          className="absolute top-[12px] h-[3px] origin-left rounded-full bg-[var(--accent)]"
+          style={{ left: 13, width: `calc(5 * ((100% - 120px) / 6 + 24px))` }}
+          initial={false}
+          animate={{ scaleX: (selected ?? 0) / (STARTUP_JOURNEY.length - 1) }}
+          transition={reducedMotion ? { duration: 0 } : { duration: rushSeconds(jump), ease: RUSH_EASE }}
+        />
         {STARTUP_JOURNEY.map((item, idx) => {
           const isSelected = selected === idx;
           return (
@@ -130,7 +174,12 @@ function DesktopJourney() {
               onKeyDown={(event) => onKey(event, idx)}
               className="group relative min-w-0 text-left flex flex-col gap-5 pb-7 rounded-[var(--radius-sm)] cursor-pointer"
             >
-              <StageDot step={item.step} selected={isSelected} />
+              <StageDot
+                step={item.step}
+                selected={isSelected}
+                reducedMotion={reducedMotion}
+                fillDelay={idx === 0 ? 0 : rushSeconds(jump) * 0.8}
+              />
               <span className="block pr-2">
                 <span
                   className={`block text-[17px] font-semibold leading-snug tracking-[-0.01em] [text-wrap:balance] transition-colors duration-200 motion-reduce:transition-none ${

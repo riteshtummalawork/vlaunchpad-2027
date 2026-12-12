@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AnimatePresence, animate, motion, useMotionValue } from 'framer-motion';
 import { ArrowRight, BusFront, Gavel, ListChecks, Presentation, Store, Trophy, type LucideIcon } from 'lucide-react';
 import { EVENT_CONFIG } from '@/data/event';
 import { SectionHead } from '@/components/ui/SectionHead';
@@ -8,9 +8,10 @@ import { useMediaQuery, useReducedMotionPreference } from '@/hooks/useMediaQuery
 /**
  * DESIGN.md §5.7: a numbered index of the six benefits on the left and one large feature
  * panel on the right that shows the open benefit. While the section is on screen the index
- * opens each benefit in turn (every 2.6s), a crimson line under the open row filling to the
- * next change. Hovering or focusing a row opens it at once and holds the cycle; leaving the
- * section lets the cycle carry on. Below 1024px the panel folds into the list: the open row
+ * opens each benefit in turn (every 2.6s). A crimson progress line under the open row fills
+ * from left to right: across the 2.6s while cycling, or quickly (450ms) when a row is hovered
+ * or focused, which opens it at once and holds the cycle. Leaving the section restarts the
+ * line on that row and the cycle carries on. Below 1024px the panel folds into the list: the open row
  * expands in place. Reduced motion turns the cycle and transitions off.
  */
 const ICONS: Record<string, LucideIcon> = {
@@ -37,6 +38,11 @@ export function WhyParticipateSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   const running = !reducedMotion && inView && !held;
+  // One progress value for the open row's line (0 → 1), driven imperatively so a hover can
+  // finish a fill already under way instead of restarting it.
+  const progress = useMotionValue(reducedMotion ? 1 : 0);
+  const rowKey = `${openIdx}-${cycle}`;
+  const lastRowKey = useRef(rowKey);
   const active = items[openIdx];
   const ActiveIcon = ICONS[active.id] ?? ListChecks;
 
@@ -54,6 +60,32 @@ export function WhyParticipateSection() {
     return () => window.clearTimeout(timer);
   }, [running, openIdx, cycle, items.length]);
 
+  // Layout effect: reset before paint, so a newly opened row never flashes a full line.
+  useLayoutEffect(() => {
+    if (reducedMotion) {
+      progress.set(1);
+      return;
+    }
+    if (lastRowKey.current !== rowKey) {
+      lastRowKey.current = rowKey;
+      progress.set(0);
+    }
+    if (held) {
+      const controls = animate(progress, 1, { duration: 0.45, ease: EASE });
+      return () => controls.stop();
+    }
+    if (running) {
+      const controls = animate(progress, 1, { duration: (ADVANCE_MS / 1000) * (1 - progress.get()), ease: 'linear' });
+      return () => controls.stop();
+    }
+    progress.set(0);
+  }, [rowKey, held, running, reducedMotion, progress]);
+
+  const release = () => {
+    setHeld(false);
+    setCycle((n) => n + 1); // the line and the timer restart together on the open row
+  };
+
   const pick = (idx: number) => {
     setOpenIdx(idx);
     setCycle((n) => n + 1);
@@ -68,12 +100,12 @@ export function WhyParticipateSection() {
         <div
           className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-6 lg:gap-12 items-start"
           onMouseEnter={() => setHeld(true)}
-          onMouseLeave={() => setHeld(false)}
+          onMouseLeave={release}
           onFocus={(event) => {
             if ((event.target as HTMLElement).matches(':focus-visible')) setHeld(true);
           }}
           onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeld(false);
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) release();
           }}
         >
           <ol className="list-none p-0 m-0 border-t border-[var(--rule)]">
@@ -146,14 +178,11 @@ export function WhyParticipateSection() {
                       )}
                     </AnimatePresence>
                   )}
-                  {isOpen && running && (
+                  {isOpen && (
                     <motion.span
-                      key={`${item.id}-${cycle}`}
                       aria-hidden="true"
                       className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--accent)] origin-left"
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: ADVANCE_MS / 1000, ease: 'linear' }}
+                      style={{ scaleX: progress }}
                     />
                   )}
                 </li>

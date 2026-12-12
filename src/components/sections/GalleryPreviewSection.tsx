@@ -9,12 +9,11 @@ import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
 
 /**
  * DESIGN.md §5.11: an endless, self-moving row of photos. It pauses on hover, on keyboard
- * focus, with the Pause toggle (WCAG 2.2.2) and while the viewer is open. Clicking a
- * photo opens the full-screen viewer, growing out of its thumbnail. Reduced motion: a static grid.
+ * focus and while the viewer is open. Clicking a photo opens the full-screen viewer,
+ * growing out of its thumbnail. Reduced motion: a static grid.
  */
 export function GalleryPreviewSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [paused, setPaused] = useState(false);
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const reducedMotion = useReducedMotionPreference();
 
@@ -55,7 +54,7 @@ export function GalleryPreviewSection() {
     </li>
   );
 
-  const stopped = paused || openIndex !== null;
+  const stopped = openIndex !== null;
 
   return (
     <section className="panel" aria-labelledby="gallery-heading">
@@ -64,21 +63,9 @@ export function GalleryPreviewSection() {
           id="gallery-heading"
           title="Inside the LaunchPad"
           actions={
-            <div className="flex items-center gap-6">
-              {!reducedMotion && (
-                <button
-                  type="button"
-                  onClick={() => setPaused((value) => !value)}
-                  aria-pressed={paused}
-                  className="text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)] min-h-[44px] inline-flex items-center"
-                >
-                  {paused ? 'Play' : 'Pause'}
-                </button>
-              )}
-              <Link to="/gallery" className="text-link inline-flex items-center min-h-[44px]">
-                Open the gallery
-              </Link>
-            </div>
+            <Link to="/gallery" className="text-link inline-flex items-center min-h-[44px]">
+              Open the gallery
+            </Link>
           }
         />
       </div>

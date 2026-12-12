@@ -199,10 +199,10 @@ Structure taken from the reference; information cut to what a visitor needs:
 
 ### 5.11 Gallery (`GalleryPreviewSection.tsx`, `ui/GalleryViewer.tsx`)
 - **Marquee (pass 4):** one full-width row of 16:10 photos (72vw on phones, 40vw ≥ 640px, 30vw ≥ 1024px, max 460px) that moves left by itself in an endless loop (two copies of the row, `translateX(-50%)`, 45s, linear). No scrollbar, no arrows.
-- **Pausing:** the loop pauses while the pointer is over it, while keyboard focus is inside it, while the viewer is open, and with the "Pause" / "Play" text toggle in the section head (`aria-pressed`; required by WCAG 2.2.2 for motion longer than 5 seconds). The second copy is `aria-hidden` and its buttons are out of the tab order.
+- **Pausing:** the loop pauses while the pointer is over it, while keyboard focus is inside it and while the viewer is open. **No Pause / Play toggle** (removed 2026-12-12 at the owner's request: it read as an eyebrow beside the heading; the owner accepted that touch users cannot stop the loop, which falls short of WCAG 2.2.2). The second copy is `aria-hidden` and its buttons are out of the tab order.
 - **Viewer (the expansion):** clicking a photo opens a full-screen charcoal viewer; the photo grows out of its thumbnail (shared `layoutId`). Close button, Esc and backdrop close it; arrow keys and the side buttons step through every photo; focus moves to the close button, stays inside, and returns to the thumbnail on close. Page scroll is locked while open.
 - **Reduced motion:** no marquee; the photos sit in a static grid (two columns, three ≥ 1024px) on the content edge, and the viewer opens instantly.
-- The section head carries the Pause toggle and one "Open the gallery" text link.
+- The section head carries one "Open the gallery" text link and nothing else.
 
 ### 5.12 Inner pages (pass 5)
 The owner allowed Track A to bring the inner pages in line. Rules for every page under `src/pages/`:
@@ -353,3 +353,4 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
 - **2026-12-08, pass 8** (owner: "verification desk could come into this layout too. work on that"): organiser desk at `/dashboard/desk` with filters, search, CSV export and expand-in-place review; organiser overview counts; team pages reflect decisions (§5.14, §5.15). `/admin` unchanged.
 - **2026-12-12, pass 9 "host strip"** (owner, settled in Duet: move the host logos out of the hero's white column): hero photo field full width; host logos in full colour in a slim ruled strip directly under the hero with a sentence-case "Co-hosted by" label as the strip's first cell; logo sizes live in `hostLogos.ts` (§5.3).
 - **2026-12-12:** why-participate's crimson line is a progress line in both modes: fills over the 2.6s cycle, fills in 450ms on hover or focus and holds (§5.7).
+- **2026-12-12:** gallery Pause / Play toggle removed from the section head (owner); the marquee still pauses on hover, focus and an open viewer (§5.11).

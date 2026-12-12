@@ -12,13 +12,14 @@ import {
 import { EVENT_CONFIG } from '@/data/event';
 import { LINKS_CONFIG } from '@/data/links';
 import { COMPETITION_TRACKS } from '@/data/competition';
-import { HOST_LOGOS } from '@/data/hostLogos';
 import { HERO_IMAGES, type HeroImage } from '@/data/heroImages';
 import { useReducedMotionPreference } from '@/hooks/useMediaQuery';
+import { HostStrip } from './HostStrip';
 
 /**
  * DESIGN.md §5.3 (2026-12-08 rework, owner's sketch): nine photos in a 3×3 field behind the
- * white title; host logos in a white column on the right; two button cards.
+ * white title; two button cards. The photo field runs full width; the host logos sit in a
+ * ruled strip directly under it (HostStrip, 2026-12-12).
  * Motion, after vs-goods.store:
  * - On load the three columns race upward like film through a gate and settle into a still 3×3 grid.
  * - At rest the grid stays still. Scrolling down rolls the columns in alternating directions
@@ -180,100 +181,79 @@ export function HeroSection() {
   const { isOpen, ctaLabel, closedLabel } = LINKS_CONFIG.registration;
   const dates = EVENT_CONFIG.eventDateDisplay.replace(/\s*\(.*\)$/, '');
 
+  // One wrapper, not a fragment: .panel:nth-child(even) alternates the homepage sections by
+  // sibling count, so the strip must not add a sibling to .panel-stack.
   return (
-    <section
-      ref={sectionRef}
-      className="relative isolate grid bg-[var(--charcoal)] text-[var(--on-dark)] lg:grid-cols-[1fr_minmax(220px,22%)]"
-    >
-      <div className="relative isolate h-[78svh] min-h-[560px] overflow-hidden lg:h-[min(86svh,820px)]">
-        {/* Rolling photo field: 3×3 at rest, three tiles per column fill the height. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 grid grid-cols-3"
-          style={{ containerType: 'size', gap: GAP, padding: `${GAP}px ${GAP}px 0` }}
-        >
-          {reducedMotion
-            ? COLUMNS.map((column, c) => (
-                <div key={c} className="flex flex-col" style={{ gap: GAP }}>
-                  {column.images.map((image) => (
-                    <Tile key={image.id} image={image} />
-                  ))}
-                </div>
-              ))
-            : COLUMNS.map((column, c) => (
-                <RollingColumn
-                  key={c}
-                  column={column}
-                  index={c}
-                  scrollY={scrollY}
-                />
-              ))}
-        </div>
-        {/* A flat dim plus the one allowed bottom fade, so white text reads on any photo. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              'linear-gradient(to top, rgba(22,25,31,0.92) 0%, rgba(22,25,31,0.6) 40%, rgba(22,25,31,0.38) 100%)',
-          }}
-        />
-
-        <div className="container-editorial flex h-full flex-col justify-end gap-6 py-8 md:py-12">
-          <motion.h1
-            initial={reducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, ease: [0.2, 0.7, 0.2, 1] }}
-            className="display text-[var(--on-dark)]"
-          >
-            <span className="whitespace-nowrap">V-LaunchPad</span> 2027
-          </motion.h1>
-          <p className="lead max-w-[40ch] text-[var(--on-dark)]">
-            Pitch your venture in one of {COMPETITION_TRACKS.length} tracks at VIT-AP University,{' '}
-            {EVENT_CONFIG.venue.city}. <span className="whitespace-nowrap">{dates}.</span>
-          </p>
-          <div className="grid gap-3 sm:grid-cols-2 sm:max-w-[620px]">
-            <ButtonCard
-              to="/register"
-              tone="crimson"
-              title={isOpen ? ctaLabel : closedLabel}
-              hoverLine={isOpen ? 'Start your application' : 'See how registration works'}
-            />
-            <ButtonCard
-              to="/about"
-              tone="light"
-              title="Explore V-LaunchPad"
-              hoverLine="See tracks and prizes"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Host units: the logos are crimson, so they stand on white. */}
-      <aside
-        aria-label="Co-hosted by"
-        className="grid grid-cols-3 border-t border-[var(--rule)] bg-[var(--white)] lg:grid-cols-1 lg:grid-rows-3 lg:border-t-0 lg:border-l"
+    <div>
+      <section
+        ref={sectionRef}
+        className="relative isolate bg-[var(--charcoal)] text-[var(--on-dark)]"
       >
-        {HOST_LOGOS.map((logo, i) => (
+        <div className="relative isolate h-[min(78svh,calc(100svh-var(--nav-height)-98px))] min-h-[560px] overflow-hidden lg:h-[min(calc(100svh-var(--nav-height)-95px),820px)]">
+          {/* Rolling photo field: 3×3 at rest, three tiles per column fill the height. */}
           <div
-            key={logo.id}
-            className={`flex items-center justify-center px-4 py-6 lg:px-8 ${
-              i > 0 ? 'border-l border-[var(--rule)] lg:border-l-0 lg:border-t' : ''
-            }`}
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 grid grid-cols-3"
+            style={{ containerType: 'size', gap: GAP, padding: `${GAP}px ${GAP}px 0` }}
           >
-            <img
-              src={logo.src}
-              alt={logo.alt}
-              width={logo.width}
-              height={logo.height}
-              loading="eager"
-              className={`w-auto max-w-full object-contain ${
-                logo.id === 'vtbif' ? 'h-14 sm:h-16 lg:h-24' : 'h-10 sm:h-12 lg:h-16'
-              }`}
-            />
+            {reducedMotion
+              ? COLUMNS.map((column, c) => (
+                  <div key={c} className="flex flex-col" style={{ gap: GAP }}>
+                    {column.images.map((image) => (
+                      <Tile key={image.id} image={image} />
+                    ))}
+                  </div>
+                ))
+              : COLUMNS.map((column, c) => (
+                  <RollingColumn
+                    key={c}
+                    column={column}
+                    index={c}
+                    scrollY={scrollY}
+                  />
+                ))}
           </div>
-        ))}
-      </aside>
-    </section>
+          {/* A flat dim plus the one allowed bottom fade, so white text reads on any photo. */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10"
+            style={{
+              background:
+                'linear-gradient(to top, rgba(22,25,31,0.92) 0%, rgba(22,25,31,0.6) 40%, rgba(22,25,31,0.38) 100%)',
+            }}
+          />
+
+          <div className="container-editorial flex h-full flex-col justify-end gap-6 py-8 md:py-12">
+            <motion.h1
+              initial={reducedMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, ease: [0.2, 0.7, 0.2, 1] }}
+              className="display text-[var(--on-dark)]"
+            >
+              <span className="whitespace-nowrap">V-LaunchPad</span> 2027
+            </motion.h1>
+            <p className="lead max-w-[40ch] text-[var(--on-dark)]">
+              Pitch your venture in one of {COMPETITION_TRACKS.length} tracks at VIT-AP University,{' '}
+              {EVENT_CONFIG.venue.city}. <span className="whitespace-nowrap">{dates}.</span>
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2 sm:max-w-[620px]">
+              <ButtonCard
+                to="/register"
+                tone="crimson"
+                title={isOpen ? ctaLabel : closedLabel}
+                hoverLine={isOpen ? 'Start your application' : 'See how registration works'}
+              />
+              <ButtonCard
+                to="/about"
+                tone="light"
+                title="Explore V-LaunchPad"
+                hoverLine="See tracks and prizes"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <HostStrip />
+    </div>
   );
 }

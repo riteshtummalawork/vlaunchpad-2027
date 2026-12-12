@@ -138,12 +138,12 @@ Existing hex values only. Use token names; never hard-code hex in components (of
 
 ### 5.3 Hero
 **Rework, 2026-12-08 (owner's sketch, motion after vs-goods.store).** `HeroSection.tsx`.
-- Two parts on `--charcoal`: a photo field (left, about 78% on desktop) and a white host column (right, `minmax(220px, 22%)`).
+- The photo field on `--charcoal` runs the full width; a slim white **host strip** sits directly under it (2026-12-12).
 - **Photo field:** nine photos (`src/data/heroImages.ts`; placeholders are crops of the campus photo until the real ones arrive) in a 3×3 field: three columns, each tile sized so exactly three fill the height (`calc((100cqh − 40px) / 3)`), 6px radius, 10px charcoal gaps. **On load** the columns race upward like film through a gate and settle into the aligned grid (1.6–1.9s, staggered). **At rest** the grid is still and aligned. **Only when scrolling down** the columns roll, tied to the scroll position: left and right up (1.1 and 1.4px per px scrolled), middle down (0.9px); back at the top the grid is aligned again. A flat charcoal dim plus the bottom fade keeps the white text legible.
 - **On the photos, bottom-left:** the event name at hero size (72px max) in white, one line of supporting text ("Pitch your venture in one of 5 tracks at VIT-AP University, Amaravati. March 18–19, 2027.", track count from `COMPETITION_TRACKS`, city and dates from `EVENT_CONFIG`), then two **button cards** side by side (stacked on phones), title only: crimson "Register Now" (label from `LINKS_CONFIG.registration`) and white "Explore V-LaunchPad". 6px radius, 18px semibold, 64px tall. **Hover/focus** (generated with AnimatedWebs, ported): a deeper fill sweeps in from the left, the title rolls up to a second line ("Start your application" / "See tracks and prizes"), and an arrow eases in at the right; 350ms, no lift, scale or glow. Reduced motion: the line swaps without sliding.
-- **Host column:** the three host logos (`HOST_LOGOS`: VSB, IIEC, V-TBIF) stacked in equal rows on `--white` with 1px `--rule` between them; on phones they become a row of three under the photos. The logos are crimson, so they never sit on a photo.
+- **Host strip** (`HostStrip.tsx`, 2026-12-12, owner, settled in Duet): the three host logos (`HOST_LOGOS`: VSB, IIEC, V-TBIF) in full brand colour (no white or filtered versions, no ticker) in three equal ruled cells on `--white`, on the `.container-editorial` width, under a 1px `--rule-strong` top line. From sm the strip is one row: a plain sentence-case "Co-hosted by" (15px, `--muted`, vertically centred, on the same left edge as the hero title), then the three logos, with full-height 1px `--rule` lines between all four cells. On phones the label sits on its own line (13px) above the three logos. (2026-12-12, owner: the first version's small-caps label sitting on the top rule "looks bad".) Cell height 72 / 80 / 94px (phone / sm / lg). Logo heights, VSB / IIEC / V-TBIF: 24 / 28 / 38px on phones, 32 / 36 / 48px from sm, 40 / 46 / 62px from lg, set in each logo's `className` in `src/data/hostLogos.ts`. No motion. The hero and the strip share one wrapper element so the homepage's paper/white alternation (`.panel:nth-child(even)`) is unchanged.
 - Top-left: nothing (edition label removed 2026-12-08 with all eyebrows).
-- Height: `min(86svh, 820px)` desktop, `78svh` (min 560px) phone.
+- Height: `min(100svh − nav − 95px, 820px)` desktop (95px = the 94px strip plus its top rule) (2026-12-12: so the host strip lands on the first screen of short laptops such as 1366×768 and 1440×900), `min(78svh, 100svh − nav − 98px)` (min 560px) below lg, so the strip with its label line shows on phones too.
 - **Reduced motion:** the columns stand still as a 3×3 grid.
 - The one load moment: the headline fades in (400ms).
 
@@ -311,6 +311,7 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
 | 6 | Official-only figures, full-width nav, VIT-AP and Register separated, demo sign-in and dashboard | Done 2026-12-08 |
 | 7 | Signed-in area: side menu, Overview, Team & venture, Pitch deck (demo data) | Done 2026-12-08 |
 | 8 | Verification desk inside the signed-in area (demo data, closed loop to the team pages) | Done 2026-12-08 |
+| 9 | Hero host strip: logos out of the hero's right column into a ruled strip under the full-width photos | Done 2026-12-12 |
 | 3b | Inner pages: remaining card borders and code labels | Open (see §5.12) |
 | 4 | YC-inspired structure (edition outcomes, participant quotes, jury grid) | Parked; needs the owner's OK |
 
@@ -350,3 +351,4 @@ The owner allowed Track A to bring the inner pages in line. Rules for every page
   - Demo sign-in and dashboard with placeholder credentials and their rules (§5.13). Inner-page status updated (§5.12).
 - **2026-12-08, pass 7** (owner: "lets begin working on the signed in pages"; chose Overview, Team & venture and Pitch deck with a side menu): signed-in area with guarded nested routes, demo registration and deck, organiser view (§5.14). `/dashboard` placeholder from pass 6 replaced (§5.13).
 - **2026-12-08, pass 8** (owner: "verification desk could come into this layout too. work on that"): organiser desk at `/dashboard/desk` with filters, search, CSV export and expand-in-place review; organiser overview counts; team pages reflect decisions (§5.14, §5.15). `/admin` unchanged.
+- **2026-12-12, pass 9 "host strip"** (owner, settled in Duet: move the host logos out of the hero's white column): hero photo field full width; host logos in full colour in a slim ruled strip directly under the hero with a sentence-case "Co-hosted by" label as the strip's first cell; logo sizes live in `hostLogos.ts` (§5.3).
